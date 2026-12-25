@@ -174,3 +174,11 @@ test("confirmed completions replace stale construction tags only for the listed 
   assert.equal(elsewhere.tags.building, "construction");
   assert.deepEqual(finished.tags, { building: "apartments", height: "32" });
 });
+
+test("a dense map keeps contributed building outlines instead of merging them away", () => {
+  const square = (x, y, w) => [[x, y], [x + w, y], [x + w, y + w], [x, y + w], [x, y]].map(([a, b]) => { const [lat, lon] = at(a, b); return { lat, lon }; });
+  const buildings = Array.from({ length: 11 }, (_, i) => ({ type: "way", id: i + 1, tags: { building: "residential" }, geometry: square(i * 40, 0, i === 0 ? 10 : 20) }));
+  const make = (keep) => buildScene({ center, reach: 1000, kind: "city", map: { buildings, parts: [], ground: [] }, most: 1, keep }).scene.buildings.map((row) => row[0]);
+  assert.ok(!make([]).includes("w1"), "the smallest ordinary house is merged on a dense map");
+  assert.ok(make(["w1"]).includes("w1"), "a contributed outline stays itself");
+});

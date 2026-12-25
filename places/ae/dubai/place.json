@@ -77,11 +77,11 @@
   },
   "kind": "city",
   "center": [
-    25.165,
+    25.13,
     55.24
   ],
-  "reach": 13500,
-  "elevation": 0,
+  "reach": 15000,
+  "elevation": 8,
   "completed": [
     {
       "id": "w1534915473",
@@ -207,17 +207,17 @@
     ]
   },
   "counts": {
-    "mapped": 156045,
+    "mapped": 177746,
     "drawn": 44200,
-    "recorded": 2642,
-    "floors": 2494,
-    "guessed": 39064,
-    "sections": 1606,
-    "bridges": 1607,
-    "trees": 17634,
-    "mappedTrees": 15452
+    "recorded": 2449,
+    "floors": 3324,
+    "guessed": 38427,
+    "sections": 1679,
+    "bridges": 1808,
+    "trees": 22716,
+    "mappedTrees": 19176
   },
-  "relief": 41,
+  "relief": 55,
   "built": "2026-12-25",
   "added": "2026-12-25",
   "view": {
