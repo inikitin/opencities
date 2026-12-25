@@ -80,7 +80,7 @@ npm run speed -- us/hanover               # print how fast a place loads, with t
 ## What is accurate, and what isn't yet
 
 - Outlines, streets and water come from OpenStreetMap.
-- Many heights in Boston, Chicago, Washington, San Francisco, Scottsdale and Seattle were measured by public laser scans. Most in New York are recorded on the map or by the city. The rest come from the map or are estimated.
+- Many heights in Boston, Chicago, Washington, San Diego, San Francisco, Scottsdale and Seattle were measured by public laser scans. Most in New York are recorded on the map or by the city. The rest come from the map or are estimated.
 - Window patterns and most wall colors are typical of each place, not a record of each building.
 - What you read about a building is found live on the web by Exa, with links to its sources, so it may contain mistakes. A fact counts as checked only when a contributor added its source and date.
 

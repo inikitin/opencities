@@ -65,6 +65,9 @@ What we have learned so far about building cities, towns and national parks, and
 - **Towers on the map often stop at the roof.** In Warsaw, Q22, Rondo 1 and the LIM tower had no mast, which left them 25 to 40 m short of their published heights, and Varso's spire was a few rings hanging in the air. Lists of the tallest buildings mix the two numbers, so read which one a list gives before you change a tower. Where two lists disagreed, or no photo showed a mast, the map's height was kept.
 - **Try the floor height on your own city.** In Warsaw, 3.3 m came closest to 295 homes with both a height and floors on the map (2.3 m off on average), so Poland has its own `home` in `LOCAL`.
 - **Poland's official heights aren't used yet.** The survey office, GUGiK, publishes 3D buildings and a laser scan, but its sites refused our automated requests, so we couldn't read the terms or the data. Someone who can open geoportal.gov.pl should check both. That would replace most of the heights in Warsaw, which are worked out from floors.
+- **A scan can be older than the skyline.** San Diego's is from 2014. `npm run measure` keeps the old height of a newer building only above 28 m, so about 20 blocks of 6 to 8 floors finished since then are drawn at the height of whatever stood there before. Compare the floors on the map with the drawn height after measuring. The two newest towers there, West and Diega, have files in `buildings/`.
+- **A scan can have holes.** San Diego's misses parts of Coronado, North Island and the bay's edge, where heights stay estimated. A second scan of the coast (`USGS_LPC_CA_WestCoastElNinoUTM11_2016_LAS_2017`) covers the Hotel del Coronado, and was used to shape it.
+- **Check what a published height is measured from.** San Diego's older towers are listed 20 to 25 m taller than the scan's roofs, which is about how high their streets are above the sea. The scan's heights were kept.
 
 ## Shapes
 
@@ -94,6 +97,9 @@ What we have learned so far about building cities, towns and national parks, and
 - **Names from Wikidata are sometimes wrong.** A name in the wrong alphabet is now left out by itself, and nobody has to read the rest. Fix one when you notice it. Wikidata gave "çl" for Sensō-ji in Portuguese, the name of a shopping center for Sydney Tower, and the White Tower for the Tower of London. We read the names of all 120 landmarks in nine languages and corrected about 45 of the landmarks.
 - **A landmark someone is sent to must be in view.** Cities with tall skylines look well above the ground, so the Statue of Liberty and the Copacabana Palace ended up below the screen. `show` in `engine/view.ts` now looks at the landmark itself, and turns to the nearest side where the buildings around it leave it in view.
 - **A button that appears under a finger gets that finger's tap.** On a phone held sideways, one tap visited a landmark and also pressed "Next". That button now waits 0.4 seconds before it listens.
+- **The Hotel del Coronado asks for approval of commercial use of its building.** So it is a few plain blocks, and never the subject of San Diego's share pictures.
+- **Bridges have no posts in the water.** The builder draws them only on land. `site/scripts/art/san-diego.mjs` adds the San Diego–Coronado Bridge's piers where the laser scan hit them: look for returns beside the road and well below it.
+- **The middle of a curved bridge can be open water.** The tour counts a stop within 150 m of its shape, and flies to the shape's middle. San Diego's bridge bends so far that its middle was 200 m from the road, and the tour never finished. Give the landmark's id only to a part whose middle is on the bridge.
 
 ## Ground, photos and trees
 
@@ -125,6 +131,7 @@ What we have learned so far about building cities, towns and national parks, and
 
 - **Water is often drawn twice.** Where a river meets the sea, the map may have a coastline, a water shape and a center line for the same water. The builder keeps only one.
 - **Photos can fail at full size.** The builder then asks for quarters. If `far.webp` and `far-small.webp` are nearly the same size, the photo came back small, so run the command again later.
+- **Move the sharper photos to the landmarks.** With `--near` and `--mid`, San Diego's two sharper photos cover Balboa Park and Coronado as well as downtown. After such a change, empty the browser's cache before you look, or old photos show up in the new spots, such as bay water on a golf course.
 
 ## Overpasses and interchanges
 

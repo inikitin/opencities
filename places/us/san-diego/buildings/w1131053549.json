@@ -1,0 +1,62 @@
+{
+  "id": "w1131053549",
+  "name": "West",
+  "by": "austinm911",
+  "facts": {
+    "height": {
+      "value": 129.4,
+      "source": "https://verticalurbanism.org/news-article/downtown-san-diego-skyscraper-to-provide-affordable-housing-units/",
+      "checked": "2026-12-25"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1131053549",
+    "https://www.openstreetmap.org/way/1320426722"
+  ],
+  "notes": "Built after the 2014 laser scan, which still shows the old courthouse. The Council on Vertical Urbanism gives 129.4 m, and older news stories 445 feet (136 m). The office wing's 32 m is estimated from 8 floors, and the colors are estimates.",
+  "sections": [
+    {
+      "outline": [
+        [32.7162137, -117.1653139],
+        [32.7163441, -117.1653141],
+        [32.716344, -117.1653301],
+        [32.716643, -117.1653323],
+        [32.7166453, -117.1648813],
+        [32.7165403, -117.1648806],
+        [32.7161803, -117.164878],
+        [32.715924, -117.1648762],
+        [32.7159257, -117.1652034],
+        [32.7159271, -117.1653759],
+        [32.7160686, -117.1653799],
+        [32.7162122, -117.1653839]
+      ],
+      "top": 32,
+      "wall": "#aeb8bd",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [32.7162122, -117.1653839],
+        [32.7162109, -117.1655113],
+        [32.7159274, -117.1655163],
+        [32.7159271, -117.1653759],
+        [32.7160686, -117.1653799]
+      ],
+      "top": 32,
+      "wall": "#aeb8bd",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [32.7165403, -117.1648806],
+        [32.7165369, -117.1652088],
+        [32.7159257, -117.1652034],
+        [32.715924, -117.1648762],
+        [32.7161803, -117.164878]
+      ],
+      "top": 129.4,
+      "wall": "#b9c1c4",
+      "windows": "glass"
+    }
+  ]
+}

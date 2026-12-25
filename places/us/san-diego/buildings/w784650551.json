@@ -1,0 +1,55 @@
+{
+  "id": "w784650551",
+  "name": "Diega",
+  "by": "austinm911",
+  "facts": {
+    "height": {
+      "value": 134.1,
+      "source": "https://sdcranewatch.com/2019/03/04/200m-full-block-project-in-downtown-san-diego-bosa-broadway-block",
+      "checked": "2026-12-25"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/784650551",
+    "https://jwdainc.com/projects/diega",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "Two towers of 41 and 21 floors on a 6-floor base. The taller one is 440 feet. Where they stand is read from the public domain NAIP aerial photo, allowing for how tall buildings lean in it, so it may be several meters off. The lower tower's 69 m and the base's 21 m are estimated from floors, and the colors are estimates.",
+  "sections": [
+    {
+      "outline": [
+        [32.7158667, -117.15757],
+        [32.7158628, -117.1582356],
+        [32.7166689, -117.1582421],
+        [32.7166727, -117.1575765]
+      ],
+      "top": 21,
+      "wall": "#c9c6be",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [32.7158803, -117.1582221],
+        [32.7158803, -117.1578057],
+        [32.7161498, -117.1578057],
+        [32.7161498, -117.1582221]
+      ],
+      "base": 21,
+      "top": 134.1,
+      "wall": "#93a9b3",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [32.7164014, -117.1581047],
+        [32.7164014, -117.1577257],
+        [32.7166619, -117.1577257],
+        [32.7166619, -117.1581047]
+      ],
+      "base": 21,
+      "top": 69,
+      "wall": "#93a9b3",
+      "windows": "glass"
+    }
+  ]
+}
