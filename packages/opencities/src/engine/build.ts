@@ -594,7 +594,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     async load(renderer: THREE.WebGLRenderer, done: () => void, rest: () => Promise<void>) {
       hills?.draw(renderer, detail.small);
       await rest();
-      detail.load(renderer, done);
+      detail.load(renderer, done, rest);
       if (!data.beyond?.bare) past?.load(`${extras.base}/beyond${detail.small ? "-small" : ""}.webp`, done);
     },
     /** Leaves out the buildings that the haze hides anyway, which a headset has no time for. Without an eye, all of them are drawn again. */
