@@ -493,23 +493,21 @@ const draw = {
     const base = +D(0).toFixed(1); k.lower(base - 0.2); k.turn(turn); const spot = (x) => spotFrom(at, ...turned(x, 0, turn));
     return save(k, "szabadsag-bridge", "Szabadság Bridge", "w197315957", at, "The line and the piers are from OpenStreetMap. Published: 333.6 m long, 20.1 m wide, and the birds 46 m over the zero of the water gauge. The road's height over the river, the trusses' curve and the portals are measured by eye in openly licensed photos, to within about 2 m. The lattice and all colors are simplified from the same photos on Wikimedia Commons.", { road: { height: base, width: 20, ends: [spot(-END), spot(END)], along: [-215, -190, -END, -128, -T, -45, 0, 45, T, 128, END, 194, 215].map((x) => [...spot(x), +D(x).toFixed(2)]) } });
   },
-  /** Elisabeth Bridge: a white suspension bridge with one pair of slender legs on each bank. */
+  /** Elisabeth Bridge, from 1964, only as simple shapes, because its engineer's rights still run: the road, two legs and a beam on each bank, and the cables. */
   elisabeth() {
-    const at = [47.49088, 19.0491475], turn = 27.8, k = masonry(), { s } = k, T = 144.5, END = 189.3, M = 10.2, TOP = 44, WHITE = "paint #e6e7e4", SHADE = "metal #b9bdbd", STEEL = "metal #70777a", STONE = "ashlar #bdb39f", PATH = "concrete #9a9890";
-    const D = (x) => { const a = abs(x), w = x < 0 ? 17.2 : 15.7, e = x < 0 ? 17.7 : 12.4; return a <= T ? 18.2 - (18.2 - w) * (a / T) ** 2 : a <= END ? mix(w, e, (a - T) / (END - T)) : x < 0 ? mix(e, 16.2, min(1, (a - END) / 66)) : mix(e, 10.8, min(1, (a - END) / 28)); }, { p, steps, run, fence } = bridging(s, D);
+    const at = [47.49088, 19.0491475], turn = 27.8, k = masonry(), { s } = k, T = 144.5, END = 189.3, M = 10.2, TOP = 44, WHITE = "paint #e6e7e4", SHADE = "metal #b9bdbd", STONE = "stone #bdb39f";
+    const D = (x) => { const a = abs(x), w = x < 0 ? 17.2 : 15.7, e = x < 0 ? 17.7 : 12.4; return a <= T ? 18.2 - (18.2 - w) * (a / T) ** 2 : a <= END ? mix(w, e, (a - T) / (END - T)) : x < 0 ? mix(e, 16.2, min(1, (a - END) / 66)) : mix(e, 10.8, min(1, (a - END) / 28)); }, { p, steps, run } = bridging(s, D);
     const C = (x) => mix(D(0) + 2.4, TOP - 1.6, (x / T) ** 2);
-    run(SHADE, -END, END, -11.2, 11.2, -0.3, -1.9); for (const e of [-1, 1]) {
-      const m = e * M, a = min(e * 11.3, e * 13.5), b = max(e * 11.3, e * 13.5); run(PATH, -END, END, a, b, 0.05, -0.3); run(WHITE, -END, END, min(e * 13.4, e * 13.6), max(e * 13.4, e * 13.6), 0.1, -1.1); fence(WHITE, -END, END, e * 13.45, 2); run(WHITE, -END, END, min(e * 9, e * 9.2), max(e * 9, e * 9.2), 0.8, 0.45);
-      const q = steps(-T, T, 9.63); q.forEach((x, i) => { if (i) s.bar(WHITE, p(q[i - 1], C(q[i - 1]), m), p(x, C(x), m), 0.55); if (i && i < q.length - 1) { s.bar(SHADE, p(x, C(x) - 0.45, m), p(x, C(x) + 0.45, m), 0.75, 0.9); for (const v of [-0.3, 0.3]) s.bar(WHITE, p(x + v, D(x), m), p(x + v, C(x), m), 0.1); } });
-      for (const v of [-1, 1]) { s.bar(STEEL, p(v * T, TOP - 1.6, m), p(v * (END + 2), D(v * END) - 0.5, m), 0.55); s.box(STONE, v * (END + 3), -m, 9, 3, D(v * END) - 6, D(v * END) + 0.9); }
+    run(SHADE, -END, END, -13.5, 13.5, -0.1, -1.7);
+    for (const m of [-M, M]) {
+      const q = steps(-T, T, 29); q.forEach((x, i) => { if (i) s.bar(WHITE, p(q[i - 1], C(q[i - 1]), m), p(x, C(x), m), 0.6); });
+      for (const v of [-1, 1]) s.bar(WHITE, p(v * T, TOP - 1.6, m), p(v * (END + 2), D(v * END) - 0.5, m), 0.6);
+      for (const x of [-T, T]) s.box(WHITE, x, -m, 2.8, 2, 6, TOP);
     }
-    for (const x of [-T, T]) {
-      for (const m of [-M, M]) { s.skin(WHITE, [[1.55, 1.05, 6], [1.3, 0.95, TOP]].map(([a, b, y]) => lift(box(x - a, x + a, m - b, m + b), y))); for (const f of sides(box(x - 1.42, x + 1.42, m - 1, m + 1))) for (const u of [-0.45, 0.45]) k.block(SHADE, f, u - 0.06, u + 0.06, 9, TOP - 5.4, -0.1, 0.14); s.box(WHITE, x, -m, 3.3, 2.5, TOP - 2.6, TOP - 0.7); s.box(SHADE, x, -m, 4, 1.3, TOP - 2.2, TOP - 1.1); }
-      const q = box(x - 0.8, x + 0.8, -9.3, 9.3); for (const f of sides(q)) { const h = f.long / 2; k.pane(WHITE, f, -h, h, TOP - 4.6, TOP - 0.5, 0); if (h > 2) { k.row(SHADE, f, -h, h, 1.45, 0.3, TOP - 3.9, TOP - 1, 0, 0.22); for (const y of [TOP - 4.6, TOP - 1]) k.block(WHITE, f, -h, h, y, y + 0.55, 0, 0.32); } } k.lid(WHITE, q, TOP - 0.5); k.lid(WHITE, q, TOP - 4.6, true); s.box(STONE, x, 0, 11, 34, -1, 7.6); s.box("stone #c8bfac", x, 0, 11.6, 34.6, 7.6, 8.1); s.box(SHADE, x, 0, 2.4, 22, D(x) - 3, D(x) - 1.6);
-    }
+    for (const x of [-T, T]) { s.box(WHITE, x, 0, 1.6, 18.6, TOP - 4.6, TOP - 0.5); s.box(STONE, x, 0, 11, 34, -1, 7.6); }
     for (const e of [-1, 1]) s.box(STONE, e * (END + 5), 0, 10, 27, 2, D(e * END) - 0.4);
     const base = +D(0).toFixed(1); k.lower(base - 0.2); k.turn(turn); const spot = (x) => spotFrom(at, ...turned(x, 0, turn));
-    return save(k, "elisabeth-bridge", "Elisabeth Bridge", "w197376889", at, "The line and the spots of the four legs are from OpenStreetMap. Published: a main span of 290 m, 378.6 m in all and 27.1 m wide. No published height of the towers was found. That height, the road's over the river and the cables' curve are estimated by eye in openly licensed photos and may be 3 m off. Colors are from the same photos on Wikimedia Commons.", { road: { height: base, width: 27, ends: [spot(-END), spot(END)], along: [-255, -220, -END, -165, -T, -100, -50, 0, 50, 100, T, 165, END, 217].map((x) => [...spot(x), +D(x).toFixed(2)]) } });
+    return save(k, "elisabeth-bridge", "Elisabeth Bridge", "w197376889", at, "Only simple shapes, because the bridge is from 1964 and its engineer's rights still run. The line and the spots of the four legs are from OpenStreetMap. Published: a main span of 290 m, 378.6 m in all and 27.1 m wide. No published height of the towers was found. That height, the road's over the river and the cables' curve are estimated and may be 3 m off.", { road: { height: base, width: 27, ends: [spot(-END), spot(END)], along: [-255, -220, -END, -165, -T, -100, -50, 0, 50, 100, T, 165, END, 217].map((x) => [...spot(x), +D(x).toFixed(2)]) } });
   },
   /** Heroes' Square: the archangel Gabriel on a tall column, the seven chieftains on horseback, and two curved colonnades. */
   heroes() {
@@ -529,15 +527,13 @@ const draw = {
     k.turn(turn);
     return save(k, "heroes-square", "Millennium Monument", "r6932527", at, "The plan and the colonnades' height of 13 m are from OpenStreetMap. Hungarian Wikipedia gives the column 36 m. OpenStreetMap adds the angel to that, for 40.8 m, but in an openly licensed photo the angel is about a seventh of the whole, so here 36 m includes it. The statues are only rough shapes, and all other heights and colors are estimated from photos on Wikimedia Commons.");
   },
-  /** The Liberty Statue on Gellért Hill: a woman who lifts a palm leaf, on a tall stone pedestal. */
+  /** The Liberty Statue on Gellért Hill, from 1947, only as simple shapes, because its sculptor's rights still run: the pedestal, and a plain block as tall as the figure. */
   statue() {
-    const at = [47.486745, 19.048028], turn = -35, k = masonry(), { s } = k, STONE = "ashlar #cfc6b3", TRIM = "stone #d6cebc", BRONZE = "copper #4f6b5f", { figure } = parts(k, TRIM, "glass #333333");
-    for (const [e, y0, y1] of [[9.5, -4, 0.5], [8.6, 0.5, 1.1]]) { const p = box(-e, e, -e * 1.7, e * 1.7); for (const f of sides(p)) k.pane(STONE, f, -f.long / 2, f.long / 2, y0, y1, 0); k.lid(TRIM, p, y1); }
-    k.square(STONE, 0, 0, [[3, 1.1], [2.25, 25.7]]); k.square(TRIM, 0, 0, [[2.35, 25.7], [2.35, 26]]); s.box(STONE, 0, 0, 5, 13, 1.1, 9); s.box(STONE, 2.6, 0, 7, 5.4, 1.1, 7.4); s.box(TRIM, 0, 0, 5.2, 13.2, 9, 9.25); s.box(TRIM, 2.6, 0, 7.2, 5.6, 7.4, 7.6);
-    s.skin(BRONZE, [[-0.5, 1.45, 1.5, 26], [-0.6, 1.5, 1.45, 27.2], [-0.2, 1.05, 1.15, 30.6], [0, 0.85, 1.0, 32.6], [0, 0.8, 1.15, 34.4], [0, 0.65, 1.3, 35.4], [0, 0.35, 0.45, 35.9]].map(([x, a, b, y]) => Array.from({ length: 16 }, (_, i) => { const q = (i * PI) / 8; return [x + a * cos(q), y, -b * sin(q)]; }))); lump(s, BRONZE, [-0.1, 36.6, 0], [0.75, 0.85, 0.65]); for (const e of [-1, 1]) { s.bar(BRONZE, [0, 35.2, -e * 1.1], [0.5, 37.2, -e * 1.75], 0.6); s.bar(BRONZE, [0.5, 37.2, -e * 1.75], [0.9, 39, -e * 1.6], 0.45); } lump(s, BRONZE, [0.9, 39.4, 0.1], [0.75, 0.6, 3.7]);
-    for (const e of [-1, 1]) { s.box(STONE, 3, -e * 19, 6.5, 4, -4, 2.8); figure(BRONZE, 3, e * 19, 2.8, 2.5); s.bar(BRONZE, [3, 7, -e * 19], [4.4, 9.2, -(e * 19 + 0.9)], 0.5); s.bar(BRONZE, [3, 7, -e * 19], [2.2, 9, -(e * 19 - 1.2)], 0.5); }
+    const at = [47.486745, 19.048028], turn = -35, k = masonry(), { s } = k, STONE = "stone #cfc6b3", BRONZE = "copper #4f6b5f";
+    s.box(STONE, 0, 0, 19, 32, -4, 1.1); s.box(STONE, 0, 0, 5, 13, 1.1, 9); s.box(STONE, 0, 0, 4.6, 4.6, 9, 26);
+    s.skin(BRONZE, [[1.4, 26], [0.8, 40]].map(([e, y]) => lift(box(-e, e, -e, e), y))); s.box(BRONZE, 0, 0, 1.6, 1.6, 39.9, 40);
     k.turn(turn);
-    return save(k, "liberty-statue", "Liberty Statue", "n1488974596", at, "The spot is from OpenStreetMap. Published: the statue is 14 m tall and 40 m with its pedestal. The direction it looks in, the pedestal's steps and blocks, the two smaller statues and all colors are estimated from openly licensed photos on Wikimedia Commons. The figures are only rough shapes.");
+    return save(k, "liberty-statue", "Liberty Statue", "n1488974596", at, "Only simple shapes, because the statue is from 1947 and its sculptor's rights still run. The spot is from OpenStreetMap. Published: the statue is 14 m tall and 40 m with its pedestal. The pedestal's blocks, the direction and the colors are estimated.");
   },
 };
 fs.mkdirSync(folder, { recursive: true });
