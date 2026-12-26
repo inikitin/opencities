@@ -116,6 +116,12 @@ export function fromScan(ring, found, size) {
 /** Whether most of the points in a building's high part lie level with those around them, as on a roof. Leaves don't. Each point says so in its fourth number. */
 export const isRoof = (points) => points.filter((p) => p[3]).length >= points.length * 0.35;
 
+/** Whether a building surely stood when the scan was made: the map gives an earlier year, or it is a house, which is never as tall as a new tower. */
+export function stoodBefore(fact, year) {
+  const built = Number(/^\d{4}/.exec(fact?.year ?? "")?.[0]);
+  return (built > 0 && built < year) || ["house", "detached", "semidetached_house", "terrace", "bungalow"].includes(fact?.use);
+}
+
 /** Whether a scan marks roofs at all. One that doesn't has a handful by mistake at most. */
 export function sortedOut({ roof, ground }) {
   let roofs = 0, floor = 0;
@@ -182,6 +188,7 @@ export async function measure(folder, say = console.log) {
     b.covered += most;
   }
 
+  const known = existsSync(join(folder, "facts.json")) ? open("facts.json") : {};
   const rows = [], keep = [], counts = { city: 0, scan: 0, kept: 0, split: 0, sections: 0 };
   let group = Math.max(0, ...groups.keys());
   const parts = (b, tops) => { group++; const [look, wall, roof] = b.row?.slice(5, 8) ?? [0, "", ""]; for (const [ring, top] of tops) rows.push([Math.max(5, Math.round(top * 2)), 0, 0, 0, 0, look, wall, roof, group, b.id, ...ring.flat()]); counts.split++; };
@@ -202,8 +209,8 @@ export async function measure(folder, say = console.log) {
       continue;
     }
     const s = fromScan(b.ring, b.got, b.cells);
-    // Guesses are rarely this tall, so a recorded height far above the scan means it was built since.
-    if (!s || (b.was > 28 && s.peak - b.ground < b.was * 0.6)) { if (s) newer.push([b.id, b.was, s.peak - b.ground]); counts.kept++; set(b.was); continue; }
+    // Guesses are rarely this tall, so a recorded height far above the scan means it was built since, unless the map says it is older.
+    if (!s || (b.was > 28 && s.peak - b.ground < b.was * 0.6 && !stoodBefore(known[b.id], found.year))) { if (s) newer.push([b.id, b.was, s.peak - b.ground]); counts.kept++; set(b.was); continue; }
     counts.scan++;
     const high = s.split > Math.max(8, (s.low - b.ground) * 0.35) ? b.got.filter((p) => p[2] >= s.line) : [];
     // A tree over a low roof isn't a tower. Higher than trees grow, rough points are real, such as a dome of open steel.
