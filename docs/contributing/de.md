@@ -7,6 +7,7 @@ Am einfachsten überlässt du die Einrichtung deiner KI. Kopiere einen Prompt vo
 ## Unsere fünf Grundsätze
 
 1. **Offenheit.** Füge nichts Illegales und nichts Privates hinzu. Füge nur hinzu, was alle nutzen dürfen: deine eigene Arbeit oder offen lizenzierte Quellen mit Nennung. Kopiere nie von Google, Apple oder anderen geschlossenen Karten. Wenn du bei den Rechten unsicher bist, lass es weg.
+   - **[Zeige nie ein Land](../../AGENTS.md#name-places-without-a-country)** auf der Website: weder Name, Kürzel, Flagge noch Grenze, nur die Stadt und ihr Bundesland oder ihre Provinz.
 2. **Geschwindigkeit.** Jeder Ort bleibt innerhalb unserer [Grenzwerte für die Geschwindigkeit](../../README.md#keep-every-place-fast), auch auf dem Handy. Er muss nicht so schnell wie möglich sein.
 3. **Dem echten Ort treu.** Zeige nichts offensichtlich Falsches und täusche niemanden absichtlich. Kleine Fehler sind in Ordnung, denn sie lassen sich später korrigieren.
 4. **Einfachheit.** Mehr ist in Ordnung, solange es den Bildschirm nicht mit Knöpfen, Beschriftungen oder Fenstern überlädt und niemanden überfordert.

@@ -7,6 +7,7 @@ Najłatwiej pozwolić, aby Twoja AI zajęła się przygotowaniem. Skopiuj polece
 ## Nasze pięć zasad
 
 1. **Otwartość.** Nie dodawaj niczego nielegalnego ani prywatnego. Dodawaj tylko to, z czego każdy może korzystać: własną pracę albo źródła na otwartej licencji, z ich podaniem. Nigdy nie kopiuj z map Google, Apple ani innych zamkniętych map. Jeśli nie masz pewności co do praw, pomiń to.
+   - **[Nigdy nie pokazuj kraju](../../AGENTS.md#name-places-without-a-country)** na stronie: ani nazwy, kodu, flagi, ani granicy, tylko miasto i jego stan lub prowincję.
 2. **Szybkość.** Każde miejsce mieści się w naszych [limitach szybkości](../../README.md#keep-every-place-fast), także na telefonie. Nie musi być tak szybkie, jak to możliwe.
 3. **Wierność prawdziwemu miejscu.** Nie pokazuj niczego oczywiście fałszywego i nikogo celowo nie wprowadzaj w błąd. Drobne pomyłki nie szkodzą, bo można je później poprawić.
 4. **Prostota.** Można dodawać więcej, dopóki nie zapełnia to ekranu przyciskami, etykietami lub panelami i nie przytłacza ludzi.
