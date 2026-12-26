@@ -116,7 +116,7 @@ function roses(m) {
     m.drape("stone #7c6a55", r, 0.055);
     const box = [0, 1].map((j) => [min(...r.map((p) => p[j])), max(...r.map((p) => p[j]))]), n = min(110, abs(turning(r)) * 0.16);
     for (let i = 0, tries = 0; i < n && tries < 900; tries++) { const p = box.map(([a, b]) => between(a, b)); if (!inRing(p, r)) continue; i++; if (chance() < 0.7) boulder(m, p, between(0.8, 1.7), between(0.35, 0.75), juniper[floor(chance() * 4)]); else for (let j = 0; j < 4; j++) { const q = p.map((v) => v + between(-0.7, 0.7)), z = m.low(...q); m.k.square(`plain ${colors[floor(chance() * 3)]}`, ...q, [[0.16, z], [0.24, z + 0.35], [0.1, z + 0.6]], chance() * 90); } }
-    for (let i = 0; i < n; i++) { const p = box.map(([a, b]) => between(a, b)); if (!inRing(p, r)) continue; const z = m.low(...p), h = between(0.3, 0.62); m.k.square(`plain ${chance() < 0.5 ? (chance() < 0.5 ? "#557a4a" : "#6d8c62") : colors[floor(chance() * 5)]}`, ...p, [[0.2, z], [0.26, z + h * 0.6], [0.1, z + h]], chance() * 90); }
+    for (let i = 0; i < n; i++) { const p = box.map(([a, b]) => between(a, b)); if (!inRing(p, r)) continue; const z = m.low(...p), h = between(0.3, 0.62); m.k.square(`plain ${chance() < 0.5 ? (chance() < 0.5 ? "#557a4a" : "#6d8c62") : colors[floor(chance() * 3)]}`, ...p, [[0.2, z], [0.26, z + h * 0.6], [0.1, z + h]], chance() * 90); }
   }
 }
 /** Junipers and shrubs in front of the bird house and the villa. */

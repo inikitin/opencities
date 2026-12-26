@@ -287,7 +287,7 @@ for (const [id, o] of Object.entries(ALL)) {
   if (chosen.length && !chosen.includes(id)) continue;
   const draw = (...a) => { seed = 5; return o.make(...a); }, drawn = draw(false, fine), full = soupOf(drawn), { corners, faces } = await lightShape(soupOf(draw(true, coarse))), scene = json("scene.json"), outlines = outlinesOf(scene);
   if (!outlines.has(o.building)) outlines.set(o.building, []);
-  const made = { id, name: o.name, building: o.building, by: "pablo-mano", at: drawn.m.at, source: SELF, license: "ODbL-1.0", ...(o.partly && { partly: true }), near: true, replaces: (o.replaces ?? []).filter((r) => outlines.has(r)), ...(o.open && { open: true }), notes: o.notes, corners, faces };
+  const made = { id, name: o.name, building: o.building, by: "pablo-mano", at: drawn.m.at, source: SELF, license: "ODbL-1.0", ...(o.partly && { partly: true }), near: true, replaces: o.replaces ?? [], ...(o.open && { open: true }), notes: o.notes, corners, faces };
   const bad = checkModel(made, `${id}.json`, { center: place.center, reach: scene.reach, outlines });
   if (bad.length) throw new Error(bad.join("\n"));
   const near = await packNear(full, await sheetOf([])), phone = await packNear(soupOf(draw(false, coarse)), await sheetOf([]));
