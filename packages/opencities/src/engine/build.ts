@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { type Car, clearAhead, copyTraffic, joined, lanesOf, moveCars, type Road, type Rules } from "./traffic.ts";
 import { buildLight, type Time } from "./light.ts";
 import { BAY, facadeOf, pairs, rollOf } from "./facades.ts";
-import { compact, cornersOf, letGo } from "./corners.ts";
+import { bounds, compact, cornersOf, letGo } from "./corners.ts";
 import { CONTRIBUTED } from "./data.ts";
 import { type Part, partGeometry } from "./parts.ts";
 import { buildDetail, type Extras } from "./detail.ts";
@@ -13,6 +13,7 @@ import { type Beam3, landmarkGeometry, type Taper } from "./landmarks.ts";
 import { buildFalls, type Fall } from "./falls.ts";
 import type { buildRails, Rails } from "./rails.ts";
 import { type Beyond, buildBeyond, buildHills, type Deck, decksOf, footing, type Ground, groundOf, type Hills, liningOf } from "./hills.ts";
+import { sandOnIslands } from "./islets.ts";
 import { buildingFragment, buildingVertex, carFragment, carVertex, FACADE, fallFragment, fallVertex, flatFragment, flatVertex, LIGHT, lightFragment, lightVertex, type Look, shadowFragment, shadowVertex, skyFragment, skyVertex } from "./shaders.ts";
 
 /** Bare soil, young crops and lush ones. */
@@ -35,6 +36,8 @@ export type SceneData = {
   /** Set only where the sea is in view: everything outside it is water. */
   land: number[][];
   piers: number[][];
+  /** Sandy beaches. Left out where the map has none. */
+  sand?: number[][];
   /** Land inside rivers and lakes. */
   islands: number[][];
   /** Set only where the ground isn't flat. Building heights then count from the ground under each one. */
@@ -67,6 +70,7 @@ export type SceneData = {
   inland?: boolean;
 };
 
+const UP = [0, 1, 0];
 const isBowl = ([height]: number[]) => height > 15;
 const fieldOf = (ring: THREE.Vector2[]) => {
   const middle = ring.reduce((m, p) => m.add(p), new THREE.Vector2()).divideScalar(ring.length);
@@ -87,21 +91,25 @@ export function buildingGeometry(data: Pick<SceneData, "buildings" | "stadiums" 
   let foot = 0;
   const all = cornersOf({ position: 3, normal: 3, aWall: 2, aBuild: 4 });
   type About = readonly [seed: number, kind: number, facade: number, height: number];
-  const put = (x: number, y: number, z: number, n: readonly number[], u: number, v: number, about: About, back?: number) => {
-    all.start();
-    all.add(x, y + foot, z);
-    all.add(n[0], n[1], n[2]);
-    all.add(u, v);
-    all.add(about[0], about[1], about[2], about[3]);
-    all.end(back);
+  const put = (x: number, y: number, z: number, n: readonly number[], u: number, v: number, about: About, back?: number) => all.put(x, y + foot, z, n[0], n[1], n[2], u, v, about, undefined, back);
+  /** An upright wall between two corners, as two triangles. */
+  const wall = (ax: number, az: number, bx: number, bz: number, low: number, high: number, nx: number, nz: number, from: number, to: number, down: number, up: number, about: About) => {
+    low += foot;
+    high += foot;
+    const first = all.put(ax, low, az, nx, 0, nz, from, down, about);
+    all.put(bx, low, bz, nx, 0, nz, to, down, about);
+    const across = all.put(bx, high, bz, nx, 0, nz, to, up, about);
+    all.again(first);
+    all.again(across);
+    all.put(ax, high, az, nx, 0, nz, from, up, about);
   };
   /** A box on a roof, turned to line up with the building. */
   const box = (cx: number, cy: number, along: THREE.Vector2, long: number, deep: number, from: number, high: number, about: About) => {
     const corner = (i: number, j: number) => [cx + (along.x * i * long - along.y * j * deep) / 2, cy + (along.y * i * long + along.x * j * deep) / 2];
     const c = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
     c.forEach((a, i) => {
-      const b = c[(i + 1) % 4], len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(b[1] - a[1]) / len, 0, (b[0] - a[0]) / len];
-      for (const [p, up, u] of [[a, 0, 0], [b, 0, len], [b, high, len], [a, 0, 0], [b, high, len], [a, high, 0]] as const) put(p[0], from + up, -p[1], n, u, up, about);
+      const b = c[(i + 1) % 4], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      wall(a[0], -a[1], b[0], -b[1], from, from + high, (b[1] - a[1]) / len, (b[0] - a[0]) / len, 0, len, 0, high, about);
     });
     for (const i of [0, 1, 2, 0, 2, 3]) put(c[i][0], from + high, -c[i][1], [0, 1, 0], 0, -1, about);
   };
@@ -118,15 +126,14 @@ export function buildingGeometry(data: Pick<SceneData, "buildings" | "stadiums" 
     ring.forEach((a, i) => {
       const b = ring[(i + 1) % ring.length];
       const len = a.distanceTo(b);
-      const n = [(b.y - a.y) / len, 0, (b.x - a.x) / len];
       const whole = len > BAY[facade] * 1.5, from = whole ? Math.ceil(bays) : bays;
       const to = from + (whole ? Math.round(len / BAY[facade]) : len / BAY[facade]);
-      for (const [p, y, u] of [[a, 0, from], [b, 0, to], [b, h, to], [a, 0, from], [b, h, to], [a, h, from]] as const) put(p.x, y, -p.y, n, u, y, about);
+      wall(a.x, -a.y, b.x, -b.y, 0, h, (b.y - a.y) / len, (b.x - a.x) / len, from, to, 0, h, about);
       bays = to;
     });
     // Most flat roofs sit a little below the top of the wall.
     const deck = h > 7 ? h - 1 : h;
-    for (const tri of THREE.ShapeUtils.triangulateShape(ring, [])) for (const i of tri) put(ring[i].x, deck, -ring[i].y, [0, 1, 0], 0, -1, about, ring.length);
+    all.cover(THREE.ShapeUtils.triangulateShape(ring, []), (i) => put(ring[i].x, deck, -ring[i].y, UP, 0, -1, about, ring.length));
 
     // Lift housings and air handlers, sized to the roof and kept inside its edge.
     const area = Math.abs(THREE.ShapeUtils.area(ring));
@@ -265,39 +272,45 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const landmarks = new Map<number, Standing["solid"]>(), hidden = new Set<number>();
   let closed = false, rails: Awaited<ReturnType<typeof buildRails>> | null = null;
   const ground = groundOf(data.hills), decks = data.decks ?? [];
-  const detail = buildDetail({ ...extras, town: look.photo, conifers: look.conifers }, scene, () => Array.from(standing, (s) => s.solid.geometry), sun, ground, Boolean(data.hills), shadowOf);
+  const detail = buildDetail({ ...extras, town: look.photo, open: look.open, conifers: look.conifers }, scene, () => Array.from(standing, (s) => s.solid.geometry), sun, ground, Boolean(data.hills), shadowOf);
   const extra = { defines: detail.defines, uniforms: detail.uniforms };
 
   // Flat layers are painted in order without depth, so they never flicker against each other.
   const flat = (geometry: THREE.BufferGeometry, color: string, order: number, water = 0, lamp = 0, edge?: string) => {
     const mesh = new THREE.Mesh(
       geometry,
-      new THREE.ShaderMaterial({ defines: edge ? { ...extra.defines, EDGE: edge } : extra.defines, vertexShader: flatVertex, fragmentShader: flatFragment, uniforms: { ...extra.uniforms, ...light.uniforms, uFar, uSnow: snow, uLamp: { value: lamp }, uColor: { value: new THREE.Color(color) }, uWater: { value: water }, uTime: time }, depthWrite: false, side: THREE.DoubleSide }),
+      new THREE.ShaderMaterial({ defines: { ...extra.defines, ...(edge && { EDGE: edge }), ...(color === LIGHT.sand && { SAND: 1 }) }, vertexShader: flatVertex, fragmentShader: flatFragment, uniforms: { ...extra.uniforms, ...light.uniforms, uFar, uSnow: snow, uLamp: { value: lamp }, uColor: { value: new THREE.Color(color) }, uWater: { value: water }, uTime: time }, depthWrite: false, side: THREE.DoubleSide }),
     );
     mesh.renderOrder = order;
     mesh.frustumCulled = false;
     scene.add(mesh);
+    return mesh.material;
   };
   const coastal = !data.inland && data.land.length > 0, faded = look.fades && data.beyond ? data.beyond.half.toFixed(1) : undefined;
   flat(new THREE.PlaneGeometry(120_000, 120_000).rotateX(-Math.PI / 2), coastal ? LIGHT.water : (data.inland && look.wild) || look.ground, 0, coastal ? 1 : 0, 0, faded);
-  if (coastal) flat(flatGeometry(data.land.map(pairs)), look.ground, 1);
+  const shore = coastal ? flat(flatGeometry(data.land.map(pairs)), look.ground, 1) : null;
   await rest();
   let hills: ReturnType<typeof buildHills> | null = null;
   const farms = FIELDS.map((color, k) => ({ color, rings: (data.fields ?? []).filter(([shade]) => shade === k).map(([, ...r]) => r) })).filter(({ rings }) => rings.length);
   if (data.hills) {
-    const layer = (rings: number[][], color: string) => ({ geometry: flatGeometry(rings.map(pairs)), color });
-    const paint = [layer(data.land, look.ground), { ...layer(data.green, look.green), over: true }, ...farms.map(({ rings, color }) => ({ ...layer(rings, color), over: true })), layer(data.water, LIGHT.water), layer(data.islands, look.green), layer(data.piers, look.ground), { geometry: roadGeometry(data.roads), color: look.road, over: true }, { ...layer(data.stadiums.map(([, ...r]) => r), "#5f8746"), over: true }];
+    const layer = (rings: number[][], color: string) => ({ geometry: flatGeometry(rings.map(pairs)), color }), shores = (rings: number[][] = []) => (rings.length ? [{ ...layer(rings, LIGHT.sand), over: true }] : []);
+    const paint = [layer(data.land, look.ground), { ...layer(data.green, look.green), over: true }, ...farms.map(({ rings, color }) => ({ ...layer(rings, color), over: true })), ...shores(data.sand), layer(data.water, LIGHT.water), layer(data.islands, look.green), ...shores(sandOnIslands(data.sand, data.islands)), layer(data.piers, look.ground), { geometry: roadGeometry(data.roads), color: look.road, over: true }, { ...layer(data.stadiums.map(([, ...r]) => r), "#5f8746"), over: true }];
     // The layers and the ground each take a while on a phone, so the page gets a moment between them.
     await rest();
     hills = buildHills(data.hills, paint, { ...sun, ...extra.uniforms, uRoadColor: { value: new THREE.Color(look.road) } }, Boolean(data.beyond), Boolean(look.country), extras.stream, look.rock);
     scene.add(hills.mesh);
+    // From low down, a rim of the flat land shows between the hills and the water. On a beach it is sand too.
+    if (shore && hills.beaches) { shore.defines.SHORE = 1; Object.assign(shore.uniforms, hills.beaches); }
     if (data.hills?.tunnels) scene.add(liningOf(data.hills.tunnels.filter((t) => !t.bare)));
   } else {
     flat(flatGeometry(data.green.map(pairs)), look.green, 2);
     for (const { rings, color } of farms) flat(flatGeometry(rings.map(pairs)), color, 2.5);
+    if (data.sand?.length) flat(flatGeometry(data.sand.map(pairs)), LIGHT.sand, 2.6);
     await rest();
     if (data.water.length) flat(flatGeometry(data.water.map(pairs)), LIGHT.water, 3, 1);
     if (data.islands.length) flat(flatGeometry(data.islands.map(pairs)), look.green, 3.2);
+    const islets = sandOnIslands(data.sand, data.islands);
+    if (islets.length) flat(flatGeometry(islets.map(pairs)), LIGHT.sand, 3.3);
     if (data.piers.length) flat(flatGeometry(data.piers.map(pairs)), look.ground, 3.5);
     flat(roadGeometry(data.roads), look.road, 4, 0, 1);
   }
@@ -314,7 +327,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const skins = new Map<string, THREE.ShaderMaterial>(), paintFor = (defines: Defines) => { const key = Object.keys(defines).join(), p = skins.get(key) ?? paintOf(defines); skins.set(key, p); return p; };
   /** Squares that just arrived, on their way to fully visible. */
   const arriving = new Set<Standing>();
-  const compactOf = (g: THREE.BufferGeometry) => { g.computeBoundingBox(); return compact(g); };
+  const compactOf = (g: THREE.BufferGeometry) => compact(bounds(g));
   const makeStanding = (make: Standing["make"], defines: Defines, fresh: boolean, measure: boolean, model?: number): Standing => {
     const geometry = make();
     let fade: THREE.ShaderMaterial | undefined;
