@@ -114,13 +114,11 @@
     "recorded": 136,
     "floors": 1167,
     "guessed": 42897,
-    "sections": 2475,
+    "sections": 516,
     "bridges": 1421,
     "trees": 67177,
     "mappedTrees": 7177,
-    "canopy": 77736,
-    "measured": 42649,
-    "notMeasured": 1555
+    "canopy": 77736
   },
   "relief": 117,
   "built": "2026-12-26",
@@ -262,14 +260,6 @@
       "license": "Public domain",
       "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
       "used": "Aerial photos, and where trees stand in parks"
-    },
-    {
-      "name": "US Geological Survey 3DEP",
-      "license": "Public domain",
-      "url": "https://www.usgs.gov/3d-elevation-program",
-      "used": "Building heights and ground heights from the 2024 laser scan"
     }
-  ],
-  "measured": "2026-12-26",
-  "heights": "Measured by the 2024 laser scan where possible, otherwise from OpenStreetMap or estimated"
+  ]
 }
