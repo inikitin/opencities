@@ -718,7 +718,7 @@
       "name": "Główny Urząd Geodezji i Kartografii (GUGiK), surface model (NMPT), edited by OpenCities",
       "license": "Free for any use, with the source named",
       "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
-      "used": "Shapes of the Copernicus Science Centre, POLIN Museum, National Stadium, Złota 44, Palace of Culture and Science, Royal Castle, Palace on the Isle, St. John's Archcathedral and the ten bridges over the Vistula, with the heights of their roads. Heights of the marquees at the Saxon Palace site, the Wodozbiór and its mound, and the trees of the Saxon Garden. The roof of Warszawa Centralna station, and the depth of the sunken square at Centrum metro station with its pavilion, steps and trees. Heights of the pavilions and vessels of the Vistula Boulevards, of 14 skyscrapers, of the buildings of three universities, of the buildings and terraces of the Royal Łazienki, and of the trees there and in the Warsaw Zoo"
+      "used": "Shapes of the Copernicus Science Centre, POLIN Museum, National Stadium, Złota 44, Palace of Culture and Science, Royal Castle, Palace on the Isle, St. John's Archcathedral and the ten bridges over the Vistula, with the heights of their roads. Heights of the marquees at the Saxon Palace site, the Wodozbiór and its mound, and the trees of the Saxon Garden. The roof of Warszawa Centralna station, and the depth of the sunken square at Centrum metro station with its pavilion, steps and trees. Heights of the pavilions and vessels of the Vistula Boulevards, of 14 skyscrapers, of the buildings of three universities, of the buildings and terraces of the Royal Łazienki, of Teatr Wielki, and of the trees there and in the Warsaw Zoo"
     },
     {
       "name": "Główny Urząd Geodezji i Kartografii (GUGiK), aerial photo of April 27, 2025, edited by OpenCities",
@@ -760,7 +760,7 @@
       "name": "Główny Urząd Geodezji i Kartografii (GUGiK), ground heights (NMT) 2025, edited by OpenCities",
       "license": "Free for any use, with the source named",
       "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-terenu-nmt/",
-      "used": "Ground of the Warsaw Escarpment and the banks of the Vistula between the Citadel and Trasa Łazienkowska. Heights of the railway tracks, and their cuttings"
+      "used": "Ground of the Warsaw Escarpment and the banks of the Vistula between the Citadel and Trasa Łazienkowska. Ground of Theatre Square and under Teatr Wielki. Heights of the railway tracks, and their cuttings"
     },
     {
       "name": "pablo-mano",
@@ -803,6 +803,12 @@
       "license": "ODbL-1.0",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/warsaw-new-town.mjs",
       "used": "Shapes of the Supreme Court, the Warsaw Uprising Monument and the New Town Market Square, made from OpenStreetMap and GUGiK data"
+    },
+    {
+      "name": "pablo-mano",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/warsaw-teatr-wielki.mjs",
+      "used": "Shape of Teatr Wielki, the Grand Theatre, with its statues, hedges and paving on Theatre Square, made from OpenStreetMap and GUGiK data"
     },
     {
       "name": "pablo-mano",

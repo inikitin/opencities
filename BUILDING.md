@@ -202,6 +202,7 @@ What we have learned so far about building cities, towns and national parks, and
 - **Glass railings light up at night.** The engine lights `glass` like rooms, so draw railings and screens that have no room behind them as `paint`.
 - **Two walls in one plane flicker.** The inside of a roof edge drawn exactly on the outer wall showed through it in patches. Set it about 0.35 m in.
 - **Measure roofs in Poland from the surface model.** GUGiK's NMPT of 2025 has a point every 0.5 m. It showed slanted roofs, steps and masts that OpenStreetMap draws as flat blocks.
+  - **Compare the ground with a survey before you draw a big building.** The usual ground heights can have a wide roof in them. Warsaw's Teatr Wielki stood on a false hill up to 10 m high, and so did the square in front. `site/scripts/art/warsaw-teatr-ground.mjs` lowers the ground there to GUGiK's survey and blends it at the edges. Afterward, run the drawings that lie on that ground again.
 - **Check the mapped trees in a park.** A big city can have more mapped trees than the 40,000 the builder keeps, and a park in the middle can lose most of its own.
 - **Photos can fail at full size.** The builder then asks for quarters. If `far.webp` and `far-small.webp` are nearly the same size, the photo came back small, so run the command again later.
 
