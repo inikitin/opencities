@@ -897,7 +897,6 @@
     "use": "guest_house"
   },
   "w736401944": {
-    "name": "EarnHouuse",
     "use": "house"
   },
   "w751053182": {
@@ -971,7 +970,6 @@
     "name": "Convention Center"
   },
   "w764493720": {
-    "name": "Chamchuri House",
     "use": "residential"
   },
   "w764493721": {
@@ -1243,9 +1241,6 @@
     "name": "Bussok Royal Chariot Garage",
     "use": "museum"
   },
-  "w959984498": {
-    "name": "Ruenrudee House"
-  },
   "w960019769": {
     "name": "Bonjour Cafe",
     "use": "cafe"
@@ -1376,7 +1371,6 @@
     "use": "clinic"
   },
   "w960685088": {
-    "name": "The Precious Resistance",
     "use": "residential"
   },
   "w960685090": {
@@ -1413,11 +1407,9 @@
     "use": "cafe"
   },
   "w960685131": {
-    "name": "Thai House",
     "use": "house"
   },
   "w960685134": {
-    "name": "บ้าน จุตรทัศนัย",
     "use": "house"
   },
   "w960685140": {
@@ -1621,9 +1613,6 @@
   "w960771487": {
     "name": "Nakhon Pathom 2",
     "use": "restaurant"
-  },
-  "w960771488": {
-    "name": "บ้านแม่คำแล"
   },
   "w960771489": {
     "name": "Sukhothai",
@@ -2159,7 +2148,6 @@
     "name": "Phra That Don Chom Thong"
   },
   "w964468589": {
-    "name": "Chai Mueng House",
     "use": "house"
   },
   "w964468591": {
@@ -2244,7 +2232,6 @@
     "use": "restaurant"
   },
   "w965783892": {
-    "name": "Pornpininavarakit House",
     "use": "house"
   },
   "w965783893": {
@@ -2367,7 +2354,6 @@
     "use": "house"
   },
   "w968199879": {
-    "name": "Sudaporn House",
     "use": "house"
   },
   "w968331332": {
@@ -2522,29 +2508,23 @@
     "name": "Elderly Health Promotion and Rehabilitation Center"
   },
   "w969559271": {
-    "name": "Ruen Thiraenthiradet 2",
     "height": 4,
     "use": "house"
   },
   "w969559273": {
-    "name": "Pimchoke House",
     "use": "house"
   },
   "w969559281": {
-    "name": "บ้านผุลติพันธ์ุ",
     "height": 7.4,
     "use": "house"
   },
   "w969559283": {
-    "name": "บ้านผ่องพรรณ",
     "use": "house"
   },
   "w970000836": {
-    "name": "Suebjit House",
     "use": "house"
   },
   "w970000837": {
-    "name": "Wongchai House",
     "use": "house"
   },
   "w970594734": {
@@ -2591,7 +2571,6 @@
     "use": "music_school"
   },
   "w973413247": {
-    "name": "Putahraksa House",
     "use": "house"
   },
   "w973547920": {
@@ -2603,11 +2582,9 @@
     "use": "apartments"
   },
   "w974308927": {
-    "name": "56 อินทะชัย",
     "use": "house"
   },
   "w986851392": {
-    "name": "Insawan House",
     "use": "house"
   },
   "w986855267": {
@@ -2623,12 +2600,10 @@
     "use": "yes"
   },
   "w989767043": {
-    "name": "Lakshmi House",
     "height": 7.4,
     "use": "house"
   },
   "w989767045": {
-    "name": "Gobgip House",
     "use": "house"
   },
   "w990468218": {
@@ -2636,7 +2611,6 @@
     "use": "guide"
   },
   "w990468261": {
-    "name": "Rangsikul House",
     "use": "house"
   },
   "w990683006": {
@@ -2645,7 +2619,6 @@
     "website": "https://phatchaa.weebly.com"
   },
   "w990683012": {
-    "name": "Sriwanyot House",
     "use": "house"
   },
   "w990683015": {
@@ -2683,7 +2656,6 @@
     "use": "dormitory"
   },
   "w997332346": {
-    "name": "Dear Chef House",
     "use": "house"
   },
   "w997332348": {
@@ -2691,7 +2663,6 @@
     "use": "dormitory"
   },
   "w997332350": {
-    "name": "Pikul House",
     "use": "house"
   },
   "w997641682": {
@@ -2704,18 +2675,15 @@
     "website": "https://food.grab.com/th/th/restaurant/lap-pla-doi-tong-ลาบปลาดอยตอง-ซอยราชโยธา-3-delivery/3-CY23AFVJBFLYDE"
   },
   "w997641719": {
-    "name": "Thep Pranee House",
     "use": "house"
   },
   "w997641725": {
     "name": "Sunshine Mart"
   },
   "w997955902": {
-    "name": "Sawat Aree House",
     "use": "house"
   },
   "w997955905": {
-    "name": "Nong Som House",
     "use": "house"
   },
   "w997955917": {
@@ -3010,7 +2978,6 @@
     "use": "restaurant"
   },
   "w1036773863": {
-    "name": "บ้านอินวงศ์",
     "use": "house"
   },
   "w1036773887": {
@@ -3172,15 +3139,12 @@
     "name": "Helmet Store"
   },
   "w1075269230": {
-    "name": "Panhug House",
     "use": "house"
   },
   "w1075277129": {
-    "name": "Somboon House",
     "use": "house"
   },
   "w1075277141": {
-    "name": "Baan Srisawat 99",
     "use": "house"
   },
   "w1075277153": {
@@ -3213,11 +3177,9 @@
     "website": "https://baansilphotel.top/"
   },
   "w1075480851": {
-    "name": "Ratchain House",
     "use": "house"
   },
   "w1075480882": {
-    "name": "Chucharoen House",
     "use": "house"
   },
   "w1075480901": {
@@ -3233,7 +3195,6 @@
     "use": "arts_centre"
   },
   "w1083152658": {
-    "name": "Dab Duang House",
     "use": "house"
   },
   "w1083152662": {
@@ -3274,11 +3235,9 @@
     "name": "Chiang Rai Small Car Association"
   },
   "w1085548279": {
-    "name": "Baan Tawan",
     "use": "house"
   },
   "w1085548288": {
-    "name": "freistaal bayern",
     "use": "house"
   },
   "w1085548310": {
@@ -3286,15 +3245,12 @@
     "use": "apartments"
   },
   "w1085548338": {
-    "name": "Kulaya House",
     "use": "house"
   },
   "w1085548349": {
-    "name": "Duangkaew House",
     "use": "house"
   },
   "w1085548352": {
-    "name": "Dara House",
     "use": "house"
   },
   "w1085548369": {
@@ -3306,7 +3262,6 @@
     "use": "restaurant"
   },
   "w1085854815": {
-    "name": "Chirada House",
     "use": "house"
   },
   "w1085854839": {
@@ -3426,7 +3381,6 @@
     "name": "Lek's"
   },
   "w1105799305": {
-    "name": "Karina House",
     "use": "house"
   },
   "w1107921051": {
@@ -3489,7 +3443,6 @@
     "use": "school"
   },
   "w1109542693": {
-    "name": "Palajuum",
     "use": "house"
   },
   "w1109542703": {
@@ -3512,16 +3465,13 @@
     "name": "B-Quik"
   },
   "w1110796002": {
-    "name": "Bann Nidi",
     "height": 7.4,
     "use": "house"
   },
   "w1110796005": {
-    "name": "CK. House",
     "use": "house"
   },
   "w1110796035": {
-    "name": "Baan Shetawan",
     "use": "house"
   },
   "w1110932838": {
@@ -3538,7 +3488,6 @@
     "use": "apartments"
   },
   "w1110932849": {
-    "name": "Baan Dara",
     "use": "terrace"
   },
   "w1111529204": {
@@ -3580,7 +3529,6 @@
     "use": "apartments"
   },
   "w1115228432": {
-    "name": "Tongkorn House",
     "use": "house"
   },
   "w1115228444": {
@@ -3601,15 +3549,12 @@
     "use": "restaurant"
   },
   "w1117776765": {
-    "name": "Baan Kong",
     "use": "house"
   },
   "w1123043337": {
-    "name": "Siriganya House",
     "use": "house"
   },
   "w1123043343": {
-    "name": "Kiang Kham House",
     "use": "house"
   },
   "w1123234637": {
