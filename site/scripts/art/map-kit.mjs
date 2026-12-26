@@ -7,6 +7,7 @@ import { lightShape, packNear, sheetOf, soup } from "../../../packages/opencitie
 import { surfaceOf } from "../../../packages/opencities/src/builder/glb.mjs";
 import { addToScene, saveModel } from "../../../packages/opencities/src/builder/landmark.mjs";
 import { groundOf } from "../../../packages/opencities/src/engine/hills.ts";
+import { sunk } from "../../../packages/opencities/src/engine/pit.ts";
 import { masonry } from "./masonry.mjs";
 
 const { PI, cos, sin, hypot } = Math;
@@ -14,6 +15,11 @@ export const folder = new URL("../../../places/pl/warsaw/", import.meta.url).pat
 export const read = (f) => JSON.parse(readFileSync(f, "utf8")), hills = read(`${folder}scene.json`).hills, viewed = groundOf(hills), smooth = groundFrom(hills);
 /** The ground as the viewer draws it, before anything is cut into it. Points are [east, north] in meters from the map's center. */
 export const ground = (x, y) => viewed(x, -y);
+/** The ground with the cuts whose names begin with `start`, in meters above the sea. */
+export function viewedWith(start) {
+  const pits = read(`${folder}place.json`).pits.filter((p) => p.name.startsWith(start)), at = ([lat, lon, h]) => [(lon - CENTER[1]) * KX, (CENTER[0] - lat) * KY, ...(h === undefined ? [] : [h - hills.low])], cut = sunk(viewed, pits.map(({ edge, floor }) => ({ edge: edge.map(at), floor: floor.map((f) => f.map(at)) })));
+  return (x, y) => cut(x, -y) + hills.low;
+}
 export const spotted = ([x, y]) => [CENTER[0] + y / KY, CENTER[1] + x / KX].map((v) => Math.round(v * 1e7) / 1e7);
 
 /** Strokes of the capital letters on the signs, on a grid 4 wide and 6 high. */
@@ -53,6 +59,12 @@ export function model(spot) {
   };
   return m;
 }
+/** Writes cuts into the ground in place.json, one piece of floor to a line, so nothing else in the file changes. Cuts that `own` doesn't name belong to another drawing and stay. */
+export function putPits(own, pits) {
+  const file = `${folder}place.json`, text = readFileSync(file, "utf8"), all = [...(JSON.parse(text).pits ?? []).filter((p) => !own(p.name)), ...pits];
+  const lines = `  "pits": [\n${all.map((p) => `    {\n      "name": ${JSON.stringify(p.name)},\n      "edge": ${JSON.stringify(p.edge)},\n      "floor": [\n${p.floor.map((f) => `        ${JSON.stringify(f)}`).join(",\n")}\n      ]\n    }`).join(",\n")}\n  ],\n`;
+  writeFileSync(file, text.replace(/ {2}"pits": \[\n[^]*?\n {2}\],\n/, "").replace('  "sources": [', () => `${lines}  "sources": [`));
+}
 export const turning = (r) => r.reduce((n, [x, y], i) => { const [a, b] = r[(i + 1) % r.length]; return n + x * b - a * y; }, 0);
 
 /** Draws a model and puts it on the map. `o.make(true)` draws the light shape for the view from far away. */
@@ -60,7 +72,7 @@ export async function putOnMap(id, o, source) {
   const json = (f) => read(`${folder}${f}`);
   const m = o.make(false), full = m.soup(), { corners, faces } = await lightShape(o.make(true).soup()), scene = json("scene.json"), place = json("place.json"), outlines = outlinesOf(scene);
   if (!outlines.has(o.building)) outlines.set(o.building, []);
-  const made = { id, name: o.name, building: o.building, by: "pablo-mano", at: m.at, source, license: "ODbL-1.0", near: true, replaces: o.replaces ?? [], notes: o.notes, corners, faces };
+  const made = { id, name: o.name, building: o.building, by: "pablo-mano", at: m.at, source, license: "ODbL-1.0", near: true, replaces: o.replaces ?? [], ...(o.open && { open: true }), notes: o.notes, corners, faces };
   const bad = checkModel(made, `${id}.json`, { center: place.center, reach: scene.reach, outlines });
   if (bad.length) throw new Error(bad.join("\n"));
   const near = await packNear(full, await sheetOf([]));

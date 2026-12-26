@@ -1,8 +1,7 @@
 // Warszawa Centralna station and the sunken square at Centrum metro station, called Patelnia, drawn in code and put on the map.
 // Outlines, columns, steps and lamps come from OpenStreetMap. Heights are measured from GUGiK's open surface model.
 // Run with: node site/scripts/art/centrum.mjs [names]. The square is cut into the map's ground, so run it again after the ground changes.
-import { readFileSync, writeFileSync } from "node:fs";
-import { folder, ground, hills, model, putOnMap, read, spotted, turning } from "./map-kit.mjs";
+import { folder, ground, hills, model, putOnMap, putPits, read, spotted, turning } from "./map-kit.mjs";
 import { grow } from "./masonry.mjs";
 
 const { PI, cos, sin, hypot, max, min, abs, sqrt } = Math;
@@ -252,10 +251,7 @@ const chosen = process.argv.slice(2), json = (f) => read(`${folder}${f}`);
 if (!chosen.length || chosen.includes("metro-centrum-patelnia")) {
   const low = hills.low, high = ([x, y, h]) => [...spotted([x, y]), Math.round((h + low) * 100) / 100];
   const pits = PITS.map(({ name, edge, floor }) => ({ name, edge: edge.map(spotted), floor: floor.map((f) => f.map(high)) }));
-  // Written into the text as it is, one piece of floor to a line, so nothing else in the file changes.
-  const lines = `  "pits": [\n${pits.map((p) => `    {\n      "name": ${JSON.stringify(p.name)},\n      "edge": ${JSON.stringify(p.edge)},\n      "floor": [\n${p.floor.map((f) => `        ${JSON.stringify(f)}`).join(",\n")}\n      ]\n    }`).join(",\n")}\n  ],\n`;
-  const text = readFileSync(`${folder}place.json`, "utf8").replace(/ {2}"pits": \[\n[^]*?\n {2}\],\n/, "");
-  writeFileSync(`${folder}place.json`, text.replace('  "sources": [', () => `${lines}  "sources": [`));
+  putPits((name) => name.startsWith("Patelnia"), pits);
   console.log(`Pits: ${pits.reduce((n, p) => n + p.edge.length, 0)} corners, the square is ${(ground(-40, -1052) - FLOOR).toFixed(1)} to ${(ground(1.4, -1086.8) - FLOOR).toFixed(1)} m deep`);
 }
 for (const [id, o] of Object.entries(ALL)) {

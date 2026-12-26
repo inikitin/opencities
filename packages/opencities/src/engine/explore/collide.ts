@@ -125,7 +125,9 @@ export function worldOf(solids: Solid[], ground: Ground, decks: Deck[], roof: (s
         }
         if (!moved) break;
       }
-      if (pits.length && sunken(p.x, p.z) && pushIn(ground, p, radius, STEP)) touched = true;
+      // A tunnel that begins in a pit is a way through its wall.
+      const y = p.y, free: Ground = tunnels.length ? (x, z) => (tunnelAt(tunnels, x, y, z) ? -Infinity : ground(x, z)) : ground;
+      if (pits.length && sunken(p.x, p.z) && pushIn(free, p, radius, STEP)) touched = true;
       const padding = radius + WALL_HALF;
       const bore = tunnels.length ? tunnelAt(tunnels, p.x, p.y, p.z, 0, padding) : null;
       if (!bore) return touched;

@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { aside } from "./aside.ts";
 import { type Pit, pitWalls, sunk } from "./pit.ts";
-import { APPROACH, CLEARANCE, openings, WALL_HALF, type Tunnel } from "./tunnel.ts";
+import { CLEARANCE, openings, WALL_HALF, type Tunnel } from "./tunnel.ts";
 import { cornersOf } from "./corners.ts";
 import { picture } from "./detail.ts";
 import { type Fine, finerOf } from "./fine.ts";
@@ -252,10 +252,14 @@ function pitsOf(hills: Hills, pits: Pit[], material: THREE.ShaderMaterial) {
   const under = new THREE.ShaderMaterial({ defines: { ...material.defines }, vertexShader: material.vertexShader, fragmentShader: material.fragmentShader, uniforms: material.uniforms, side: THREE.DoubleSide });
   // Each side of an edge, from one corner to the next. Together they say whether a spot is inside.
   const sides = pits.flatMap(({ edge }) => edge.map(([x, z], i) => { const [a, b] = edge[(i + 1) % edge.length]; return new THREE.Vector4(x, z, a, b); }));
-  const box = new THREE.Box2().setFromPoints(sides.map((s) => new THREE.Vector2(s.x, s.y)));
+  // Each pit has a box of its own, so only the ground right around it looks at its sides.
+  let last = 0;
+  const boxes = pits.map(({ edge }) => { const box = new THREE.Box2().setFromPoints(edge.map(([x, z]) => new THREE.Vector2(x, z))); return new THREE.Vector4(box.min.x, box.min.y, box.max.x, box.max.y); });
   material.defines.PITS = sides.length;
+  material.defines.PIT_BOXES = boxes.length;
   material.uniforms.uPit = { value: sides };
-  material.uniforms.uPitBox = { value: new THREE.Vector4(box.min.x, box.min.y, box.max.x, box.max.y) };
+  material.uniforms.uPitBox = { value: boxes };
+  material.uniforms.uPitEnd = { value: pits.map(({ edge }) => (last += edge.length)) };
   const { position, normal } = pitWalls(pits, groundOf({ ...hills, pits: undefined }), (ring) => THREE.ShapeUtils.triangulateShape(ring.map(([x, z]) => new THREE.Vector2(x, z)), []));
   const mesh = new THREE.Mesh(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(position, 3)).setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3)), under);
   return mesh;
@@ -266,9 +270,9 @@ function portals(material: THREE.ShaderMaterial, tunnels: Tunnel[]) {
   const cuts = openings(tunnels);
   if (!cuts.length) return;
   material.defines.TUNNELS = cuts.length;
-  material.defines.APPROACH = APPROACH.toFixed(1);
+  material.defines.CLEARANCE = CLEARANCE.toFixed(1);
   material.uniforms.uEntry = { value: cuts.map(({ from, width }) => new THREE.Vector4(...from, width / 2)) };
-  material.uniforms.uExit = { value: cuts.map(({ to }) => new THREE.Vector4(...to, CLEARANCE)) };
+  material.uniforms.uExit = { value: cuts.map(({ to, approach }) => new THREE.Vector4(...to, approach)) };
 }
 
 export function liningOf(tunnels: Tunnel[]) {

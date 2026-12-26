@@ -285,7 +285,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     await rest();
     hills = buildHills(data.hills, paint, { ...sun, ...extra.uniforms, uRoadColor: { value: new THREE.Color(look.road) } }, Boolean(data.beyond), Boolean(look.country), extras.stream, look.rock);
     scene.add(hills.mesh);
-    if (data.hills?.tunnels) scene.add(liningOf(data.hills.tunnels));
+    if (data.hills?.tunnels) scene.add(liningOf(data.hills.tunnels.filter((t) => !t.bare)));
   } else {
     flat(flatGeometry(data.green.map(pairs)), look.green, 2);
     await rest();
