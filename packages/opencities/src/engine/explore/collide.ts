@@ -100,10 +100,10 @@ export function worldOf(solids: Solid[], ground: Ground, decks: Deck[], roof: (s
           // In a gate, people walk under the wall, and slide along its sides.
           const gate = s.gates?.flatMap((g) => { const at = inGate(g, p.x, p.y, p.z), room = g.half - radius; return at && room > 0 && Math.abs(at.side) < g.half ? [{ ...at, room }] : []; })[0];
           if (gate && Math.abs(gate.side) <= gate.room + 1e-6) continue;
+          if (gate && roof(s, p.x, p.z) > p.y + STEP) { const by = Math.sign(gate.side) * gate.room - gate.side; p.x += gate.sin * by; p.z += gate.cos * by; moved = touched = true; continue; }
           // Above this part of the roof there is no wall. From outside, look just past the edge.
           const past = isIn || near < 1e-6 ? 0 : -(near + 0.4) / near, high = roof(s, p.x + nx * past, p.z + nz * past);
           if (high <= p.y + (p.y > ground(p.x, p.z) + 2 ? CLIMB : STEP)) continue;
-          if (gate) { const by = Math.sign(gate.side) * gate.room - gate.side; p.x += gate.sin * by; p.z += gate.cos * by; moved = touched = true; continue; }
           const k = near > 1e-6 ? (isIn ? -(near + radius) : radius - near) / near : 0;
           p.x += nx * k; p.z += nz * k;
           moved = touched = true;
