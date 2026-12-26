@@ -148,6 +148,7 @@
     {"id":"w24616919","name":"Petco Park","wikidata":"Q1194586","shape":[{"ends":[[32.70835,-117.15695],[32.70615,-117.15695]],"width":190,"low":4,"high":42}],"names":{"zh":"沛可公园球场","es":"Petco Park","fr":"PETCO Park","ja":"ペトコ・パーク","de":"PETCO Park","pt":"PETCO Park","it":"Petco Park","ko":"펫코 파크","hi":"पेटको पार्क","pl":"Petco Park","ru":"Петко-парк","he":"פטקו פארק","ar":"ملعب بيتكو بارك","tr":"Petco Park"}},
     {"id":"w1538967145","name":"San Diego–Coronado Bridge","wikidata":"Q2062395","names":{"zh":"圣迭戈－科罗纳多大桥","es":"Puente del Coronado","fr":"San Diego-Coronado Bridge","de":"San Diego Coronado Bay Bridge","it":"San Diego-Coronado Bridge","he":"גשר סן דייגו-קורונדו","fi":"San Diego–Coronado Bridge","ar":"جسر كورونادو"}}
   ],
+  "private": ["w615918882", "w642433088", "w675098449", "w675098877", "w875994321"],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
