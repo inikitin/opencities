@@ -140,6 +140,7 @@
     {"id":"w885400249","name":"Auwal Mosque","wikidata":"Q4026797","names":{"fr":"Auwal Mosque","de":"Auwal-Moschee","ru":"Авваль","ar":"المسجد الأول","id":"Masjid Auwal"}},
     {"id":"w1524822758","name":"Cape Town City Hall","wikidata":"Q4817466","names":{"zh":"开普敦市政厅","es":"Palacio consistorial de Ciudad del Cabo","de":"Cape Town City Hall","it":"Municipio di Città del Capo","pl":"Ratusz w Kapsztadzie","ru":"Кейптаунская ратуша","fi":"Kapkaupungin kaupungintalo","id":"Balai Kota Cape Town"}}
   ],
+  "private": ["w544153126"],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
