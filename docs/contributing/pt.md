@@ -7,6 +7,7 @@ O jeito mais fácil é deixar sua IA preparar tudo. Copie um prompt de [openciti
 ## Nossos cinco princípios
 
 1. **Abertura.** Não adicione nada ilegal nem privado. Adicione só o que todos podem usar: seu próprio trabalho ou fontes com licença aberta, com os créditos. Nunca copie do Google, da Apple ou de outros mapas fechados. Se tiver dúvida sobre os direitos, deixe de fora.
+   - **[Nunca mostre um país](../../AGENTS.md#name-places-without-a-country)** no site: nem nome, código, bandeira ou fronteira, só a cidade e seu estado ou província.
 2. **Velocidade.** Cada lugar fica dentro dos nossos [limites de velocidade](../../README.md#keep-every-place-fast), também no celular. Não precisa ser o mais rápido possível.
 3. **Fiel ao lugar real.** Não mostre nada claramente falso nem engane ninguém de propósito. Erros pequenos não são problema, porque podem ser corrigidos depois.
 4. **Simplicidade.** Adicionar mais é bem-vindo, desde que não encha a tela de botões, rótulos ou painéis nem sobrecarregue as pessoas.
