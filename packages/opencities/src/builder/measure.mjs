@@ -127,9 +127,9 @@ export async function measure(folder, say = console.log) {
   const open = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = open("place.json"), scene = open("scene.json"), { center } = place;
   if (!place.built) throw new Error(`${place.name} was measured before this command existed.`);
   if (place.measured) throw new Error(`${place.name} is already measured. To measure it again, build it again with "npm run new" first.`);
-  const half = Math.round(place.reach * 1.05), found = await newestScan(center);
+  const half = Math.round(place.reach * 1.05), found = await newestScan(center, half, say);
   if (!found) throw new Error(`No public laser scan covers ${place.name} yet.`);
-  const scan = await readScan(found.name, center, half, { say }), { n } = scan;
+  const scan = await readScan(found, center, half, { say }), { n } = scan;
   // Some scans tell the ground from everything else and nothing more, as King County's 2021 one does.
   // The highest point inside a building's outline is then taken for its roof, and the trees the map came with stay.
   const sorted = sortedOut(scan);
