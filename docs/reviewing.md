@@ -41,6 +41,7 @@ The order matters: when two of them pull against each other, the higher one wins
 
 - **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else.
 - **Never merge your own.** Ask one of the others.
+- **First-time contributors go first.** Where you can, take a pull request from somebody with nothing merged yet before the others. This changes only the order: every rule on this page still applies.
 - **Review at most 5 a day from one contributor,** counting what all of us reviewed, merged or not, so everyone gets a turn. The rest wait for the next day, and that says nothing about their quality. This lists what somebody had merged today. Add the ones that we sent back with questions:
 
   ```sh
@@ -172,7 +173,7 @@ Copy this into your notes for each review.
 
 **1. Read before you run**
 
-- [ ] Take the oldest open pull request first: `gh pr list --state open --json number,title,createdAt --jq 'sort_by(.createdAt)'`
+- [ ] Take first-time contributors first, then the oldest open pull request: `gh pr list --state open --json number,title,createdAt --jq 'sort_by(.createdAt)'`
 - [ ] Read the description, and every change outside `places/`. Read scripts before you run them, because they are someone else's code
 - [ ] See what changed in the rules since the branch started: `git diff $(git merge-base origin/main <branch>) origin/main -- AGENTS.md BUILDING.md`
 
