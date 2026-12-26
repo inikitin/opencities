@@ -8,11 +8,11 @@ The easiest way is to let your AI do the setup. Copy a prompt from [opencities.d
 
 They help you decide what to add, and help us decide what to merge. The most important comes first.
 
-1. **Openness.** Add only what everyone may use: your own work, or openly licensed sources with their credit. Never copy from Google, Apple or other closed maps. If you aren't sure about the rights, leave it out.
+1. **Openness.** Add nothing illegal and nothing private. Use only what everyone may use: your own work, or openly licensed sources with their credit. Never copy from Google, Apple or other closed maps. If you aren't sure about the rights, leave it out.
 2. **Speed.** Every place stays within our [speed limits](README.md#keep-every-place-fast), also on a phone. It doesn't have to be as fast as possible.
-3. **True to the real place.** Measure where you can, and mark what is estimated.
-4. **Simplicity.** Keep it easy to use and easy to understand. Above all, don't crowd the screen with more buttons, labels or panels.
-5. **Delight.** Add a detail when it is interesting, and makes the city better for the people who visit it.
+3. **True to the real place.** Show nothing that is obviously false, and never mislead on purpose. Small mistakes are fine, because anyone can correct them later.
+4. **Simplicity.** Adding more is fine, as long as it doesn't crowd the screen with buttons, labels or panels, or overwhelm people.
+5. **Delight.** Once the first four are met, make it as delightful as the available sources allow: for developers, and for players who just want to enjoy the place, above all when they explore it as an avatar.
 
 ## What happens to your pull request
 

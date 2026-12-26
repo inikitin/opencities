@@ -22,13 +22,13 @@ Every pull request is merged under the newest rules. Main moves quickly, so if t
 
 | Principle | Ask yourself | If not |
 | --- | --- | --- |
-| **1. Openness** | May everyone use it, with the right credit? | Leave it out, or use a simple shape |
+| **1. Openness** | Is it legal, free of anything private, and may everyone use it, with the right credit? | Leave it out, or use a simple shape |
 | **2. Speed** | Does it stay within every [speed limit](../README.md#keep-every-place-fast), and do the other cities too? It doesn't have to be as fast as possible | Make it lighter first |
-| **3. True to the real place** | Does it look like the real one, and does it say what is estimated? | Mark the estimate. Fix only what is plainly wrong |
-| **4. Simplicity** | Is the screen as calm as before, and is it still easy to use? | Find a simpler way, or leave it out |
-| **5. Delight** | Is it interesting, and does it make the city better for a visitor? | Leave it for later |
+| **3. True to the real place** | Is it free of anything obviously false or misleading on purpose? | Fix what is obviously false. Leave small mistakes for later, and don't be strict about them |
+| **4. Simplicity** | Does the screen stay clear of extra buttons and panels that overwhelm people? | Find a simpler way, or leave it out |
+| **5. Delight** | Does it give as much delight as the available sources allow, to developers and to players, above all when exploring as an avatar? | Suggest what would add more, but don't hold the merge for it |
 
-The order matters: when two of them pull against each other, the higher one wins. When none stands in the way, say yes to a detail that delights people.
+The order matters: when two of them pull against each other, the higher one wins. Once the first four are met, go for as much delight as you can.
 
 ## Who can merge
 

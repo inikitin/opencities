@@ -6,11 +6,11 @@ En kolay yol, hazırlığı yapay zekâna bırakmaktır. [opencities.dev](https:
 
 ## Beş ilkemiz
 
-1. **Açıklık.** Yalnızca herkesin kullanabileceği şeyleri ekle: kendi çalışmanı ya da kaynağını belirterek açık lisanslı kaynakları. Google, Apple veya diğer kapalı haritalardan asla kopyalama. Haklardan emin değilsen ekleme.
+1. **Açıklık.** Yasa dışı veya özel hiçbir şey ekleme. Yalnızca herkesin kullanabileceği şeyleri ekle: kendi çalışmanı ya da kaynağını belirterek açık lisanslı kaynakları. Google, Apple veya diğer kapalı haritalardan asla kopyalama. Haklardan emin değilsen ekleme.
 2. **Hız.** Her yer, telefonda da [hız sınırlarımızın](../../README.md#keep-every-place-fast) içinde kalır. Mümkün olan en hızlı olması gerekmez.
-3. **Gerçek yere sadakat.** Ölçebildiğini ölç, tahmini olanı belirt.
-4. **Sadelik.** Kullanımı ve anlaşılması kolay kalsın. Her şeyden önce, ekranı yeni düğmeler, etiketler veya panellerle doldurma.
-5. **Keyif.** Bir ayrıntıyı, ilginçse ve şehri ziyaret edenler için daha güzel kılıyorsa ekle.
+3. **Gerçek yere sadakat.** Açıkça yanlış olan hiçbir şeyi gösterme ve kimseyi bilerek yanıltma. Küçük hatalar sorun değil, çünkü sonradan düzeltilebilir.
+4. **Sadelik.** Ekranı düğmeler, etiketler veya panellerle doldurmadığı ve insanları bunaltmadığı sürece daha fazlasını eklemek sorun değil.
+5. **Keyif.** İlk dördü sağlandığında, eldeki kaynakların izin verdiği kadar keyifli yap: hem geliştiriciler için hem de sadece yerin tadını çıkarmak isteyen oyuncular için, özellikle avatarla gezerken.
 
 ## Pull request'ine ne olur
 
