@@ -10,6 +10,8 @@ The easiest way is to let your AI do the setup. Copy a prompt from [opencities.d
 2. **A person** looks at the result in 3D. Small mistakes don't hold it up, because anyone can fix them later.
 3. Once it is merged, it goes live on opencities.dev, and your GitHub username goes on the contributors page.
 
+**We review at most 5 pull requests per person per day,** so everyone gets a turn. You can open more, and the rest wait for the next day.
+
 ## Good first contributions
 
 - Click a building you know on the site, then "Refine this building".
