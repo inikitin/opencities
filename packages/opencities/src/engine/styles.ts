@@ -75,6 +75,8 @@ export const STYLES: Record<string, Look> = {
   jerusalem: { walls: ["#ddceb0", "#d3c19f", "#e4d8bf", "#cbb692", "#d9c9a9", "#e0d2b6"], roofs: ["#cbc4b5", "#b8b0a1", "#d8d2c5"], ground: "#b7a98c", road: "#66635f", green: "#687a4a", tiles: ["#a8674a", "#b0755a", "#98604a", "#b58a6c"], wild: "#8f8a62", glass: 0.15 },
   // Pale and yellow plaster, painted wood, gray concrete and some red brick, under gray, brown and black metal roofs. The roof colors were measured in the city's own photo.
   turku: { walls: ["#d8d0bf", "#c9b98d", "#bdb8ae", "#e4e0d6", "#97604e", "#b9a994"], roofs: ["#878683", "#95938f", "#a9a29a", "#787873"], ground: "#a09e95", road: "#646569", green: "#627a48", tiles: ["#888979", "#686d5d", "#555d51", "#7d5a4c", "#9c9889"], wild: "#5d6e4c", glass: 0.4 },
+  // Red and brown brick and pale plaster, with clay and dark gray tiles, as in towns on the lower Elbe.
+  wedel: { walls: ["#9a5a45", "#d9d2c4", "#8a5342", "#e6e1d6", "#b0705a", "#bcb3a4"], roofs: ["#a3a19c", "#87868a", "#bbb7ae"], ground: "#a09d92", road: "#636468", green: "#647f4b", tiles: ["#a4583f", "#8f4c3a", "#5a5c60", "#b0664a", "#6a4f46"], glass: 0.2, photo: 0.35 },
   desert: { walls: ["#cdb496", "#b99a7b", "#dccbb3", "#a98a70", "#c4ab8e", "#e3d8c7"], roofs: ["#d9d4ca", "#c0b7a9", "#a97c5c"], ground: "#b3a288", road: "#6d6a68", green: "#73824f", tiles: ["#a8674a", "#b4785a", "#94614c", "#b08a6c", "#bfa184"] },
   // Warm Mesopotamian buff brick, sandstone and pale plaster with flat sand roofs and date-palm green parks.
   baghdad: { walls: ["#d4c09e", "#c4ab85", "#dfd3be", "#b89b78", "#cbb694", "#e5ddd0"], roofs: ["#c8bfae", "#b3aa9a", "#d6cfc2"], ground: "#b5a68c", road: "#6b6865", green: "#5c7544", glass: 0.2 },
