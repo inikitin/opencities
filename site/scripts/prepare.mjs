@@ -54,8 +54,8 @@ if (preview) for (const file of [join(example, "index.html"), join(example, "tri
 rmSync(preview ? output : to, { recursive: true, force: true });
 mkdirSync(to, { recursive: true });
 // The viewer's own code divides a map into squares, so the site and the viewer always agree.
-const { outputFiles: [engine] } = await build({ stdin: { contents: 'export { cut } from "./squares.ts"; export { smallOnes } from "./heavy.ts"; export { pack } from "./pack.ts"; export { applyEdits, howKnown, flatten } from "./data.ts"; export { STYLES } from "./styles.ts";', resolveDir: join(site, "../packages/opencities/src/engine"), loader: "ts" }, bundle: true, format: "esm", platform: "node", write: false });
-const { cut, smallOnes, pack, applyEdits, howKnown, flatten, STYLES } = await import(`data:text/javascript;base64,${Buffer.from(engine.contents).toString("base64")}`);
+const { outputFiles: [engine] } = await build({ stdin: { contents: 'export { cut } from "./squares.ts"; export { smallOnes } from "./heavy.ts"; export { pack, packRows } from "./pack.ts"; export { applyEdits, howKnown, flatten } from "./data.ts"; export { STYLES } from "./styles.ts";', resolveDir: join(site, "../packages/opencities/src/engine"), loader: "ts" }, bundle: true, format: "esm", platform: "node", write: false });
+const { cut, smallOnes, pack, packRows, applyEdits, howKnown, flatten, STYLES } = await import(`data:text/javascript;base64,${Buffer.from(engine.contents).toString("base64")}`);
 const integrity = (data) => `sha256-${createHash("sha256").update(data).digest("base64")}`;
 const list = [], credits = {}, works = {};
 // GitHub usernames ignore capitals, so the same person always lands on one line.
@@ -95,8 +95,10 @@ for (const [id, folder] of source) {
   writeFileSync(join(target, "edits-light.json"), JSON.stringify({ ...edits, buildings: Object.fromEntries(Object.entries(edits.buildings).map(([k, { sections, ...b }]) => [k, b])) }));
   // A road through a hill, or a square below the street: latitude, longitude and meters above the sea at each corner.
   if ((place.tunnels || place.pits) && !preview) {
-    const [lat, lon] = place.center, low = zeroOf(data.hills, place), spot = ([a, b, up]) => [(b - lon) * 111320 * Math.cos(lat * Math.PI / 180), (lat - a) * 111320, ...(up === undefined ? [] : [up - low])];
+    const [lat, lon] = place.center, low = zeroOf(data.hills, place), spot = ([a, b, up]) => [(b - lon) * 111320 * Math.cos(lat * Math.PI / 180), (lat - a) * 111320, ...(up === undefined ? [] : [up - low])].map((v) => Math.round(v * 1000) / 1000);
     if (place.pits) data.hills.pits = place.pits.map(({ edge, floor }) => ({ edge: edge.map(spot), floor: floor.map((f) => f.map(spot)) }));
+    // The map's own file has them now, so the first file stays small.
+    delete place.pits;
     if (place.tunnels) data.hills.tunnels = place.tunnels.map(({ from, to, ...rest }) => ({ from: spot(from), to: spot(to), ...rest }));
   }
   // The map in squares, so the first view opens before the rest arrives.
@@ -112,10 +114,14 @@ for (const [id, folder] of source) {
   }
   const baseText = JSON.stringify(base), hash = createHash("sha256");
   // Pages still open from before a new version read `base`. Everyone else reads the smaller copy.
-  const files = [["base", baseText], ...(stream ? [] : [["base-packed", JSON.stringify(pack(base))]]), ...spots.map((spot) => {
+  const files = [["base", baseText], ...(stream ? [] : [["base-packed", JSON.stringify(pack(base))]]), ...spots.flatMap((spot) => {
     const text = JSON.stringify(rows.get(spot.key));
-    if (stream) spot.integrity = integrity(text);
-    return [spot.key, text];
+    if (stream) { spot.integrity = integrity(text); return [[spot.key, text]]; }
+    // Pages still open from before a new version read the first file. The second is kept only where it is clearly smaller.
+    const less = JSON.stringify(packRows(rows.get(spot.key)));
+    if (less.length > text.length - 4000) return [[spot.key, text]];
+    spot.packed = true;
+    return [[spot.key, text], [`${spot.key}-packed`, less]];
   // Every section of a very detailed building, for people who come close.
   }), ...[...details].map(([id, parts]) => [id, JSON.stringify(parts)]), ...later];
   for (const [name, text] of files) hash.update(name).update(text);
@@ -170,13 +176,15 @@ if (!preview) {
 }
 // Walking is in files of its own, so a site that only shows a map never downloads it.
 if (!preview) rmSync(join(output, "viewer"), { recursive: true, force: true });
+// Every built file carries the license notice, so it stays with copies.
+const banner = { js: `/*! OpenCities, https://opencities.dev | MIT License, (c) 2026 William Zhu and OpenCities contributors: https://github.com/william-wei-zhu/opencities/blob/main/LICENSE | City data: ODbL, visible credit required: https://github.com/william-wei-zhu/opencities/blob/main/ATTRIBUTION.md */` };
 const entryPoints = { opencities: join(root, "packages/opencities/src/engine/index.ts"), ...(preview && { trip: join(example, "trip.mjs") }) };
-await build({ entryPoints, bundle: true, splitting: true, minify: true, format: "esm", target: "es2022", outdir: output, chunkNames: "viewer/[name]-[hash]", logLevel: "warning" });
+await build({ entryPoints, bundle: true, splitting: true, minify: true, format: "esm", target: "es2022", outdir: output, chunkNames: "viewer/[name]-[hash]", banner, logLevel: "warning" });
 if (preview) {
   // A 502 on a static dependency otherwise strands the car before Retry exists.
   // Bundle the driving example independently. Its map squares still stream.
   await build({ entryPoints: { drive: join(example, "drive.mjs") }, bundle: true, minify: true,
-    format: "esm", target: "es2022", outdir: output, logLevel: "warning" });
+    format: "esm", target: "es2022", outdir: output, banner, logLevel: "warning" });
   for (const file of ["index.html", "drive.html"]) cpSync(join(example, file), join(output, file));
   cpSync(join(site, "public/drive/car.bin"), join(output, "car.bin"));
   const { writeProfile } = await import("../../examples/bay/profile.mjs");
