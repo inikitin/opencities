@@ -781,6 +781,12 @@
       "license": "ODbL-1.0",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/warsaw-wz.mjs",
       "used": "Shapes of the W-Z Route: both portals of its tunnel, walls, balustrades, stairs, viaduct and tram stops, made from OpenStreetMap and GUGiK data"
+    },
+    {
+      "name": "pablo-mano",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/warszawa-sign.mjs",
+      "used": "Shape of the Warszawa neon sign, drawn by eye from photos"
     }
   ]
 }
