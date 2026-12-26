@@ -139,6 +139,7 @@
     {"id":"w160327196","name":"Ascensor da Nazaré","wikidata":"Q6983348","shape":[{"ends":[[39.60429,-9.07408],[39.60377,-9.07386]],"width":14,"low":44,"high":80},{"ends":[[39.6049,-9.07433],[39.60429,-9.07408]],"width":14,"low":70,"high":112},{"ends":[[39.60377,-9.07386],[39.60335,-9.07368]],"width":14,"low":25,"high":56},{"ends":[[39.60335,-9.07368],[39.60283,-9.07346]],"width":14,"low":5,"high":34}],"names":{"fr":"Funiculaire de Nazaré","de":"Ascensor de Nazaré","pt":"Ascensor da Nazaré","it":"Funicolare di Nazaré","pl":"Elevador da Nazaré"}},
     {"id":"r13369966","name":"Praça de Touros","names":{"es":"Plaza de toros de Nazaré","de":"Praça de Toiros da Nazaré","pt":"Praça de Touros da Nazaré"}}
   ],
+  "private": ["w410760381", "w1065667309"],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
