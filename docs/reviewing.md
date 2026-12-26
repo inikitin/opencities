@@ -24,7 +24,7 @@ Every pull request is merged under the newest rules. Main moves quickly, so if t
 
 | Principle | Ask yourself | If not |
 | --- | --- | --- |
-| **1. Openness** | Is it legal, free of anything private, and may everyone use it, with the right credit? | Leave it out, or use a simple shape |
+| **1. Openness** | Is it legal, free of anything private, and may everyone use it, with the right credit? Does the site [never show a country](../AGENTS.md#name-places-without-a-country): no name, code, flag or border, only the city and its state or province? | Leave it out, or use a simple shape |
 | **2. Speed** | Does it stay within every [speed limit](../README.md#keep-every-place-fast), and do the other cities too? It doesn't have to be as fast as possible | Make it lighter first |
 | **3. True to the real place** | Is it free of anything obviously false or misleading on purpose? | Fix what is obviously false. Leave small mistakes for later, and don't be strict about them |
 | **4. Simplicity** | Does the screen stay clear of extra buttons and panels that overwhelm people? | Find a simpler way, or leave it out |
