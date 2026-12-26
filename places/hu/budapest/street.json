@@ -3251,7 +3251,7 @@
 {"id":"n13346199802","name":"Pita","kind":"fast_food","at":[47.50076,19.05084],"hours":"Su-We 11:30-23:00; Th-Sa 11:30-24:00"},
 {"id":"n13346206001","name":"Salt","kind":"bakery","at":[47.50035,19.05036],"address":"9 Zrínyi utca","hours":"Mo-Fr 07:30-19:00; Sa,Su 08:30-19:00"},
 {"id":"n13346787321","name":"Virág Ajándék","kind":"florist","at":[47.50686,19.03405],"hours":"Mo-Fr 10:00-19:00; Sa 10:00-14:00"},
-{"id":"n13346787322","name":"RL Kozmetika","kind":"beauty","at":[47.50688,19.03394],"hours":"\"+36 70 427 8257\""},
+{"id":"n13346787322","name":"RL Kozmetika","kind":"beauty","at":[47.50688,19.03394]},
 {"id":"n13346787331","name":"Meals Market","kind":"fast_food","at":[47.50679,19.03758],"hours":"Mo-Fr 11:00-18:00"},
 {"id":"n13347396070","name":"Cseriti Pont","kind":"charity","at":[47.52002,19.05757],"hours":"Mo-Sa 10:00-19:00"},
 {"id":"n13347950529","name":"Mátyás pékség","kind":"bakery","at":[47.48593,19.07086]},
