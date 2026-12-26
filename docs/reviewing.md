@@ -14,7 +14,9 @@ For maintainers and their AI agents. This is the order that worked, so a review 
 
 If you happen to notice something from the right side, mention it in the thank-you comment as an idea. Don't go looking for it, and don't fix it first.
 
-Every pull request is merged under the newest rules. Main moves quickly, so if the work is good, bring it up to date yourself and tell the contributor what you changed. Don't send it back for something you can fix in a few minutes.
+Every pull request is merged under the newest rules. Main moves quickly, so if the work is good, bring it up to date yourself and tell the contributor what you changed.
+
+**When it doesn't meet a requirement, ask the contributor to fix it,** such as a logo, a source without an open license, or a place over the speed limits. Say in one comment what to change and why, and let them handle it. Bringing it up to date with `main` stays your job.
 
 ## Our five principles
 
@@ -22,13 +24,13 @@ Every pull request is merged under the newest rules. Main moves quickly, so if t
 
 | Principle | Ask yourself | If not |
 | --- | --- | --- |
-| **1. Openness** | May everyone use it, with the right credit? | Leave it out, or use a simple shape |
+| **1. Openness** | Is it legal, free of anything private, and may everyone use it, with the right credit? | Leave it out, or use a simple shape |
 | **2. Speed** | Does it stay within every [speed limit](../README.md#keep-every-place-fast), and do the other cities too? It doesn't have to be as fast as possible | Make it lighter first |
-| **3. True to the real place** | Does it look like the real one, and does it say what is estimated? | Mark the estimate. Fix only what is plainly wrong |
-| **4. Simplicity** | Is the screen as calm as before, and is it still easy to use? | Find a simpler way, or leave it out |
-| **5. Delight** | Is it interesting, and does it make the city better for a visitor? | Leave it for later |
+| **3. True to the real place** | Is it free of anything obviously false or misleading on purpose? | Fix what is obviously false. Leave small mistakes for later, and don't be strict about them |
+| **4. Simplicity** | Does the screen stay clear of extra buttons and panels that overwhelm people? | Find a simpler way, or leave it out |
+| **5. Delight** | Does it give as much delight as the available sources allow, to developers and to players, above all when exploring as an avatar? | Suggest what would add more, but don't hold the merge for it |
 
-The order matters: when two of them pull against each other, the higher one wins. When none stands in the way, say yes to a detail that delights people.
+The order matters: when two of them pull against each other, the higher one wins. Once the first four are met, go for as much delight as you can.
 
 ## Who can merge
 
