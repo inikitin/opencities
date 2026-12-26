@@ -1,7 +1,7 @@
 // Draws the Old Town of Warsaw's 3D models and puts them on the map again: all of them, or the ones you name.
 //   node site/scripts/art/old-town-models.mjs [syrenka barbican ...]
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -10,6 +10,7 @@ const MODELS = {
   syrenka: { building: "w404150162", name: "Syrenka Warszawska", source: `${COMMONS}Syrenka_in_the_Old_Town_Market_Square`, notes: "Drawn from openly licensed photos by site/scripts/art/syrenka.mjs. The pose, the sizes and the basin are estimated by eye from the photos." },
   barbican: { building: "w249395313", name: "Warsaw Barbican", source: LASER, notes: `Drawn by site/scripts/art/barbican.mjs. The plan follows OpenStreetMap, and the heights of walls and towers follow GUGiK's open surface model. Windows, battlements and brickwork are drawn by eye from ${COMMONS}Barbakan_in_Warsaw. The dry moat around it isn't on the map, so the arches in it are left out.`, gate: "3.9, 4.6, 52.250633, 21.01005, 52.250656, 21.009989" },
   sigismund: { building: "w238615551", name: "Sigismund's Column", source: `${COMMONS}Sigismund's_Column`, notes: `Drawn by site/scripts/art/sigismund.mjs. The steps, widths and the 22 m of height follow OpenStreetMap. The rest is drawn by eye from photos in that category.` },
+  "st-john": { light: true, building: "w404052334", name: "St. John's Archcathedral", replaces: "w404050658", source: LASER, notes: `Drawn by site/scripts/art/st-john.mjs. The plan follows OpenStreetMap, and the heights follow GUGiK's open surface model. Windows, brickwork, moldings and colors are drawn by eye from ${COMMONS}Exterior_of_St._John's_Cathedral,_Warsaw. No photo shows the north yard, so the walls of the chapels there are guesses. The model includes the bell tower and the link to the Castle, with the ways under them, whose exact widths are estimated.`, gate: ["3.7, 4.2, 52.248534, 21.013411, 52.248599, 21.013544", "4.2, 3.6, 52.248849, 21.014054, 52.248877, 21.014111"] },
   "jesuit-church": { building: "w196756143", name: "Our Lady of Grace Church", source: LASER, notes: `Drawn by site/scripts/art/jesuit-church.mjs. The plan follows OpenStreetMap, and the heights of the nave, aisle and tower follow GUGiK's open surface model. The front, windows and helmet are drawn by eye from ${COMMONS}Our_Lady_of_Graces_church_in_Warsaw.` },
   "st-martin": { building: "w128808348", name: "St. Martin's Church", source: LASER, notes: `Drawn by site/scripts/art/st-martin.mjs. The plan follows OpenStreetMap, and the heights follow GUGiK's open surface model. The front, windows and helmet are drawn by eye from ${COMMONS}Saint_Martin_church_in_Warsaw. The convent's tower beside the church is part of the model.` },
   "city-walls": { building: "w30064670", name: "Old Town City Walls", replaces: "w1564552440", source: LASER, notes: `Drawn by site/scripts/art/city-walls.mjs. The plan follows OpenStreetMap, and the heights follow GUGiK's open surface model. Battlements and openings are drawn by eye from ${COMMONS}Defensive_walls_in_Warsaw. The model includes the Knights' Tower and the Powder Tower.` },
@@ -19,7 +20,14 @@ try {
   for (const f of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(MODELS)) {
     const m = MODELS[f], glb = join(OUT, `${f}.glb`), js = `site/scripts/art/${f}.mjs`;
     run("node", [js, glb]);
-    console.log(run("npm", ["run", "-s", "landmark", "--", W.slice(0, -1), glb, "--building", m.building, "--name", m.name, "--by", "pablo-mano", "--at", run("node", [js, "--at"]), "--license", "ODbL-1.0", "--source", m.source, "--notes", m.notes, ...(m.replaces ? ["--replaces", m.replaces] : []), ...(m.gate ? ["--gate", m.gate] : [])]));
+    const put = () => run("npm", ["run", "-s", "landmark", "--", W.slice(0, -1), glb, "--building", m.building, "--name", m.name, "--by", "pablo-mano", "--at", run("node", [js, "--at"]), "--license", "ODbL-1.0", "--source", m.source, "--notes", m.notes, ...(m.replaces ? ["--replaces", m.replaces] : []), ...[m.gate ?? []].flat().flatMap((g) => ["--gate", g])]);
+    console.log(put());
+    if (!m.light) continue;
+    // The far version comes from a plainer drawing, which the command makes last. The close-up files stay as they were.
+    const id = JSON.parse(readFileSync(`${W}scene.json`, "utf8")).models.find((q) => q.id === m.building).name, near = [`${id}.bin`, `${id}-small.bin`];
+    for (const n of near) copyFileSync(`${W}near/${n}`, join(OUT, n));
+    run("node", [js, glb, "--light"]); put();
+    for (const n of near) copyFileSync(join(OUT, n), `${W}near/${n}`);
   }
   // The command writes place.json again in another layout and adds each source once more, so the file goes back to how it was.
 } finally { writeFileSync(`${W}place.json`, place); }
