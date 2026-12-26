@@ -90,6 +90,7 @@
     {"id":"w737820393","name":"Wat Yai Chai Mongkhon","wikidata":"Q2552414","names":{"zh":"雅查蒙空寺","fr":"Wat Yai Chai Mongkon","ja":"ワット・ヤイチャイモンコン","de":"Wat Yai Chai Mongkon","ko":"왓 야이차이몽콘","vi":"Wat Yai Chaimongkhon","th":"วัดใหญ่ชัยมงคล"}},
     {"id":"w755390948","name":"Wat Phra Ram","wikidata":"Q2552349","names":{"zh":"帕兰寺","ja":"ワット・プララーム","de":"Wat Phra Ram","ru":"Пхра-Рам","th":"วัดพระราม"}}
   ],
+  "private": ["w801327607"],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
