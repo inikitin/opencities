@@ -1,0 +1,13 @@
+# What we learned building Wedel
+
+## Heights
+
+- **Schleswig-Holstein, in Germany, measures every building from the air.** The survey office, LVermGeo SH, publishes 3D buildings with roofs (LoD2) under CC BY 4.0, one file for each square kilometer, and `builder/schleswigholstein.mjs` reads them. In Wedel they raised the recorded heights from 23 to 7,584 of 11,723 buildings, and gave many houses their real roof shape. A tower's roof that falls only about 10 degrees is called hipped there, but it counts as flat here. The same photos that give roofs their colors also show single trees in streets and gardens: a treetop is green, dark and rough all over. To add a town there, give it a `box` in `CITIES`.
+  - **The files end at the state's border,** so Hamburg and the far shore of the Elbe keep the map's heights.
+  - **A church can come without its tower.** The Immanuelkirche is 13.9 m in the survey, the height of its nave, but its tower is 48 m. Check every church.
+  - **Chimneys are in the survey and may be missing on the map.** The two at Wedel's power station are 149 and 150 m tall there.
+  - **The ground is the survey's own.** The world's ground heights blurred the dike and the steep bank of the Elbe away, and put the quay of the yacht harbor under water. The state's ground model (DGM5, a height every 5 m) has them all, and it's small enough to download. It was flown years before some buildings, so where a building stands higher or lower than the ground model says, the ground moves with it, but only if the difference is over 0.8 m. On a slope the building's lowest corner counts, so the difference is taken at that corner and not over the whole house.
+  - **Slivers of roof near the ground are common.** Taking the lowest corner as the eaves left the yacht harbor's halls with almost no walls. The eaves are where half of the sloping roof begins.
+  - **What was rebuilt since the flight needs its height by hand.** The head of Schulau's harbor was filled in for a hotel and its upper promenade was raised, and the ground model still has the old basin. Those few places are rings with a height in `REBUILT`, read from the state's surface model (bDOM, 2024). Its files are too large to read during a build, so only the numbers are kept.
+  - **A building site can hide in the survey.** The files of 2024 show the Gebrüder-Humboldt-Schule's south wing as 2.5 m walls, and the photo of that autumn shows it finished. Compare new buildings with the photo.
+  - **Photos come from two states.** Schleswig-Holstein and Lower Saxony both share theirs under CC BY 4.0, each ending near the Elbe, so one lies on top of the other. Some of Hamburg's have a closed license, so they are left out.

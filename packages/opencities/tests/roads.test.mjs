@@ -102,6 +102,16 @@ test("reading roads again keeps the cables of a bridge, and their color", async 
     if (colors) assert.equal(now.deckColors.length, now.decks.length);
   }
 });
+test("only long service roads count", async () => {
+  const { asAccess } = await import("../src/builder/ways.mjs"), at = (lat, lon) => ({ lat, lon }), line = (g) => g.map((q) => [q.lon * 1e5, q.lat * 1e5]);
+  const way = (tags) => ({ tags, geometry: [at(0, 0), at(0, 0.002)] });
+  assert.equal(asAccess([way({ highway: "service" })])[0].tags.highway, "access");
+  assert.deepEqual(asAccess([{ tags: { highway: "service" }, geometry: [at(0, 0), at(0, 0.0002)] }]), []);
+  // A gate and a bridge split one road into short pieces, which stay. A short stub beside it goes, and so does the one behind it.
+  const piece = (a, b, tags = {}) => ({ tags: { highway: "service", ...tags }, geometry: [a, b] }), long = piece(at(0, 0.0005), at(0, 0.0025)), gate = piece(at(0, 0.0003), at(0, 0.0005)), bridge = piece(at(0, 0), at(0, 0.0003), { name: "Mill Road" });
+  const stub = piece(at(0, 0.0025), at(0.0002, 0.0025)), behind = piece(at(0.0002, 0.0025), at(0.0004, 0.0025));
+  assert.deepEqual(asAccess([long, gate, bridge, stub, behind], [{ tags: {}, geometry: [at(-0.001, 0), at(0, 0)] }]).map((w) => w.tags.highway), ["access", "access", "unclassified"]);
+});
 
 test("two tracks on one viaduct stay level, clear the street beneath, and are too narrow to drive on", () => {
   const track = (y, layer, bridge = "viaduct") => ({ ...way(undefined, [[-400, y], [400, y]]), tags: { railway: "rail", bridge, layer } });
