@@ -3499,7 +3499,7 @@
 "r20255390":{"name":"Nowogrodzka Square","height":24.4,"use":"office"},
 "r20316871":{"name":"Instytut Pileckiego","height":14.2,"use":"office"},
 "r20407702":{"name":"Polski Komitet Olimpijski","height":27.8,"use":"various","website":"https://olimpijski.pl/","wikidata":"Q2610864"},
-"r20413865":{"height":18,"use":"government","wikidata":"Q9268861"},
+"r20413865":{"height":18,"use":"government","wikidata":"Q9268861","name":"Supreme Court of Poland"},
 "r21493132":{"name":"Villa Bogoria","use":"apartments"},
 "w72833763":{"name":"Tomb of the Unknown Soldier"},
 "r4580653":{"name":"Piłsudski Square"},
@@ -3532,5 +3532,7 @@
 "w1028617351":{"name":"Tunel Trasy W-Z, wjazd zachodni"},
 "w1028615023":{"name":"Tunel Trasy W-Z, wjazd wschodni"},
 "w1028356258":{"name":"Wiadukt Trasy W-Z"},
-"w781070401":{"name":"Warszawa neon sign"}
+"w781070401":{"name":"Warszawa neon sign"},
+"w1327606552":{"name":"Warsaw Uprising Monument"},
+"w320220423":{"name":"New Town Market Square"}
 }
