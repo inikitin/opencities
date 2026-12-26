@@ -213,21 +213,21 @@ export const checkNamed = (named) => (Array.isArray(named) ? named : [{}]).filte
 const LANDMARK = ["id", "name", "names", "also", "wikidata", "shape"], BLOCK = ["ends", "width", "low", "high"];
 /** The blocks that make a landmark clickable when the map has no building for it, such as a bridge. */
 const checkBlocks = (shape) => (Array.isArray(shape) && shape.length > 0 && shape.length <= 20 && shape.every((b) => b && Object.keys(b).every((k) => BLOCK.includes(k)) && Array.isArray(b.ends) && b.ends.length === 2 && b.ends.every(spot) && String(b.ends[0]) !== String(b.ends[1]) && b.width > 0 && b.width <= 300 && b.low >= -20 && b.high > b.low && b.high <= 900) ? null : "needs a \"shape\" of 1 to 20 blocks, each with two \"ends\", a \"width\", and \"low\" and \"high\" in meters above the map's zero");
-/** `landmarks` in `place.json` is the place's tour: its five best-known landmarks. `known` holds every id people can click. */
 /** Private homes keep their building and nothing that says who lives there. */
-export function checkPrivate(ids, { facts = {}, about = {}, shops = [], landmarks = [] } = {}) {
+export function checkPrivate(ids, { facts, about, shops, landmarks } = {}) {
   if (!Array.isArray(ids) || !ids.length || !ids.every((id) => /^[nwr]\d+$/.test(id))) return ['"private" must list the map ids of private homes, such as ["w123456"]'];
-  const homes = new Set(ids), bad = [], shown = (id, what, file) => bad.push(`${id} is a private home, so take its ${what} out of ${file}`);
+  const homes = new Set(ids), bad = [], shown = (id, what, file) => bad.push(`${id} is a private home, so take its ${what} out of ${file}`), listed = (l) => (Array.isArray(l) ? l : []).filter((x) => homes.has(x?.id));
   if (homes.size < ids.length) bad.push('"private" lists the same home twice');
   for (const id of homes) {
-    if (facts[id]?.name) shown(id, "name", "facts.json");
-    if (about[id]?.address) shown(id, "address", "about.json");
+    for (const k of ["name", "website", "wikidata"]) if (facts?.[id]?.[k]) shown(id, k, "facts.json");
+    for (const k of ["address", "website"]) if (about?.[id]?.[k]) shown(id, k, "about.json");
   }
-  for (const s of shops) if (homes.has(s.id)) shown(s.id, "entry", "street.json");
-  for (const l of Array.isArray(landmarks) ? landmarks : []) if (homes.has(l?.id)) bad.push(`${l.id} is a landmark, so it can't be in "private" too`);
+  for (const s of listed(shops)) shown(s.id, "entry", "street.json");
+  for (const l of listed(landmarks)) bad.push(`${l.id} is a landmark, so it can't be in "private" too`);
   return bad;
 }
 
+/** `landmarks` in `place.json` is the place's tour: its five best-known landmarks. `known` holds every id people can click. */
 export function checkLandmarks(landmarks, known) {
   if (!Array.isArray(landmarks) || landmarks.length !== 5) return ["\"landmarks\" must list the place's top five landmarks for its tour. See \"List its five landmarks\" in AGENTS.md"];
   const bad = [], seen = new Set();

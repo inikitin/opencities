@@ -9,7 +9,9 @@ const tags = { building: "house", height: "8", name: "Example Home", "name:en": 
 test("a private home keeps its building and height, and loses its name, address and contacts", () => {
   const map = { buildings: [{ type: "way", id: 1, tags: { ...tags }, geometry: box(0, 0, 0.0002) }, { type: "way", id: 2, tags: { ...tags }, geometry: box(0.001, 0, 0.0002) }], parts: [], ground: [], trees: [] };
   hidePrivate(map, ["w1"]);
-  assert.deepEqual(map.buildings[0].tags, { building: "house", height: "8" });
+  const { building, height, ...rest } = map.buildings[0].tags;
+  assert.deepEqual([building, height], ["house", "8"]);
+  assert.ok(!Object.keys(rest).some((k) => k in tags));
   assert.deepEqual(map.buildings[1].tags, tags);
   const { facts, scene } = buildScene({ center: [0, 0], reach: 1000, kind: "city", map });
   assert.equal(facts.w1?.name, undefined);
@@ -25,4 +27,19 @@ test("the check names a private home whose details came back, and never repeats 
   assert.equal(checkPrivate(["w3"], { landmarks: [{ id: "w3" }] }).length, 1);
   for (const wrong of ["w1", [], ["Example Home"], [1]]) assert.equal(checkPrivate(wrong).length, 1);
   assert.equal(checkPrivate(["w3", "w3"]).length, 1);
+});
+
+test("a private home stays itself on a crowded map, as it did with its name", () => {
+  for (const count of [30, 200]) {
+    const plain = Array.from({ length: count }, (_, i) => ({ type: "way", id: i + 10, tags: { building: "yes" }, geometry: box(0.0005 * (i % 15) - 0.003, 0.0005 * Math.floor(i / 15) - 0.003, 0.0003) }));
+    const map = { buildings: [{ type: "way", id: 1, tags: { ...tags }, geometry: box(0.0065, 0.0065, 0.00008) }, ...plain], parts: [], ground: [], trees: [] };
+    hidePrivate(map, ["w1"]);
+    const { scene } = buildScene({ center: [0, 0], reach: 1000, kind: "city", map, most: 20 });
+    assert.ok(scene.buildings.some((b) => b[0] === "w1"), `${count} others`);
+  }
+});
+
+test("broken files are left to their own checks", () => {
+  for (const wrong of [null, 5, "no", [null], {}]) assert.deepEqual(checkPrivate(["w1"], { facts: wrong, about: wrong, shops: wrong, landmarks: wrong }), []);
+  assert.equal(checkPrivate(["w1"], { facts: { w1: { website: "x", wikidata: "Q1" } }, about: { w1: { website: "x" } } }).length, 3);
 });
