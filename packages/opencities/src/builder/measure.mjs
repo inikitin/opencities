@@ -113,6 +113,9 @@ export function fromScan(ring, found, size) {
   return { main, peak, low, high, line: all[cut][2], split: high - low };
 }
 
+/** Whether most of the points in a building's high part lie level with those around them, as on a roof. Leaves don't. Each point says so in its fourth number. */
+export const isRoof = (points) => points.filter((p) => p[3]).length >= points.length * 0.35;
+
 /** Whether a building surely stood when every scan that was read was made: the map gives an earlier year, or it is a house, which is never as tall as a new tower. */
 export function stoodBefore(fact, ...years) {
   const built = Number(/^\d{4}/.exec(fact?.year ?? "")?.[0]);
@@ -140,11 +143,11 @@ export async function measure(folder, say = console.log) {
   const open = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = open("place.json"), scene = open("scene.json"), { center } = place;
   if (!place.built) throw new Error(`${place.name} was measured before this command existed.`);
   if (place.measured) throw new Error(`${place.name} is already measured. To measure it again, build it again with "npm run new" first.`);
-  const half = Math.round(place.reach * 1.05), scans = await scansFor(center, half), found = scans[0];
+  const half = Math.round(place.reach * 1.05), scans = await scansFor(center, half, say), found = scans[0];
   if (!found) throw new Error(`No public laser scan covers ${place.name} yet.`);
   // Some scans tell the ground from everything else and nothing more, as King County's 2021 one does.
   // The highest point inside a building's outline is then taken for its roof, and the trees the map came with stay.
-  const read = async ({ name }, fills = false) => { const s = await readScan(name, center, half, { say, fills }), sorted = sortedOut(s); if (!sorted) s.roof = fills ? roofsOf(s) : s.other; return { s, sorted }; };
+  const read = async (from, fills = false) => { const s = await readScan(from, center, half, { say, fills }), sorted = sortedOut(s); if (!sorted) s.roof = fills ? roofsOf(s) : s.other; return { s, sorted }; };
   let { s: scan, sorted } = await read(found);
   const { n } = scan, used = [found];
   for (const more of scans.slice(1)) {
@@ -178,12 +181,15 @@ export async function measure(folder, say = console.log) {
   const homes = [...scene.buildings.map((b) => ({ from: b, id: b[0], was: b[1], f: b.slice(2) })), ...blocks].map(({ f, was, ...b }, i) => { const ring = pairs(f); return { ...b, i, ring, was: was / 2, size: area(ring), ground: under(ring), cells: 0, got: [], roofs: [], covered: 0 }; });
   const label = new Int32Array(n * n);
   for (const b of [...homes].sort((a, b) => b.size - a.size)) cells(b.ring, half, n, (k) => { label[k] = b.i + 1; });
+  // A tower that the map draws in sections often stands on a base with its own outline. Its roof isn't the base's.
+  const sections = [...groups.values()].flat().filter((p) => !single.has(p));
+  for (const p of sections) cells(pairs(p.slice(10)), half, n, (k) => { label[k] = 0; });
   const edge = (k) => { const v = label[k]; return label[k - 1] !== v || label[k + 1] !== v || label[k - n] !== v || label[k + n] !== v; };
   for (let r = 1; r + 1 < n; r++) for (let c = 1; c + 1 < n; c++) {
     const k = r * n + c, b = homes[label[k] - 1];
     if (!b) continue;
     b.cells++;
-    if (scan.roof[k] !== EMPTY && !edge(k)) b.got.push([(c + 0.5 - half) * 2, (half - r - 0.5) * 2, scan.roof[k] / 10]);
+    if (scan.roof[k] !== EMPTY && !edge(k)) b.got.push([(c + 0.5 - half) * 2, (half - r - 0.5) * 2, scan.roof[k] / 10, sorted || [1, -1, n, -n].filter((d) => Math.abs(scan.roof[k + d] - scan.roof[k]) <= 4).length >= 3]);
   }
 
   // The city's own roofs, each given to the building it mostly sits on.
@@ -206,7 +212,7 @@ export async function measure(folder, say = console.log) {
   const known = existsSync(join(folder, "facts.json")) ? open("facts.json") : {};
   const rows = [], keep = [], counts = { city: 0, scan: 0, kept: 0, split: 0, sections: 0 };
   let group = Math.max(0, ...groups.keys());
-  const parts = (b, sections) => { group++; const [look, wall, roof] = b.row?.slice(5, 8) ?? [0, "", ""]; for (const [ring, top] of sections) rows.push([Math.max(5, Math.round(top * 2)), 0, 0, 0, 0, look, wall, roof, group, b.id, ...ring.flat()]); counts.split++; };
+  const parts = (b, tops) => { group++; const [look, wall, roof] = b.row?.slice(5, 8) ?? [0, "", ""]; for (const [ring, top] of tops) rows.push([Math.max(5, Math.round(top * 2)), 0, 0, 0, 0, look, wall, roof, group, b.id, ...ring.flat()]); counts.split++; };
   const newer = [];
   for (const b of homes) {
     const from = b.from ?? b.row, set = (h) => { from[b.from ? 1 : 0] = Math.max(5, Math.round(h * 2)); (b.from ? keep : rows).push(from); };
@@ -230,7 +236,10 @@ export async function measure(folder, say = console.log) {
     const up = s ? s.main - b.ground : 0, tall = known[b.id]?.height ?? 0, site = s && found.unsorted && ((b.was > 6 && s.peak - b.ground < 2) || (b.was > 12 && up < 4.5) || (tall > 12 && up < tall * 0.5));
     if (!s || since || site) { if (s) newer.push([b.id, b.was, s.peak - b.ground]); counts.kept++; set(b.was); continue; }
     counts.scan++;
-    const towers = s.split > Math.max(8, (s.low - b.ground) * 0.35) ? towersOf(b.ring, b.got.filter((p) => p[2] >= s.line)) : [];
+    const high = s.split > Math.max(8, (s.low - b.ground) * 0.35) ? b.got.filter((p) => p[2] >= s.line) : [];
+    // A tree over a low roof isn't a tower. Higher than trees grow, rough points are real, such as a dome of open steel.
+    if (high.length && s.high - b.ground < 36 && !isRoof(high)) { set(s.low - b.ground); continue; }
+    const towers = high.length ? towersOf(b.ring, high) : [];
     const share = towers.reduce((t, r) => t + Math.abs(area(r)), 0) / b.size;
     if (towers.length && share < 0.88) {
       const ground = under([...b.ring, ...towers.flat()]), all = b.got;
@@ -240,7 +249,7 @@ export async function measure(folder, say = console.log) {
     } else set((towers.length ? s.high : s.main) - b.ground);
   }
   // Buildings the map already draws in sections keep their shapes and get measured heights.
-  const drawn = new Int32Array(n * n), sections = [...groups.values()].flat().filter((p) => !single.has(p));
+  const drawn = new Int32Array(n * n);
   sections.map((p, i) => [p, i]).sort((a, b) => a[0][0] - b[0][0]).forEach(([p, i]) => cells(pairs(p.slice(10)), half, n, (k) => { drawn[k] = i + 1; }));
   const views = sections.map(() => ({ size: 0, seen: [], said: [] }));
   drawn.forEach((v, k) => { if (!v) return; const w = views[v - 1]; w.size++; if (scan.roof[k] !== EMPTY) w.seen.push(scan.roof[k] / 10); if (said && said[k] !== EMPTY) w.said.push(said[k] / 10); });
