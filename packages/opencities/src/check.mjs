@@ -130,7 +130,7 @@ export function checkBridge(b, file) {
   return bad;
 }
 
-const MODEL = ["id", "name", "building", "by", "at", "source", "license", "partly", "near", "replaces", "road", "notes", "corners", "faces"];
+const MODEL = ["id", "name", "building", "by", "at", "source", "license", "partly", "near", "replaces", "road", "gates", "notes", "corners", "faces"];
 const OPEN = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "CC0-1.0", "CC-BY-4.0", "ODbL-1.0"], KINDS = ["plain", "windows", "glass", "stone", "bands", "lit"];
 /** The height of a map's lowest ground above its zero. A measured map counts from the sea, so an inland city's is far above it. */
 export function lowestOf(hills) {
@@ -152,6 +152,7 @@ export function checkModel(m, file, { center, reach, outlines, low = 0 }) {
   say(link(m.source, "source"));
   if (!OPEN.includes(m.license)) say(`"license" must be one of ${OPEN.join(", ")}`);
   if (!text(m.notes, 600)) say("needs \"notes\" of at most 600 characters, saying how the shape was made");
+  if (m.gates !== undefined && !(Array.isArray(m.gates) && m.gates.length && m.gates.length <= 20 && m.gates.every((g) => g?.width >= 1 && g.width <= 30 && g.height >= 2 && g.height <= 30 && Array.isArray(g.ends) && g.ends.length === 2 && g.ends.every(spot)))) say('"gates" needs a width from 1 to 30 m, a height from 2 to 30 m and two ends for each');
   // A road stands over the lowest ground, by 200 m at most.
   const high = (h) => h > low && h <= low + 200;
   if (m.road !== undefined && !(high(m.road?.height) && m.road.width > 0 && m.road.width <= 100 && Array.isArray(m.road.ends) && m.road.ends.length === 2 && m.road.ends.every(spot))) say(`"road" needs a height from ${low} to ${low + 200} m, a width and two ends`);
