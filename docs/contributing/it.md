@@ -19,7 +19,7 @@ Il modo più semplice è lasciare che la tua IA prepari tutto. Copia un prompt d
 2. **Una persona** guarda il risultato in 3D.
 3. Una volta accettata, appare su opencities.dev e il tuo nome utente GitHub compare nella pagina dei collaboratori.
 
-**Esaminiamo al massimo 5 pull request al giorno per persona,** così arriva il turno di tutti. Puoi aprirne di più, e le altre aspettano il giorno dopo.
+**Al giorno esaminiamo per persona al massimo 5 pull request di città, 5 di edifici e 1 per tutta l'app,** così arriva il turno di tutti. Puoi aprirne di più, e le altre aspettano il giorno dopo. Riguarda tutta l'app ciò che cambia il visualizzatore, il sito o altro codice usato da tutte le città, anche se arriva insieme a una città.
 
 ## Buoni primi contributi
 

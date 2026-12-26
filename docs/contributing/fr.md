@@ -19,7 +19,7 @@ Le plus simple est de laisser votre IA tout préparer. Copiez un prompt sur [ope
 2. **Une personne** regarde le résultat en 3D.
 3. Une fois acceptée, elle est en ligne sur opencities.dev, avec votre nom d'utilisateur GitHub à côté.
 
-**Nous examinons au plus 5 pull requests par personne et par jour,** pour que chacun ait son tour. Vous pouvez en ouvrir davantage, et les autres attendent le lendemain.
+**Nous examinons au plus 5 pull requests de villes, 5 de bâtiments et 1 pour toute l'application par personne et par jour,** pour que chacun ait son tour. Vous pouvez en ouvrir davantage, et les autres attendent le lendemain. Une pull request concerne toute l'application si elle modifie la visionneuse, le site ou un autre code utilisé par toutes les villes, même si elle arrive avec une ville.
 
 ## Pour une première contribution
 

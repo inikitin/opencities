@@ -21,7 +21,7 @@ They help you decide what to add, and help us decide what to merge. The most imp
 2. **A person** looks at the result in 3D. Small mistakes don't hold it up, because anyone can fix them later.
 3. Once it is merged, it goes live on opencities.dev, and your GitHub username goes on the contributors page.
 
-**We review at most 5 pull requests per person per day,** so everyone gets a turn. You can open more, and the rest wait for the next day.
+**We review at most 5 city, 5 building and 1 app-level pull request per person per day,** so everyone gets a turn. You can open more, and the rest wait for the next day. App-level means that it changes the viewer, the site or other code that every city uses, also when it comes with a city.
 
 ## Good first contributions
 

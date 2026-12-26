@@ -19,7 +19,7 @@ Najłatwiej pozwolić, aby Twoja AI zajęła się przygotowaniem. Skopiuj polece
 2. **Człowiek** ogląda wynik w 3D.
 3. Po scaleniu zmiana trafia na opencities.dev, a Twoja nazwa użytkownika z GitHuba na stronę współtwórców.
 
-**Sprawdzamy najwyżej 5 pull requestów dziennie od jednej osoby,** żeby każdy doczekał się swojej kolejki. Możesz otworzyć więcej, a reszta poczeka do następnego dnia.
+**Dziennie sprawdzamy od jednej osoby najwyżej 5 pull requestów z miastami, 5 z budynkami i 1 dotyczący całej aplikacji,** żeby każdy doczekał się swojej kolejki. Możesz otworzyć więcej, a reszta poczeka do następnego dnia. Całej aplikacji dotyczy zmiana w przeglądarce map, na stronie lub w innym kodzie, z którego korzystają wszystkie miasta, także gdy przychodzi razem z miastem.
 
 ## Dobre pomysły na początek
 

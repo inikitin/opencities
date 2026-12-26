@@ -19,7 +19,7 @@ Helpointa on antaa tekoälysi hoitaa valmistelut. Kopioi kehote osoitteesta [ope
 2. **Ihminen** katsoo tulosta 3D:nä.
 3. Yhdistämisen jälkeen muutos julkaistaan osoitteessa opencities.dev, ja GitHub-käyttäjänimesi lisätään tekijöiden sivulle.
 
-**Käymme läpi enintään 5 pull requestia päivässä henkilöä kohti,** jotta kaikki saavat vuoron. Voit avata enemmänkin, ja loput odottavat seuraavaan päivään.
+**Käymme läpi päivässä henkilöä kohti enintään 5 kaupunkeja, 5 rakennuksia ja 1 koko sovellusta koskevan pull requestin,** jotta kaikki saavat vuoron. Voit avata enemmänkin, ja loput odottavat seuraavaan päivään. Koko sovellusta koskee muutos katseluohjelmaan, sivustoon tai muuhun koodiin, jota kaikki kaupungit käyttävät, myös silloin kun se tulee kaupungin mukana.
 
 ## Hyviä ensimmäisiä töitä
 
