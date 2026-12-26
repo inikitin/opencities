@@ -6,11 +6,11 @@ Lo más fácil es dejar que tu IA lo prepare todo. Copia un prompt de [opencitie
 
 ## Nuestros cinco principios
 
-1. **Apertura.** Añade solo lo que todo el mundo puede usar: tu propio trabajo o fuentes con licencia abierta, citándolas. Nunca copies de Google, Apple u otros mapas cerrados. Si tienes dudas sobre los derechos, no lo incluyas.
+1. **Apertura.** No añadas nada ilegal ni privado. Añade solo lo que todo el mundo puede usar: tu propio trabajo o fuentes con licencia abierta, citándolas. Nunca copies de Google, Apple u otros mapas cerrados. Si tienes dudas sobre los derechos, no lo incluyas.
 2. **Velocidad.** Cada lugar se mantiene dentro de nuestros [límites de velocidad](../../README.md#keep-every-place-fast), también en el móvil. No hace falta que sea lo más rápido posible.
-3. **Fiel al lugar real.** Mide siempre que puedas e indica qué es una estimación.
-4. **Sencillez.** Que sea fácil de usar y de entender. Sobre todo, no llenes la pantalla de más botones, etiquetas o paneles.
-5. **Encanto.** Añade un detalle cuando sea interesante y mejore la ciudad para quienes la visitan.
+3. **Fiel al lugar real.** No muestres nada claramente falso ni engañes a propósito. Los errores pequeños no importan, porque se pueden corregir más adelante.
+4. **Sencillez.** Añadir más está bien mientras no llene la pantalla de botones, etiquetas o paneles ni agobie a la gente.
+5. **Encanto.** Cuando se cumplan los cuatro primeros, haz que se disfrute tanto como permitan las fuentes disponibles: para quienes desarrollan y para quienes juegan y solo quieren disfrutar del lugar, sobre todo al explorarlo con un avatar.
 
 ## Qué pasa con tu pull request
 
