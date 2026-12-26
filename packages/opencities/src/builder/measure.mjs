@@ -113,6 +113,9 @@ export function fromScan(ring, found, size) {
   return { main, peak, low, high, line: all[cut][2], split: high - low };
 }
 
+/** Whether most of the points in a building's high part lie level with those around them, as on a roof. Leaves don't. Each point says so in its fourth number. */
+export const isRoof = (points) => points.filter((p) => p[3]).length >= points.length * 0.35;
+
 /** Whether a scan marks roofs at all. One that doesn't has a handful by mistake at most. */
 export function sortedOut({ roof, ground }) {
   let roofs = 0, floor = 0;
@@ -159,7 +162,7 @@ export async function measure(folder, say = console.log) {
     const k = r * n + c, b = homes[label[k] - 1];
     if (!b) continue;
     b.cells++;
-    if (scan.roof[k] !== EMPTY && !edge(k)) b.got.push([(c + 0.5 - half) * 2, (half - r - 0.5) * 2, scan.roof[k] / 10]);
+    if (scan.roof[k] !== EMPTY && !edge(k)) b.got.push([(c + 0.5 - half) * 2, (half - r - 0.5) * 2, scan.roof[k] / 10, sorted || [1, -1, n, -n].filter((d) => Math.abs(scan.roof[k + d] - scan.roof[k]) <= 4).length >= 3]);
   }
 
   // The city's own roofs, each given to the building it mostly sits on.
@@ -202,7 +205,10 @@ export async function measure(folder, say = console.log) {
     // Guesses are rarely this tall, so a recorded height far above the scan means it was built since.
     if (!s || (b.was > 28 && s.peak - b.ground < b.was * 0.6)) { if (s) newer.push([b.id, b.was, s.peak - b.ground]); counts.kept++; set(b.was); continue; }
     counts.scan++;
-    const towers = s.split > Math.max(8, (s.low - b.ground) * 0.35) ? towersOf(b.ring, b.got.filter((p) => p[2] >= s.line)) : [];
+    const high = s.split > Math.max(8, (s.low - b.ground) * 0.35) ? b.got.filter((p) => p[2] >= s.line) : [];
+    // A tree over a low roof isn't a tower. Higher than trees grow, rough points are real, such as a dome of open steel.
+    if (high.length && s.high - b.ground < 36 && !isRoof(high)) { set(s.low - b.ground); continue; }
+    const towers = high.length ? towersOf(b.ring, high) : [];
     const share = towers.reduce((t, r) => t + Math.abs(area(r)), 0) / b.size;
     if (towers.length && share < 0.88) {
       const ground = under([...b.ring, ...towers.flat()]), all = b.got;
