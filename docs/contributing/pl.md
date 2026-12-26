@@ -6,11 +6,11 @@ Najłatwiej pozwolić, aby Twoja AI zajęła się przygotowaniem. Skopiuj polece
 
 ## Nasze pięć zasad
 
-1. **Otwartość.** Dodawaj tylko to, z czego każdy może korzystać: własną pracę albo źródła na otwartej licencji, z ich podaniem. Nigdy nie kopiuj z map Google, Apple ani innych zamkniętych map. Jeśli nie masz pewności co do praw, pomiń to.
-2. **Szybkość.** Mapa otwiera się szybko i działa płynnie, także na telefonie. Nowy szczegół nie powinien jej mocno spowalniać, a innych miast nie może spowalniać nigdy.
-3. **Wierność prawdziwemu miejscu.** Mierz, gdzie możesz, i zaznaczaj, co jest szacunkowe.
-4. **Prostota.** Mapa ma być łatwa w użyciu i zrozumiała. Przede wszystkim nie zapełniaj ekranu kolejnymi przyciskami, etykietami ani panelami.
-5. **Radość.** Dodaj szczegół, gdy jest ciekawy i sprawia, że miasto staje się lepsze dla odwiedzających.
+1. **Otwartość.** Nie dodawaj niczego nielegalnego ani prywatnego. Dodawaj tylko to, z czego każdy może korzystać: własną pracę albo źródła na otwartej licencji, z ich podaniem. Nigdy nie kopiuj z map Google, Apple ani innych zamkniętych map. Jeśli nie masz pewności co do praw, pomiń to.
+2. **Szybkość.** Każde miejsce mieści się w naszych [limitach szybkości](../../README.md#keep-every-place-fast), także na telefonie. Nie musi być tak szybkie, jak to możliwe.
+3. **Wierność prawdziwemu miejscu.** Nie pokazuj niczego oczywiście fałszywego i nikogo celowo nie wprowadzaj w błąd. Drobne pomyłki nie szkodzą, bo można je później poprawić.
+4. **Prostota.** Można dodawać więcej, dopóki nie zapełnia to ekranu przyciskami, etykietami lub panelami i nie przytłacza ludzi.
+5. **Radość.** Gdy pierwsze cztery są spełnione, daj tyle radości, na ile pozwalają dostępne źródła: twórcom oraz graczom, którzy chcą po prostu cieszyć się miejscem, zwłaszcza gdy zwiedzają je jako awatar.
 
 ## Co dzieje się z pull requestem
 
