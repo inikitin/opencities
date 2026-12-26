@@ -96,6 +96,7 @@
     "pablo-mano"
   ],
   "photos": null,
+  "mostTrees": 150000,
   "counts": {
     "mapped": 57775,
     "drawn": 26000,
@@ -104,8 +105,8 @@
     "guessed": 588,
     "sections": 4710,
     "bridges": 807,
-    "trees": 89679,
-    "mappedTrees": 127158
+    "trees": 177759,
+    "mappedTrees": 127704
   },
   "relief": 43,
   "built": "2026-12-25",

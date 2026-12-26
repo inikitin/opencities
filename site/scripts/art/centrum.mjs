@@ -1,6 +1,7 @@
 // Warszawa Centralna station and the sunken square at Centrum metro station, called Patelnia, drawn in code and put on the map.
 // Outlines, columns, steps and lamps come from OpenStreetMap. Heights are measured from GUGiK's open surface model.
 // Run with: node site/scripts/art/centrum.mjs [names]. The square is cut into the map's ground, so run it again after the ground changes.
+import { readFileSync, writeFileSync } from "node:fs";
 import { folder, ground, hills, model, putOnMap, putPits, read, spotted, turning } from "./map-kit.mjs";
 import { grow } from "./masonry.mjs";
 
