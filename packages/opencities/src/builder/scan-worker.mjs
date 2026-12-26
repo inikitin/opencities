@@ -2,9 +2,9 @@
 import { parentPort, workerData } from "node:worker_threads";
 import { createLazPerf } from "laz-perf";
 import { EARTH, METERS } from "./geo.mjs";
-import { TURKU_SCAN } from "./turku.mjs";
+import { OWN } from "./scan.mjs";
 
-const { root, center: [lat0, lon0], half, n, grids, wasm, own: ownName } = workerData, own = [TURKU_SCAN].find((o) => o.name === ownName);
+const { root, center: [lat0, lon0], half, n, grids, wasm, own: ownName } = workerData, own = OWN.find((o) => o.name === ownName);
 const kx = METERS * Math.cos((lat0 * Math.PI) / 180), L = await createLazPerf(wasm ? { wasmBinary: wasm } : {});
 // Several workers write to the same grid, so each change is made in one step.
 const keep = (grid, i, v, better) => { for (let was = Atomics.load(grid, i); better(v, was); ) { const now = Atomics.compareExchange(grid, i, was, v); if (now === was) return; was = now; } };
@@ -12,16 +12,27 @@ const higher = (v, was) => v > was, lower = (v, was) => was === EMPTY || v < was
 const EMPTY = -32768;
 const KIND = { 1: "other", 2: "ground", 3: "plant", 4: "plant", 5: "plant", 6: "roof", 17: "bridge", ...own?.kinds };
 
-async function bytesOf(key) {
+async function get(url, headers = {}) {
   for (let tries = 0; ; tries++) {
     try {
-      const r = await fetch(own ? own.url(key) : `${root}ept-data/${key}.laz`, { signal: AbortSignal.timeout(own ? 300_000 : 60_000) });
-      // A city's scan has no file where there is only sea, or past its border.
+      const r = await fetch(url, { headers, signal: AbortSignal.timeout(own ? 300_000 : 60_000) });
+      // A scan in plain files has none where there is only sea, or past its border.
       if (own && r.status === 404) return null;
       if (!r.ok) throw new Error(`The laser scan server answered ${r.status}`);
-      return new Uint8Array(await r.arrayBuffer());
-    } catch (e) { if (tries > 3) throw e; await new Promise((r) => setTimeout(r, 1000 * (tries + 1))); }
+      return { bytes: new Uint8Array(await r.arrayBuffer()), total: Number(r.headers.get("content-range")?.split("/")[1]) };
+    } catch (e) { if (tries > (own ? 7 : 3)) throw e; await new Promise((r) => setTimeout(r, 1000 * (tries + 1))); }
   }
+}
+
+async function bytesOf(key) {
+  const url = own ? own.url(key) : `${root}ept-data/${key}.laz`, size = own?.pieces;
+  if (!size) return (await get(url))?.bytes ?? null;
+  const piece = (from) => get(url, { range: `bytes=${from}-${from + size - 1}` }), first = await piece(0);
+  // A server that ignores the range sends the whole file.
+  if (!first?.total) return first?.bytes ?? null;
+  const rest = await Promise.all(Array.from({ length: Math.ceil(first.total / size) - 1 }, (_, i) => piece((i + 1) * size))), file = new Uint8Array(first.total);
+  [first, ...rest].forEach((p, i) => file.set(p.bytes, i * size));
+  return file;
 }
 
 /** Where a point is, in meters east and north of the center. */

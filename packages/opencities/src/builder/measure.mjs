@@ -129,6 +129,9 @@ export async function measure(folder, say = console.log) {
   const homes = [...scene.buildings.map((b) => ({ from: b, id: b[0], was: b[1], f: b.slice(2) })), ...blocks].map(({ f, was, ...b }, i) => { const ring = pairs(f); return { ...b, i, ring, was: was / 2, size: area(ring), ground: under(ring), cells: 0, got: [], roofs: [], covered: 0 }; });
   const label = new Int32Array(n * n);
   for (const b of [...homes].sort((a, b) => b.size - a.size)) cells(b.ring, half, n, (k) => { label[k] = b.i + 1; });
+  // A tower that the map draws in sections often stands on a base with its own outline. Its roof isn't the base's.
+  const sections = [...groups.values()].flat().filter((p) => !single.has(p));
+  for (const p of sections) cells(pairs(p.slice(10)), half, n, (k) => { label[k] = 0; });
   const edge = (k) => { const v = label[k]; return label[k - 1] !== v || label[k + 1] !== v || label[k - n] !== v || label[k + n] !== v; };
   for (let r = 1; r + 1 < n; r++) for (let c = 1; c + 1 < n; c++) {
     const k = r * n + c, b = homes[label[k] - 1];
@@ -156,7 +159,7 @@ export async function measure(folder, say = console.log) {
 
   const rows = [], keep = [], counts = { city: 0, scan: 0, kept: 0, split: 0, sections: 0 };
   let group = Math.max(0, ...groups.keys());
-  const parts = (b, sections) => { group++; const [look, wall, roof] = b.row?.slice(5, 8) ?? [0, "", ""]; for (const [ring, top] of sections) rows.push([Math.max(5, Math.round(top * 2)), 0, 0, 0, 0, look, wall, roof, group, b.id, ...ring.flat()]); counts.split++; };
+  const parts = (b, tops) => { group++; const [look, wall, roof] = b.row?.slice(5, 8) ?? [0, "", ""]; for (const [ring, top] of tops) rows.push([Math.max(5, Math.round(top * 2)), 0, 0, 0, 0, look, wall, roof, group, b.id, ...ring.flat()]); counts.split++; };
   const newer = [];
   for (const b of homes) {
     const from = b.from ?? b.row, set = (h) => { from[b.from ? 1 : 0] = Math.max(5, Math.round(h * 2)); (b.from ? keep : rows).push(from); };
@@ -187,7 +190,7 @@ export async function measure(folder, say = console.log) {
     } else set((towers.length ? s.high : s.main) - b.ground);
   }
   // Buildings the map already draws in sections keep their shapes and get measured heights.
-  const drawn = new Int32Array(n * n), sections = [...groups.values()].flat().filter((p) => !single.has(p));
+  const drawn = new Int32Array(n * n);
   sections.map((p, i) => [p, i]).sort((a, b) => a[0][0] - b[0][0]).forEach(([p, i]) => cells(pairs(p.slice(10)), half, n, (k) => { drawn[k] = i + 1; }));
   const views = sections.map(() => ({ size: 0, seen: [], said: [] }));
   drawn.forEach((v, k) => { if (!v) return; const w = views[v - 1]; w.size++; if (scan.roof[k] !== EMPTY) w.seen.push(scan.roof[k] / 10); if (said && said[k] !== EMPTY) w.said.push(said[k] / 10); });

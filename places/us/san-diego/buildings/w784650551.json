@@ -12,9 +12,9 @@
   "shapeSources": [
     "https://www.openstreetmap.org/way/784650551",
     "https://jwdainc.com/projects/diega",
-    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+    "https://www.usgs.gov/3d-elevation-program"
   ],
-  "notes": "Two towers of 41 and 21 floors on a 6-floor base. The taller one is 440 feet. Where they stand is read from the public domain NAIP aerial photo, allowing for how tall buildings lean in it, so it may be several meters off. The lower tower's 69 m and the base's 21 m are estimated from floors, and the colors are estimates.",
+  "notes": "Two towers of 41 and 21 floors on a 6-floor base. Where they stand and how high each part is follows the 2024 USGS laser scan, whose highest point agrees with the published 440 feet. The colors are estimates.",
   "sections": [
     {
       "outline": [
@@ -23,31 +23,55 @@
         [32.7166689, -117.1582421],
         [32.7166727, -117.1575765]
       ],
-      "top": 21,
+      "top": 23.5,
       "wall": "#c9c6be",
       "windows": "glass"
     },
     {
       "outline": [
-        [32.7158803, -117.1582221],
-        [32.7158803, -117.1578057],
-        [32.7161498, -117.1578057],
-        [32.7161498, -117.1582221]
+        [32.7158624, -117.1582488],
+        [32.7158624, -117.1577897],
+        [32.7162127, -117.1577897],
+        [32.7162127, -117.1582488]
       ],
-      "base": 21,
+      "base": 23.5,
+      "top": 128,
+      "wall": "#93a9b3",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [32.7159612, -117.1581527],
+        [32.7159612, -117.1579179],
+        [32.7161319, -117.1579179],
+        [32.7161319, -117.1581527]
+      ],
+      "base": 128,
       "top": 134.1,
       "wall": "#93a9b3",
       "windows": "glass"
     },
     {
       "outline": [
-        [32.7164014, -117.1581047],
-        [32.7164014, -117.1577257],
-        [32.7166619, -117.1577257],
-        [32.7166619, -117.1581047]
+        [32.7163609, -117.1581261],
+        [32.7163609, -117.1576082],
+        [32.716581, -117.1576082],
+        [32.716581, -117.1581261]
       ],
-      "base": 21,
-      "top": 69,
+      "base": 23.5,
+      "top": 63.5,
+      "wall": "#93a9b3",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [32.716581, -117.1580887],
+        [32.716581, -117.1576082],
+        [32.7166798, -117.1576082],
+        [32.7166798, -117.1580887]
+      ],
+      "base": 23.5,
+      "top": 51,
       "wall": "#93a9b3",
       "windows": "glass"
     }

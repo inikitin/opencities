@@ -107,19 +107,19 @@
   "counts": {
     "mapped": 58917,
     "drawn": 40000,
-    "recorded": 137,
-    "floors": 1192,
-    "guessed": 38671,
-    "sections": 1861,
+    "recorded": 139,
+    "floors": 1184,
+    "guessed": 38677,
+    "sections": 2506,
     "bridges": 1421,
     "trees": 67177,
     "mappedTrees": 7177,
-    "canopy": 77834,
-    "measured": 35887,
-    "notMeasured": 4098
+    "canopy": 77827,
+    "measured": 39072,
+    "notMeasured": 932
   },
   "relief": 117,
-  "built": "2026-12-25",
+  "built": "2026-12-26",
   "added": "2026-12-25",
   "view": {
     "at": [
@@ -138,11 +138,101 @@
     "facing": 320
   },
   "landmarks": [
-    {"id":"w25965018","name":"USS Midway Museum","names":{"zh":"中途岛号航空母舰","es":"USS Midway","fr":"USS Midway","ja":"ミッドウェイ","de":"USS Midway","pt":"USS Midway","it":"USS Midway","ko":"USS 미드웨이","pl":"USS Midway","ru":"USS Midway","he":"מידוויי","fi":"USS Midway","ar":"يو إس إس ميدواي","id":"USS Midway","vi":"USS Midway"}},
-    {"id":"r1785615","name":"Hotel del Coronado","wikidata":"Q1631096","names":{"zh":"科罗纳多酒店","es":"Hotel del Coronado","fr":"Hotel del Coronado","de":"Hotel del Coronado","pt":"Hotel del Coronado","it":"Hotel del Coronado","pl":"Hotel del Coronado","ru":"Дель Коронадо","he":"מלון קורונדו","tr":"Hotel Del Coronado"}},
-    {"id":"w31240096","name":"California Tower"},
-    {"id":"w24616919","name":"Petco Park","wikidata":"Q1194586","shape":[{"ends":[[32.70835,-117.15695],[32.70615,-117.15695]],"width":190,"low":4,"high":42}],"names":{"zh":"沛可公园球场","es":"Petco Park","fr":"PETCO Park","ja":"ペトコ・パーク","de":"PETCO Park","pt":"PETCO Park","it":"Petco Park","ko":"펫코 파크","hi":"पेटको पार्क","pl":"Petco Park","ru":"Петко-парк","he":"פטקו פארק","ar":"ملعب بيتكو بارك","tr":"Petco Park"}},
-    {"id":"w1538967145","name":"San Diego–Coronado Bridge","wikidata":"Q2062395","names":{"zh":"圣迭戈－科罗纳多大桥","es":"Puente del Coronado","fr":"San Diego-Coronado Bridge","de":"San Diego Coronado Bay Bridge","it":"San Diego-Coronado Bridge","he":"גשר סן דייגו-קורונדו","fi":"San Diego–Coronado Bridge","ar":"جسر كورونادو"}}
+    {
+      "id": "w25965018",
+      "name": "USS Midway Museum",
+      "names": {
+        "zh": "中途岛号航空母舰",
+        "es": "USS Midway",
+        "fr": "USS Midway",
+        "ja": "ミッドウェイ",
+        "de": "USS Midway",
+        "pt": "USS Midway",
+        "it": "USS Midway",
+        "ko": "USS 미드웨이",
+        "pl": "USS Midway",
+        "ru": "USS Midway",
+        "he": "מידוויי",
+        "fi": "USS Midway",
+        "ar": "يو إس إس ميدواي",
+        "id": "USS Midway",
+        "vi": "USS Midway"
+      }
+    },
+    {
+      "id": "r1785615",
+      "name": "Hotel del Coronado",
+      "wikidata": "Q1631096",
+      "names": {
+        "zh": "科罗纳多酒店",
+        "es": "Hotel del Coronado",
+        "fr": "Hotel del Coronado",
+        "de": "Hotel del Coronado",
+        "pt": "Hotel del Coronado",
+        "it": "Hotel del Coronado",
+        "pl": "Hotel del Coronado",
+        "ru": "Дель Коронадо",
+        "he": "מלון קורונדו",
+        "tr": "Hotel Del Coronado"
+      }
+    },
+    {
+      "id": "w31240096",
+      "name": "California Tower"
+    },
+    {
+      "id": "w24616919",
+      "name": "Petco Park",
+      "wikidata": "Q1194586",
+      "shape": [
+        {
+          "ends": [
+            [
+              32.70835,
+              -117.15695
+            ],
+            [
+              32.70615,
+              -117.15695
+            ]
+          ],
+          "width": 190,
+          "low": 4,
+          "high": 42
+        }
+      ],
+      "names": {
+        "zh": "沛可公园球场",
+        "es": "Petco Park",
+        "fr": "PETCO Park",
+        "ja": "ペトコ・パーク",
+        "de": "PETCO Park",
+        "pt": "PETCO Park",
+        "it": "Petco Park",
+        "ko": "펫코 파크",
+        "hi": "पेटको पार्क",
+        "pl": "Petco Park",
+        "ru": "Петко-парк",
+        "he": "פטקו פארק",
+        "ar": "ملعب بيتكو بارك",
+        "tr": "Petco Park"
+      }
+    },
+    {
+      "id": "w1538967145",
+      "name": "San Diego–Coronado Bridge",
+      "wikidata": "Q2062395",
+      "names": {
+        "zh": "圣迭戈－科罗纳多大桥",
+        "es": "Puente del Coronado",
+        "fr": "San Diego-Coronado Bridge",
+        "de": "San Diego Coronado Bay Bridge",
+        "it": "San Diego-Coronado Bridge",
+        "he": "גשר סן דייגו-קורונדו",
+        "fi": "San Diego–Coronado Bridge",
+        "ar": "جسر كورونادو"
+      }
+    }
   ],
   "sources": [
     {
@@ -158,6 +248,12 @@
       "used": "Ground heights"
     },
     {
+      "name": "OpenCities, original shapes",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/san-diego.mjs",
+      "used": "Shape of the San Diego–Coronado Bridge's piers"
+    },
+    {
       "name": "USDA NAIP through USGS",
       "license": "Public domain",
       "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
@@ -167,15 +263,9 @@
       "name": "US Geological Survey 3DEP",
       "license": "Public domain",
       "url": "https://www.usgs.gov/3d-elevation-program",
-      "used": "Building heights and ground heights from the 2014 laser scan"
-    },
-    {
-      "name": "OpenCities, original shapes",
-      "license": "MIT",
-      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/san-diego.mjs",
-      "used": "Shape of the San Diego–Coronado Bridge's piers"
+      "used": "Building heights and ground heights from the 2024 laser scan"
     }
   ],
-  "measured": "2026-12-25",
-  "heights": "Measured by the 2014 laser scan where possible, otherwise from OpenStreetMap or estimated"
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2024 laser scan where possible, otherwise from OpenStreetMap or estimated"
 }

@@ -6,14 +6,15 @@ import { join } from "node:path";
 import { Worker } from "node:worker_threads";
 import { EARTH, inside } from "./geo.mjs";
 import { cacheDir, getJson } from "./net.mjs";
+import { SAN_DIEGO_SCAN } from "./sandiego.mjs";
 import { TURKU_SCAN } from "./turku.mjs";
 
 export const EMPTY = -32768;
 const KINDS = ["ground", "roof", "plant", "bridge", "other"], STORE = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/";
 const yearOf = (name) => Math.max(0, ...(name.match(/(?:19|20)\d\d/g) ?? []).map(Number), ...(name.match(/_[A-Z]?(\d\d)$/) ? [2000 + Number(name.slice(-2))] : []));
 
-/** Scans that a city shares as plain files. Each has a `box` of [south, west, north, east], lists the names of its files around a spot in `tiles`, and says in `placer` where a file's own coordinates are. To add one, its points must be sorted into ground, roofs and plants with the usual numbers. */
-const OWN = [TURKU_SCAN];
+/** Scans shared as plain files. Each has a `box` of [south, west, north, east], lists the names of its files around a spot in `tiles`, and says in `placer` where a file's own coordinates are. `pieces` is the size of each request, in bytes, for a server that is slow with whole files. To add one, its points must be sorted into ground, roofs and plants with the usual numbers. */
+export const OWN = [TURKU_SCAN, SAN_DIEGO_SCAN];
 const US = { name: "US Geological Survey 3DEP", license: "Public domain", url: "https://www.usgs.gov/3d-elevation-program" };
 
 /** The newest public scan that covers a spot, or null. */

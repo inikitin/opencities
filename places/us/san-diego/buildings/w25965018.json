@@ -7,7 +7,7 @@
     "https://www.usgs.gov/3d-elevation-program",
     "https://commons.wikimedia.org/wiki/File:US_Navy_040110-N-5362A-008_The_decommissioned_aircraft_carrier_Midway_prepares_to_moor_at_its_final_resting_place_at_Navy_pier_where_it_will_become_the_largest_museum_devoted_to_carriers_and_naval_aviation.jpg"
   ],
-  "notes": "The flight deck, the island and the masts follow the 2014 USGS laser scan, about 16.8 m and 59.5 m above the sea. The map's ground under the ship is about 3.3 m up, so everything is that much lower here. The hull below the deck, its curve and the colors are estimates. The aircraft on deck and the lowered elevators are left out.",
+  "notes": "The flight deck, the island and the masts follow the 2014 USGS laser scan, about 16.8 m and 59.5 m above the sea. The map's ground under the ship is about 3.3 m up, so everything is that much lower here. The hull below the deck, its curve and the colors are estimates. The 2024 scan reads the deck about 1 m higher. The aircraft on deck and the lowered elevators are left out.",
   "sections": [
     {
       "outline": [

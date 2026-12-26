@@ -11,9 +11,10 @@
   },
   "shapeSources": [
     "https://www.openstreetmap.org/way/1131053549",
-    "https://www.openstreetmap.org/way/1320426722"
+    "https://www.openstreetmap.org/way/1320426722",
+    "https://www.usgs.gov/3d-elevation-program"
   ],
-  "notes": "Built after the 2014 laser scan, which still shows the old courthouse. The Council on Vertical Urbanism gives 129.4 m, and older news stories 445 feet (136 m). The office wing's 32 m is estimated from 8 floors, and the colors are estimates.",
+  "notes": "Heights and shape follow the 2024 USGS laser scan: 37 m for the office wings, 127 m for the main roof and 134 m for the top. The published height is the Council on Vertical Urbanism's 129.4 m, and older news stories give 445 feet (136 m). The colors are estimates.",
   "sections": [
     {
       "outline": [
@@ -30,7 +31,7 @@
         [32.7160686, -117.1653799],
         [32.7162122, -117.1653839]
       ],
-      "top": 32,
+      "top": 37,
       "wall": "#aeb8bd",
       "windows": "glass"
     },
@@ -42,7 +43,7 @@
         [32.7159271, -117.1653759],
         [32.7160686, -117.1653799]
       ],
-      "top": 32,
+      "top": 37,
       "wall": "#aeb8bd",
       "windows": "glass"
     },
@@ -54,7 +55,19 @@
         [32.715924, -117.1648762],
         [32.7161803, -117.164878]
       ],
-      "top": 129.4,
+      "top": 127,
+      "wall": "#b9c1c4",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [32.7162262, -117.165146],
+        [32.7162262, -117.1649165],
+        [32.7164059, -117.1649165],
+        [32.7164059, -117.165146]
+      ],
+      "base": 127,
+      "top": 134,
       "wall": "#b9c1c4",
       "windows": "glass"
     }

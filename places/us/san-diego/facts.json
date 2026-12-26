@@ -1556,7 +1556,6 @@
 "w1174206311":{"name":"Quarters U","year":"1918","architect":"Albert Kahn","use":"house"},
 "w1174206312":{"name":"Quarters T","year":"1918","architect":"Albert Kahn","use":"house"},
 "w1174206313":{"name":"Quarters V","year":"1918","architect":"Albert Kahn","use":"house"},
-"w1176280914":{"year":"1918","architect":"Albert Kahn","use":"hangar"},
 "w1176280915":{"year":"1918","architect":"Albert Kahn"},
 "w1176289088":{"name":"Morale Welfare and Recreation Hobby Shop","year":"1949"},
 "w1176587906":{"name":"Bus Shelter","year":"1986","use":"shelter"},
@@ -1827,7 +1826,7 @@
 "r21722959":{"name":"La Pensione Hotel","use":"hotel"},
 "r21866229":{"name":"Hillcrest Regency","height":14.2,"use":"apartments"},
 "r21905922":{"name":"Mr. Robinson","height":17.6,"architect":"Jonathan Segal","use":"apartments"},
-"w24616919":{"name":"Petco Park","wikidata":"Q1194586"},
-"w1538967145":{"name":"San Diego–Coronado Bridge","wikidata":"Q2062395"},
-"w1538967144":{"name":"San Diego–Coronado Bridge"}
+"w1538967145":{"name":"San Diego–Coronado Bridge"},
+"w1538967144":{"name":"San Diego–Coronado Bridge"},
+"w24616919":{"name":"Petco Park","wikidata":"Q1194586"}
 }

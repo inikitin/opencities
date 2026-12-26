@@ -1,43 +1,26 @@
 // Turku's own laser scan and aerial photo, which the City of Turku shares under CC BY 4.0.
 import sharp from "sharp";
-import { METERS } from "./geo.mjs";
+import { gridOf } from "./grid.mjs";
 import { getBytes } from "./net.mjs";
 
 /** The city center, the harbor and the islands closest to them, [south, west, north, east]. The scan covers nearly all of the city. */
 export const TURKU = [60.39, 22.13, 60.51, 22.4];
 const FILES = "https://turku.asiointi.fi/3d/pistepilvi", SIDE = 500;
 
-/** From latitude and longitude to meters east and north on Finland's own grid for this longitude, ETRS-GK23 (EPSG:3877). */
-export function gk23(lat, lon) {
-  const a = 6378137, f = 1 / 298.257222101, e2 = f * (2 - f), r = Math.PI / 180, p = lat * r, s = Math.sin(p), c = Math.cos(p), t = Math.tan(p) ** 2;
-  const n = a / Math.sqrt(1 - e2 * s * s), rho = (a * (1 - e2)) / (1 - e2 * s * s) ** 1.5, q = n / rho, w = (lon - 23) * r * c;
-  const m = a * ((1 - e2 / 4 - (3 * e2 ** 2) / 64 - (5 * e2 ** 3) / 256) * p - (3 / 8) * (e2 + e2 ** 2 / 4 + (15 * e2 ** 3) / 128) * Math.sin(2 * p) + (15 / 256) * (e2 ** 2 + (3 * e2 ** 3) / 4) * Math.sin(4 * p) - ((35 * e2 ** 3) / 3072) * Math.sin(6 * p));
-  const east = n * w * (1 + (w ** 2 / 6) * (q - t) + (w ** 4 / 120) * (4 * q ** 3 * (1 - 6 * t) + q ** 2 * (1 + 8 * t) - 2 * q * t + t * t));
-  return [23_500_000 + east, m + n * Math.tan(p) * (w ** 2 / 2 + (w ** 4 / 24) * (4 * q * q + q - t))];
-}
-
-/** From that grid back to latitude and longitude, by stepping closer until it fits. */
-export function fromGk23(east, north) {
-  let lat = north / METERS, lon = 23 + (east - 23_500_000) / (METERS * Math.cos((lat * Math.PI) / 180));
-  for (let i = 0; i < 6; i++) { const [e, n] = gk23(lat, lon); lat += (north - n) / METERS; lon += (east - e) / (METERS * Math.cos((lat * Math.PI) / 180)); }
-  return [lat, lon];
-}
+/** Finland's own grid for this longitude, ETRS-GK23 (EPSG:3877). */
+const GK23 = gridOf({ middle: 23, east0: 23_500_000 });
+export const gk23 = GK23.to, fromGk23 = GK23.from;
 
 /** Names of the scan's files, 500 m on a side and named by their northwest corner, that touch a square map. */
-export function tilesAround([lat0, lon0], half) {
-  const kx = METERS * Math.cos((lat0 * Math.PI) / 180), corners = [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([x, y]) => gk23(lat0 + (y * half) / METERS, lon0 + (x * half) / kx)), [es, ns] = [0, 1].map((k) => corners.map((c) => c[k])), out = [];
-  for (let e = Math.floor(Math.min(...es) / SIDE) * SIDE; e < Math.max(...es); e += SIDE) for (let n = Math.ceil(Math.min(...ns) / SIDE) * SIDE; n - SIDE < Math.max(...ns); n += SIDE) out.push(`${e}_${n}`);
+export function tilesAround(center, half) {
+  const [w, s, e, n] = GK23.around(center, half), out = [];
+  for (let x = Math.floor(w / SIDE) * SIDE; x < e; x += SIDE) for (let y = Math.ceil(s / SIDE) * SIDE; y - SIDE < n; y += SIDE) out.push(`${x}_${y}`);
   return out;
 }
 
-/** Turns a file's own coordinates into meters east and north of the map's center. Straight lines between the corners of one file are right to within a centimeter. */
-export function placer(name, [lat0, lon0]) {
-  const [e0, n1] = name.split("_").map(Number), n0 = n1 - SIDE, kx = METERS * Math.cos((lat0 * Math.PI) / 180);
-  const [a, b, c, d] = [[e0, n0], [e0 + SIDE, n0], [e0, n1], [e0 + SIDE, n1]].map(([e, n]) => { const [lat, lon] = fromGk23(e, n); return [(lon - lon0) * kx, (lat - lat0) * METERS]; });
-  return (east, north) => {
-    const u = (east - e0) / SIDE, v = (north - n0) / SIDE, on = (k) => (a[k] * (1 - u) + b[k] * u) * (1 - v) + (c[k] * (1 - u) + d[k] * u) * v;
-    return [on(0), on(1)];
-  };
+export function placer(name, center) {
+  const [east, north] = name.split("_").map(Number);
+  return GK23.placer([east, north - SIDE], SIDE, center);
 }
 
 /** For `scan.mjs`: whole files of about 100 MB each, so few are read at once. Sea has no file. The city marks bridge decks with 10, where most scans use 17. */

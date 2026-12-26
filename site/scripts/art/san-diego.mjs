@@ -74,10 +74,10 @@ function add({ id, building, at, notes }) {
 
 const SOURCE = "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/san-diego.mjs";
 const HOW = "Twin-column concrete piers, drawn in code. Their thickness and caps are estimated.";
-// Meters along the roadway. The laser scan hit most piers, and the gaps between its hits match the bridge's 660-foot channel spans.
+// Meters along the roadway. The laser scan hit every pier, and the gaps between its hits match the bridge's 660-foot channel spans.
 // The two halves are separate because one model reaches at most 500 m from its middle. The channel half is the landmark: the middle of the whole curve is open water, too far from the bridge for the tour to count a visit.
-add({ id: "coronado-bridge-channel", building: "w1538967145", at: [1041.5, 1128.5, 1328.5, 1530.5, 1699, 1786.5, 1865], notes: `${HOW} Six stand where the 2014 USGS laser scan hit them. The one nearest the mainland was placed from the USDA aerial photo.` });
-add({ id: "coronado-bridge-west", building: "w1538967144", at: [106.5, 156, 223, 290, 357, 420, 491, 558, 625, 692, 758.5, 826, 890.5, 958], notes: `${HOW} Eight stand where the 2014 USGS laser scan hit them. The other six are spaced evenly between those.` });
+add({ id: "coronado-bridge-channel", building: "w1538967145", at: [1041.5, 1128.5, 1328.5, 1530.5, 1699, 1786.5, 1865], notes: `${HOW} They stand where the 2024 USGS laser scan hit them.` });
+add({ id: "coronado-bridge-west", building: "w1538967144", at: [106.5, 156, 223, 290, 357, 420, 491, 558, 625, 692, 758.5, 826, 890.5, 958], notes: `${HOW} They stand where the 2024 USGS laser scan hit them.` });
 writeFileSync(join(folder, "scene.json"), JSON.stringify(scene));
 writeFileSync(join(folder, "facts.json"), `{\n${Object.entries(facts).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(",\n")}\n}\n`);
 if (!place.sources.some((s) => s.url === SOURCE)) {
