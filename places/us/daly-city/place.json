@@ -147,6 +147,7 @@
     {"id":"w339097820","name":"Pacifica Coastside Museum","names":{}},
     {"id":"w886832530","name":"Daly City History Museum"}
   ],
+  "private": ["w258791045", "w390056865"],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

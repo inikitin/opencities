@@ -153,6 +153,13 @@ export function leaveOut(map, ids) {
   map.parts = map.parts.filter((b) => { const line = lineOf(b); return line.length < 4 || !rings.some((r) => inside(middle(line), r)); });
 }
 
+const PERSONAL = /^(name|(alt|int|loc|local|nat|official|old|reg|short|sorting)_name|addr|contact|phone|mobile|fax|email|website|url|operator|owner|wikidata|wikipedia|architect)(:|$)|:name$/;
+/** Takes the name, address and contacts off private homes, listed by map id as "private" in place.json. Their buildings stay on the map. */
+export function hidePrivate(map, ids) {
+  const homes = new Set(ids);
+  for (const b of map.buildings) if (b.tags && homes.has(b.type[0] + b.id)) b.tags = Object.fromEntries(Object.entries(b.tags).filter(([k]) => !PERSONAL.test(k)));
+}
+
 /** Draws buildings mapped as construction when their completion has been confirmed since the map was last checked. */
 export function includeCompleted(map, ids) {
   const wanted = new Set(ids);

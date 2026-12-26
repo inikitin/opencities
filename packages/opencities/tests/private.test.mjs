@@ -1,0 +1,28 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { buildScene, hidePrivate } from "../src/builder/scene.mjs";
+import { checkPrivate } from "../src/check.mjs";
+
+const box = (x, y, w) => [[0, 0], [w, 0], [w, w], [0, w], [0, 0]].map(([a, b]) => ({ lon: x + a, lat: y + b }));
+const tags = { building: "house", height: "8", name: "Example Home", "name:en": "Example Home", "addr:street": "Main Street", "addr:housenumber": "1", "contact:phone": "1", website: "https://example.com", wikidata: "Q1" };
+
+test("a private home keeps its building and height, and loses its name, address and contacts", () => {
+  const map = { buildings: [{ type: "way", id: 1, tags: { ...tags }, geometry: box(0, 0, 0.0002) }, { type: "way", id: 2, tags: { ...tags }, geometry: box(0.001, 0, 0.0002) }], parts: [], ground: [], trees: [] };
+  hidePrivate(map, ["w1"]);
+  assert.deepEqual(map.buildings[0].tags, { building: "house", height: "8" });
+  assert.deepEqual(map.buildings[1].tags, tags);
+  const { facts, scene } = buildScene({ center: [0, 0], reach: 1000, kind: "city", map });
+  assert.equal(facts.w1?.name, undefined);
+  assert.equal(facts.w2.name, "Example Home");
+  assert.ok(scene.buildings.some((b) => b[0] === "w1"));
+});
+
+test("the check names a private home whose details came back, and never repeats them", () => {
+  const seen = { facts: { w1: { name: "Example Home" }, w2: { name: "Town Hall" } }, about: { w1: { address: "1 Main Street" } }, shops: [{ id: "w1" }] };
+  assert.equal(checkPrivate(["w1"], seen).length, 3);
+  assert.ok(checkPrivate(["w1"], seen).every((m) => m.includes("w1") && !/Example|Main Street/.test(m)));
+  assert.deepEqual(checkPrivate(["w3"], seen), []);
+  assert.equal(checkPrivate(["w3"], { landmarks: [{ id: "w3" }] }).length, 1);
+  for (const wrong of ["w1", [], ["Example Home"], [1]]) assert.equal(checkPrivate(wrong).length, 1);
+  assert.equal(checkPrivate(["w3", "w3"]).length, 1);
+});

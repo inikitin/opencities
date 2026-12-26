@@ -71,6 +71,7 @@
     {"id":"w400345952","name":"Salak Phet Mangrove Trail"},
     {"id":"w1128091355","name":"Laem Ngop Lighthouse"}
   ],
+  "private": ["w503479966", "w504455631"],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
