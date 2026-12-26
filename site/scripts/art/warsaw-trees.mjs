@@ -38,7 +38,6 @@ writeFileSync(file, Buffer.from(Int16Array.from([...kept, ...added.flat()]).buff
 console.log(`Trees: ${mapped.length} on the map, ${added.length} added, ${wrong.size} left out in buildings and on streets, ${list.length / 3 - kept.length / 3} typical ones taken away, ${kept.length / 3 + added.length} in all`);
 for (const own of ["saski", "centrum", "zoo", "vistula-boulevards", "lazienki"]) { const f = new URL(`${own}.mjs`, import.meta.url).pathname; if (existsSync(f)) execFileSync(process.execPath, ["--no-warnings", f, "trees"], { stdio: "inherit" }); }
 
-// So that npm run new keeps them all the next time.
 const total = readFileSync(file).length / 6;
-const text = readFileSync(`${folder}place.json`, "utf8").replace(/^  "mostTrees": .*\n/m, "").replace(/^  "counts": \{/m, `  "mostTrees": 150000,\n$&`).replace(/"trees": \d+/, `"trees": ${total}`).replace(/"mappedTrees": \d+/, `"mappedTrees": ${mapped.length}`);
+const text = readFileSync(`${folder}place.json`, "utf8").replace(/"trees": \d+/, `"trees": ${total}`).replace(/"mappedTrees": \d+/, `"mappedTrees": ${mapped.length}`);
 writeFileSync(`${folder}place.json`, text);
