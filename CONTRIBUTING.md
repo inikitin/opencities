@@ -1,14 +1,25 @@
 # Contributing
 
-English | [简体中文](docs/contributing/zh.md) | [Español](docs/contributing/es.md) | [Français](docs/contributing/fr.md) | [日本語](docs/contributing/ja.md) | [Deutsch](docs/contributing/de.md) | [Português (Brasil)](docs/contributing/pt.md) | [Italiano](docs/contributing/it.md) | [한국어](docs/contributing/ko.md) | [हिन्दी](docs/contributing/hi.md) | [Polski](docs/contributing/pl.md) | [Русский](docs/contributing/ru.md) | [עברית](docs/contributing/he.md) | [Suomi](docs/contributing/fi.md) | [العربية](docs/contributing/ar.md) | [Bahasa Indonesia](docs/contributing/id.md) | [Türkçe](docs/contributing/tr.md) | [Tiếng Việt](docs/contributing/vi.md) | [नेपाली](docs/contributing/ne.md)
+English | [简体中文](docs/contributing/zh.md) | [Español](docs/contributing/es.md) | [Français](docs/contributing/fr.md) | [日本語](docs/contributing/ja.md) | [Deutsch](docs/contributing/de.md) | [Português (Brasil)](docs/contributing/pt.md) | [Italiano](docs/contributing/it.md) | [한국어](docs/contributing/ko.md) | [हिन्दी](docs/contributing/hi.md) | [Polski](docs/contributing/pl.md) | [Русский](docs/contributing/ru.md) | [עברית](docs/contributing/he.md) | [Suomi](docs/contributing/fi.md) | [العربية](docs/contributing/ar.md) | [Bahasa Indonesia](docs/contributing/id.md) | [Türkçe](docs/contributing/tr.md) | [Tiếng Việt](docs/contributing/vi.md) | [नेपाली](docs/contributing/ne.md) | [ไทย](docs/contributing/th.md)
 
 The easiest way is to let your AI do the setup. Copy a prompt from [opencities.dev](https://opencities.dev), or tell your coding agent to read [AGENTS.md](AGENTS.md). For a new city, it starts with [seven steps](AGENTS.md#add-a-city-in-seven-steps), and `npm run ready` checks the result before you send it.
+
+## Our four principles
+
+They help you decide what to add, and help us decide what to merge.
+
+1. **Speed.** The map opens fast and moves smoothly, also on a phone. A new detail shouldn't slow it down much, and never slows down other cities.
+2. **Openness.** Add only what everyone may use: your own work, or openly licensed sources with their credit. Never copy from Google, Apple or other closed maps. If you aren't sure about the rights, leave it out.
+3. **Delight.** Add a detail when it is interesting, and makes the city better for the people who visit it.
+4. **Simplicity.** Keep it easy to use and easy to understand. Above all, don't crowd the screen with more buttons, labels or panels.
 
 ## What happens to your pull request
 
 1. **Automatic checks** look at the format, position, size and sources.
 2. **A person** looks at the result in 3D. Small mistakes don't hold it up, because anyone can fix them later.
 3. Once it is merged, it goes live on opencities.dev, and your GitHub username goes on the contributors page.
+
+**We review at most 5 pull requests per person per day,** so everyone gets a turn. You can open more, and the rest wait for the next day.
 
 ## Good first contributions
 
