@@ -33,15 +33,15 @@ test("an open frame such as a Ferris wheel keeps its shape, and isn't filled in"
   assert.ok(Math.abs(holds(few) / holds(parts) - 1) < 0.05, `it holds ${holds(few) / holds(parts)} times as much`);
   for (const k of ["x", "y", "z"]) assert.ok(Math.abs(a.min[k] - b.min[k]) < 2 && Math.abs(a.max[k] - b.max[k]) < 2, k);
 });
-test("a simple version stays close to the real shape, also for arches, rings and leaning beams", () => {
-  // The most that may change from solid to air or back, as a share of the building: the Burj Al Arab, the Dubai Frame, the Museum of the Future and the Burj Khalifa. The grid alone gives 0.22, 0.05, 0.38 and 0.26.
-  for (const [id, most] of [["w12700546", 0.08], ["w386649647", 0.03], ["r23154417", 0.15], ["w446646206", 0.15]]) {
-    const parts = partsOf("ae/dubai", id), few = simpler(parts), off = wrong(parts, few);
+test("a simple version stays close to the real shape, also for towers, colonnades and slanted glass", () => {
+  // The most that may change from solid to air or back, as a share of the building: Wat Ratchaburana, the Palace on the Isle, Dom Bez Kantów and Seattle's Central Library. The grid alone gives 0.17, 0.16, 0.17 and 0.15.
+  for (const [place, id, most] of [["th/ayutthaya", "w242169849", 0.1], ["pl/warsaw", "w1325609735", 0.08], ["pl/warsaw", "w628930715", 0.06], ["us/seattle", "w37056442", 0.04]]) {
+    const parts = partsOf(place, id), few = simpler(parts), off = wrong(parts, few);
     assert.ok(sum(few) <= SIMPLE, `${id} has ${sum(few)}`);
     assert.ok(off < most, `${id} is ${off} off`);
     assert.ok(few.every((p) => p.every((v) => typeof v !== "number" || Number.isFinite(v))), id);
   }
-  assert.equal(wrong(partsOf("ae/dubai", "w12700546"), partsOf("ae/dubai", "w12700546")), 0);
+  assert.equal(wrong(partsOf("us/seattle", "w37056442"), partsOf("us/seattle", "w37056442")), 0);
 });
 test("walls that glow after dark are allowed, and drawn as such", () => {
   const { center } = json("ae/dubai/place.json"), at = (n, e) => [center[0] + n / 111320, center[1] + e / 100000], lit = (windows) => ({ id: "w1", name: "Lit", by: "someone", shapeSources: ["https://example.org/plan"], notes: "Estimated.", sections: [{ outline: [at(0, 0), at(0, 20), at(20, 20), at(20, 0)], top: 30, wall: "#eeeeee", windows }] });
