@@ -14,7 +14,9 @@ For maintainers and their AI agents. This is the order that worked, so a review 
 
 If you happen to notice something from the right side, mention it in the thank-you comment as an idea. Don't go looking for it, and don't fix it first.
 
-Every pull request is merged under the newest rules. Main moves quickly, so if the work is good, bring it up to date yourself and tell the contributor what you changed. Don't send it back for something you can fix in a few minutes.
+Every pull request is merged under the newest rules. Main moves quickly, so if the work is good, bring it up to date yourself and tell the contributor what you changed.
+
+**When it doesn't meet a requirement, ask the contributor to fix it,** such as a logo, a source without an open license, or a place over the speed limits. Say in one comment what to change and why, and let them handle it. Bringing it up to date with `main` stays your job.
 
 ## Our five principles
 
@@ -35,7 +37,7 @@ The order matters: when two of them pull against each other, the higher one wins
 | Who | What they merge |
 | --- | --- |
 | **Ben** (`Grimnoth`), **Boxuan** (`zhou-boxuan`) and **Rafael** (`kovashikawa`) | Buildings and cities, and shared changes when the recommendation is very clear |
-| **William** (`william-wei-zhu`) | Everything. Close calls about the whole site go to him, and he alone decides about licenses, privacy, secrets, costs and who may merge |
+| **William** (`william-wei-zhu`) | Everything. Close calls about the whole site go to him, and so do obvious screen changes and new gear. He alone decides about licenses, privacy, secrets, costs and who may merge |
 
 - **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else.
 - **Never merge your own.** Ask one of the others.
@@ -62,11 +64,13 @@ GitHub can't tell these kinds of change apart, so it lets all four push to `main
 - **When two pull requests do the same thing,** compare them, keep the one that is faster and works for more cities, and tell both contributors why.
 - **It is very clear** when the full review passes, other cities stay within every speed limit, nothing on the live site looks or works worse, and it can be undone by reverting one merge. If one of these is missing, or two reviewers disagree, it is a close call.
 - **Always ask William** about a new dependency, a cost or a large download, a license, privacy, secrets, and taking away something people use. Example: a new package for reading scans (#131).
+- **Flag these for William too, even when every test passes:** an obvious change to what people see on the screen in the whole app, such as a new button or panel, because it can crowd the screen. And any new equipment or gear, such as a vehicle or something to carry or wear.
+- **Something for one city only,** such as its night lights, goes ahead when every test passes and the recommendation is clear.
 - **Split large engine work without asking.** When a city brings more than about 200 new lines in `packages/opencities/src/engine/`, ask the contributor to open a pull request for the city first, and one for the engine part, which gets its own review as a change to the whole site. Examples: Las Vegas (#97) and Copenhagen (#149).
 
 **Copyright and names**
 
-- **When the rights are unclear, take the safe version without asking.** A recent building gets simple sections, and a recent statue or artwork stays out. `BUILDING.md` says what we found for each country. Examples: the Wawel Dragon (#174), and the Elisabeth Bridge and Liberty Statue (#164).
+- **When there is a real copyright doubt about a model, it gets a simple shape,** without asking William. This goes for a recent building and for a monument that may still be protected. Ask the contributor to make it simple. If even a simple shape would copy a statue or artwork, leave it out. `BUILDING.md` says what we found for each country. Examples: the Wawel Dragon (#174), and the Elisabeth Bridge and Liberty Statue (#164).
 - **A detailed model that is already on the map isn't permission** to add more detail to it, or to make another one like it. Example: The Shard (#228).
 - **No business names or logos on buildings,** except where the signs themselves are the landmark, as "No ads or logos" in [STYLE.md](../STYLE.md) says.
 

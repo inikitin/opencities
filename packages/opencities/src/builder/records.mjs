@@ -8,10 +8,10 @@ import { boxOf, inside, METERS, middle } from "./geo.mjs";
 export const CITIES = (await Promise.all(readdirSync(new URL("./cities/", import.meta.url)).filter((f) => f.endsWith(".mjs")).sort().map((f) => import(new URL(`./cities/${f}`, import.meta.url))))).map((m) => m.default);
 const cityAt = ([lat, lon]) => CITIES.find(({ box: [s, w, n, e] }) => lat > s && lat < n && lon > w && lon < e);
 
-/** The city's own list of trees inside a box, or null if it doesn't publish one we know of. One that is `whole` has every tree, so none are added in woods and parks. */
+/** The city's own list of trees inside a box, or null if it doesn't publish one we know of. One that is `whole` has every tree, so none are added in woods and parks. One that is `measured` holds every treetop in the built-up land, so typical trees only fill the woods beyond it. */
 export async function cityTrees(center, box) {
   const trees = cityAt(center)?.trees;
-  return trees ? { list: await trees.read(box), source: trees.source, whole: Boolean(trees.whole) } : null;
+  return trees ? { list: await trees.read(box), source: trees.source, whole: Boolean(trees.whole), measured: Boolean(trees.measured) } : null;
 }
 
 /** Whether mountains stand inside this city, so it needs finer ground and the country around it. */
@@ -40,6 +40,12 @@ export function riversIn(center) {
   const own = cityAt(center)?.rivers;
   return own ? { ways: own.lines.map(({ name, width, line }, i) => ({ type: "way", id: -1 - i, tags: { waterway: "river", name, width: String(width) }, geometry: line.map(([lat, lon]) => ({ lat, lon })) })), source: own.source } : null;
 }
+
+/** Whether cemeteries here are bare stone, without grass. */
+export const stonyGraves = (center) => Boolean(cityAt(center)?.stony);
+
+/** Puts surveyed levels into the world's ground heights, where a city has a few of them. */
+export const settles = (center) => cityAt(center)?.settle ?? null;
 
 /** Whether this city's hills are kept although they cover little of its map. */
 export const keepsHills = (center) => Boolean(cityAt(center)?.hilly);
@@ -94,8 +100,9 @@ export async function addRecords(buildings, center, box, country, say, drawn = [
   if (country === "fr") return addFrance(buildings, center, box);
   const city = cityAt(center);
   if (!city) return null;
+  if (city.clay) for (const b of buildings) b.clay = city.clay(b.tags ?? {}, lineOf(b), b.id);
   // Heights measured inside each outline on the map.
-  if (city.roofs) { const got = await city.roofs(buildings, box, { center, drawn, say }); return { ...(typeof got === "number" ? { added: got } : got), source: city.source }; }
+  if (city.roofs) { const got = await city.roofs(buildings, box, { center, drawn, say }); if (!got) return null; return { ...(typeof got === "number" ? { added: got } : got), source: city.source }; }
   if (city.outlines) {
     const pieces = await city.outlines(box, say), heightAt = heightsFrom(pieces.filter((q) => q.m)), differ = [];
     let added = 0;
