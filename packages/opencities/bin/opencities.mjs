@@ -56,7 +56,7 @@ const say = (...m) => console.log(...m);
 
 async function create(query) {
   const { fameOf, FURTHEST, lookUp, namesOf, qualifies, reachOf, slug, spot } = await import("../src/builder/places.mjs");
-  const { buildScene, collegesIn, halfOf, includeCompleted, leaveOut, mostFor, parksIn, readMap } = await import("../src/builder/scene.mjs");
+  const { buildScene, collegesIn, halfOf, hidePrivate, includeCompleted, leaveOut, mostFor, parksIn, readMap } = await import("../src/builder/scene.mjs");
   const { beyondFor, endsAtBorder, hillsFor, photoKey, photosAt, photosFor, stepFor } = await import("../src/builder/ground.mjs");
   const { elevationOf } = await import("../src/builder/elevation.mjs");
   const { tallSpots, wideWater } = await import("../src/builder/bare.mjs");
@@ -121,6 +121,8 @@ async function create(query) {
   // Without an aerial photo that shows trees, a satellite can still say how green the city is.
   if (!canopy && !aerial?.leaves && greeneryIn(center)) map.greenery = await (await import("../src/builder/greenery.mjs")).greeneryFor(center, halfOf(reach), greeneryIn(center)).catch((e) => (say(`Greenery couldn't be read from the satellite: ${e.message}`), null));
   const fame = await fameOf(sights).catch((e) => (say(`How well known each peak is couldn't be read, so they all count the same: ${e.message}`), Object.fromEntries(sights.map((q) => [q, 2]))));
+  // After the official records, which can add names of their own.
+  if (old?.private) hidePrivate(map, old.private);
   const { scene, half, facts, trees, counts } = buildScene({ center, reach, kind: place.kind, map, hills, bridges, models, planted: own?.list, dryTrees: own?.whole, measured: own?.measured, canopy, beyond, fame, most, looked, treeline: TREELINE[id], leafy: LOCAL[place.code]?.leafy, home: LOCAL[place.code]?.home, towers: LOCAL[place.code]?.towers, more: records?.houses });
   if (hills) {
     // Hills are drawn only where there is land.
@@ -136,7 +138,7 @@ async function create(query) {
   const about = {
     id, name: place.name, region: old?.region ?? place.region, country: place.country, ...(names && { names }), kind: place.kind, center, reach, ...(flat && { elevation: elevationOf(flat.up, flat, scene) }), ...(old?.completed && { completed: old.completed }),
     population: place.population, populationSource: place.populationSource, qualifies: rule.ok ? rule.why : `Approved in ${values.approved}`,
-    osm: place.osm, wikidata: place.wikidata, style: old?.style ?? (place.kind === "park" ? "park" : "city"), maintainers: old?.maintainers ?? [], photos, ...(photos && photo.year && { photoYear: photo.year }), ...(looked.length && { photoSpots: spots }), ...(most !== mostFor(reach) && { most }), counts, relief: Math.round(relief), built: today, added: old ? old.added : today, ...(old?.access && { access: old.access }), ...(old?.view && { view: old.view }), ...(old?.walk && { walk: old.walk }), ...(old?.landmarks && { landmarks: old.landmarks }), ...(old?.named && { named: old.named }), ...(old?.unfinished && { unfinished: old.unfinished }),
+    osm: place.osm, wikidata: place.wikidata, style: old?.style ?? (place.kind === "park" ? "park" : "city"), maintainers: old?.maintainers ?? [], photos, ...(photos && photo.year && { photoYear: photo.year }), ...(looked.length && { photoSpots: spots }), ...(most !== mostFor(reach) && { most }), counts, relief: Math.round(relief), built: today, added: old ? old.added : today, ...(old?.access && { access: old.access }), ...(old?.view && { view: old.view }), ...(old?.walk && { walk: old.walk }), ...(old?.landmarks && { landmarks: old.landmarks }), ...(old?.named && { named: old.named }), ...(old?.unfinished && { unfinished: old.unfinished }), ...(old?.private && { private: old.private }),
     sources: [
       { name: "OpenStreetMap contributors", license: "ODbL-1.0", url: "https://www.openstreetmap.org/copyright", used: "Buildings, streets, water, parks" },
       { name: "Terrain Tiles (Mapzen, hosted by AWS)", license: "Various open licenses", url: "https://github.com/tilezen/joerd/blob/master/docs/attribution.md", used: survey || (surveyor && wholeGround(center)) ? "The mountains beyond the map" : surveyor && known ? "Ground heights along the water" : "Ground heights" },

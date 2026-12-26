@@ -157,6 +157,16 @@ export function leaveOut(map, ids) {
   map.parts = map.parts.filter((b) => { const line = lineOf(b); return line.length < 4 || !rings.some((r) => inside(middle(line), r)); });
 }
 
+const PERSONAL = /^(name|(alt|int|loc|local|nat|official|old|reg|short|sorting)_name|addr|contact|phone|mobile|fax|email|website|url|operator|owner|wikidata|wikipedia|architect)(:|$)|:name$/;
+const KEPT = "opencities:kept";
+/** Whether a building stays itself on a crowded map: it has a name, or had one that is private. */
+const keeps = (t) => Boolean(t.name || t.wikidata || t[KEPT]);
+/** Takes the name, address and contacts off private homes, listed by map id as "private" in place.json. Their buildings stay on the map. */
+export function hidePrivate(map, ids) {
+  const homes = new Set(ids);
+  for (const b of map.buildings) if (b.tags && homes.has(b.type[0] + b.id)) b.tags = { ...Object.fromEntries(Object.entries(b.tags).filter(([k]) => !PERSONAL.test(k))), [KEPT]: "yes" };
+}
+
 /** Draws buildings mapped as construction when their completion has been confirmed since the map was last checked. */
 export function includeCompleted(map, ids) {
   const wanted = new Set(ids);
@@ -218,8 +228,8 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
   if (dense) {
     // The largest and tallest stay themselves, and so does everything with a name of its own, or close to a well-known sight.
     const sights = [[0, 0], ...found.filter((b) => b.t.wikidata && (b.t.tourism === "attraction" || b.t.historic)).map((b) => middle(b.ring))];
-    const worth = (b) => { const [x, y] = middle(b.ring), d = sights.reduce((n, q) => Math.min(n, Math.hypot(q[0] - x, q[1] - y)), Infinity); return b.t.name || b.t.wikidata ? Infinity : b.size * Math.max(1, (number(b.t.height) ?? 8) / 8) ** 1.5 * (1 + 3 * Math.exp(-((d / 500) ** 2))); };
-    const rank = found.map((b) => [worth(b), b]).sort((a, b) => b[0] - a[0]).map(([, b]) => b), named = rank.findIndex((b) => !b.t.name && !b.t.wikidata);
+    const worth = (b) => { const [x, y] = middle(b.ring), d = sights.reduce((n, q) => Math.min(n, Math.hypot(q[0] - x, q[1] - y)), Infinity); return keeps(b.t) ? Infinity : b.size * Math.max(1, (number(b.t.height) ?? 8) / 8) ** 1.5 * (1 + 3 * Math.exp(-((d / 500) ** 2))); };
+    const rank = found.map((b) => [worth(b), b]).sort((a, b) => b[0] - a[0]).map(([, b]) => b), named = rank.findIndex((b) => !keeps(b.t));
     // Named buildings can use up the room, but large plain ones make the skyline too.
     houses = rank.slice(Math.max(most, named + Math.round(most / 4)));
     const joined = new Set(houses);
@@ -238,7 +248,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     const across = (b) => { if (!home) return false; const [x, y] = middle(b.ring); return !(x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && inside([x, y], home)); };
     // Note: keep focus spots well covered even across canals or islands.
     const nearEye = (b) => eyes.length > 0 && fromEyes(middle(b.ring)) <= 1400;
-    const loose = found.filter((b) => !b.t.name && !b.t.wikidata).map((b) => ({ b, across: !eyes.length && across(b) })).filter(({ b, across }) => across || (eyes.length ? fromEyes(middle(b.ring)) > 1400 : b.away > far * 0.4));
+    const loose = found.filter((b) => !keeps(b.t)).map((b) => ({ b, across: !eyes.length && across(b) })).filter(({ b, across }) => across || (eyes.length ? fromEyes(middle(b.ring)) > 1400 : b.away > far * 0.4));
     // The streets around a famous sight on another shore stay too, so it doesn't stand alone.
     const sights = found.filter((b) => (b.t.wikidata || b.t["building"] === "stadium") && (b.t.tourism === "attraction" || b.t.historic || (/^stadium$/.test(b.t.building) && b.size > 8000))).map((b) => middle(b.ring));
     const around = (b) => { const [x, y] = middle(b.ring); return sights.some((q) => Math.hypot(q[0] - x, q[1] - y) < 1600); };

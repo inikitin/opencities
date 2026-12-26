@@ -141,6 +141,7 @@
     {"id":"w61956192","name":"Aloha Tower","names":{"es":"Aloha tower","fr":"Aloha Tower","ja":"アロハ・タワー","de":"Aloha Tower","it":"Aloha Tower","pl":"Wieża Aloha","ru":"Алоха","id":"Menara Aloha"}},
     {"id":"w832411386","name":"Bishop Museum","wikidata":"Q826520","names":{"zh":"毕夏普博物馆","fr":"Musée Bishop","ja":"バーニス・P・ビショップ博物館","de":"Bishop Museum","it":"Museo Berenice Pauhai Bishop","ko":"비숍 박물관","ru":"Музей имени Бернис П. Бишоп","he":"מוזיאון בישוף","fi":"Bishop Museum"}}
   ],
+  "private": ["w488795906", "w490412605", "w798999566", "w1356512613"],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
