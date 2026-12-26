@@ -190,7 +190,7 @@
       "name": "OpenStreetMap contributors",
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/copyright",
-      "used": "Buildings, streets, water, parks"
+      "used": "Buildings, streets, water, parks, railway tracks and platforms"
     },
     {
       "name": "Terrain Tiles (Mapzen, hosted by AWS)",
@@ -250,7 +250,7 @@
       "name": "Główny Urząd Geodezji i Kartografii (GUGiK), ground heights (NMT) 2025, edited by OpenCities",
       "license": "Free for any use, with the source named",
       "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-terenu-nmt/",
-      "used": "Ground of the Warsaw Escarpment and the banks of the Vistula between the Citadel and Trasa Łazienkowska"
+      "used": "Ground of the Warsaw Escarpment and the banks of the Vistula between the Citadel and Trasa Łazienkowska. Heights of the railway tracks, and their cuttings"
     },
     {
       "name": "pablo-mano",
@@ -275,6 +275,12 @@
       "license": "ODbL-1.0",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/lazienki.mjs",
       "used": "Shapes of the Royal Łazienki: its ground, paths, ponds, gardens, bridges, Amphitheatre and monuments, made from OpenStreetMap and GUGiK data"
+    },
+    {
+      "name": "pablo-mano",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/warsaw-stations.mjs",
+      "used": "Shapes of the Zachodnia, Wschodnia, Gdańska and Ochota railway stations"
     }
   ]
 }

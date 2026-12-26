@@ -11,6 +11,7 @@ import { numbersOf, type Rows, type Spot } from "./squares.ts";
 import { type Model, modelGeometry } from "./models.ts";
 import { type Beam3, landmarkGeometry, type Taper } from "./landmarks.ts";
 import { buildFalls, type Fall } from "./falls.ts";
+import type { buildRails, Rails } from "./rails.ts";
 import { type Beyond, buildBeyond, buildHills, type Deck, decksOf, footing, type Ground, groundOf, type Hills, liningOf } from "./hills.ts";
 import { buildingFragment, buildingVertex, carFragment, carVertex, FACADE, fallFragment, fallVertex, flatFragment, flatVertex, LIGHT, lightFragment, lightVertex, type Look, shadowFragment, shadowVertex, skyFragment, skyVertex } from "./shaders.ts";
 
@@ -257,7 +258,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const standing = new Set<Standing>(), mounted = new Set<() => void>();
   /** The landmarks whose light shape stands on the map, by their place in the list. */
   const landmarks = new Map<number, Standing["solid"]>(), hidden = new Set<number>();
-  let closed = false;
+  let closed = false, rails: Awaited<ReturnType<typeof buildRails>> | null = null;
   const ground = groundOf(data.hills), decks = data.decks ?? [];
   const detail = buildDetail({ ...extras, town: look.photo, conifers: look.conifers }, scene, () => Array.from(standing, (s) => s.solid.geometry), sun, ground, Boolean(data.hills), shadowOf);
   const extra = { defines: detail.defines, uniforms: detail.uniforms };
@@ -579,8 +580,18 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
         w.scale.setScalar(size);
       }
       traffic.visible = distance < 3500;
+      rails?.follow(distance);
     },
     terrainStatus: () => hills?.status() ?? null,
+    /** Adds the tracks and trains of a place that has them. They come after the first view, in a file of their own. */
+    async addRails(data: Rails, rest: () => Promise<void>) {
+      const { buildRails } = await import("./rails.ts"), made = await buildRails(data, ground, this.skin, rest);
+      if (closed || rails) return made.dispose();
+      rails = made;
+      scene.add(made.group);
+    },
+    /** The trains that run right now, or null where there are none. */
+    rails: () => rails,
     /** Draws things at their real size, for someone standing in the street. */
     close(on: boolean) { real = on; traffic.geometry = on ? near.body : far.body; traffic.material = on ? near.paint : far.paint; },
     /** What a new surface needs to share the city's light, shadows and weather. */
@@ -728,10 +739,12 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     update(dt: number) {
       time.value += dt;
       drive(dt);
+      rails?.update(dt);
     },
     dispose() {
       if (closed) return;
       closed = true;
+      rails?.dispose();
       for (const unload of mounted) unload();
       for (const own of standing) takeDown(own);
       hidden.clear();

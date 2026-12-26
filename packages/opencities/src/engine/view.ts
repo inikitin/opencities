@@ -1114,6 +1114,8 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   wake();
   view.style.opacity = "1";
   if (next) setTimeout(() => void next.start(), initialPose ? 0 : 600);
+  // Tracks and trains wait until the first view is up, so they never slow it down.
+  if (place.rails) void get<import("./rails.ts").Rails>("rails.json").then((rails) => city.addRails(rails, breath)).then(wake, () => {});
   if (streaming) window.addEventListener("online", () => {
     // A failed key can be outside current demand but still blocked on the next visit.
     const buildingsRetried = buildingStream?.retry();
@@ -1132,6 +1134,8 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     /** Trees and aerial tiles currently held by the camera. */
     sceneryStatus: () => extras.scenery ? city.sceneryStatus() : null,
     terrainStatus: city.terrainStatus,
+    /** Which trains run right now and where. Give `clock` to set the seconds of the timetable, such as at the start of a film. */
+    trains: (clock?: number) => { const rails = city.rails(); if (rails && clock !== undefined) { rails.clock(clock); wake(); } return rails ? { clock: rails.clock(), at: rails.trains } : null; },
     retryTiles() {
       streetFailed = false;
       buildingStream?.retry();
