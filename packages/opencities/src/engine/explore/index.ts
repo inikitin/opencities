@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import type { Pit } from "../pit.ts";
 import { CLEARANCE, type Tunnel, tunnelAt, tunnelLevel, WALL_HALF } from "../tunnel.ts";
 import { addTraveler } from "../beside.ts";
 import type { buildCity } from "../build.ts";
@@ -6,6 +7,9 @@ import type { Deck } from "../hills.ts";
 import { pick, type Solid } from "../pick.ts";
 import { type Body, stopsOf } from "../traffic.ts";
 import { loadAvatar } from "./avatar.ts";
+import { aboveHead, bubbleOf, fits, labelOf } from "./bubble.ts";
+import { lampOf } from "./lamp.ts";
+import { type Other, othersOf } from "./others.ts";
 import { isGear, isRide, type PaintName, type RideName, type Way } from "./kit.ts";
 import { loadRide, type Ride } from "./rides/index.ts";
 import { worldOf } from "./collide.ts";
@@ -28,7 +32,7 @@ export type StreetLoading = {
   solids(x: number, z: number): Solid[];
   placed(): void;
 };
-type Setting = { tunnels?: Tunnel[]; street?: StreetLoading; cancelled?: () => boolean; city: Awaited<ReturnType<typeof buildCity>>; solids: Solid[]; decks: Deck[]; renderer: THREE.WebGLRenderer; green: number[][]; roads: [width: number, ...line: number[]][]; reach: number; /** The highest ground on the map, in meters. */ highest: number; /** People drive on the left here. */ left: boolean; /** The place's shops, and where a latitude and longitude are in the scene. */ shops: Promise<ShopFile | null>; spot: (at: [number, number]) => readonly [x: number, z: number] };
+type Setting = { tunnels?: Tunnel[]; pits?: Pit[]; street?: StreetLoading; cancelled?: () => boolean; city: Awaited<ReturnType<typeof buildCity>>; solids: Solid[]; decks: Deck[]; renderer: THREE.WebGLRenderer; green: number[][]; roads: [width: number, ...line: number[]][]; reach: number; /** The highest ground on the map, in meters. */ highest: number; /** People drive on the left here. */ left: boolean; /** The place's shops, and where a latitude and longitude are in the scene. */ shops: Promise<ShopFile | null>; spot: (at: [number, number]) => readonly [x: number, z: number] };
 /** Where someone starts, in the scene's meters. */
 export type Start = { x: number; z: number; facing: number; /** Stands right there, instead of beside the nearest street. */ exact?: boolean; /** How far they look down at first. */ rise?: number; /** Starts hovering in the air at this height, instead of on the ground. */ high?: number };
 /** Where a flight to a landmark goes: first to a spot with a clear view of it, then toward its middle, `cx` and `cz`, until `left` meters are gone. `cy` is the height of its middle. `over` is the height that clears the buildings on the way, and `peak` the hills. */
@@ -43,15 +47,15 @@ export type Doing = { driving: boolean; hovering: boolean; /** Well above the gr
 export type Passing = { x: number; y: number; z: number; held: string[]; way: Way; coat: PaintName; /** Which raised road they are on, counted from the lowest, and how many are there. */ deck: { level: number; of: number } | null } & Record<"yaw" | "pitch" | "turn" | "away" | "rising" | "above" | "close" | "jumps" | "from" | "speed" | "sideways" | "forward" | "pace" | "onward" | "ahead", number> & Record<"air" | "soaring" | "high" | "diving" | "pack", boolean>;
 
 /** Someone in the city, on foot or on something to ride, seen from behind. */
-export async function explorer({ tunnels = [], city, renderer, solids, decks, green, roads, reach, highest, shops: file, spot, left, street, cancelled = () => false }: Setting, folder: string, name: string, start: Start) {
+export async function explorer({ tunnels = [], pits, city, renderer, solids, decks, green, roads, reach, highest, shops: file, spot, left, street, cancelled = () => false }: Setting, folder: string, name: string, start: Start) {
   const avatar = await loadAvatar(folder, name, renderer, city.light);
   if (cancelled()) { avatar.dispose(); return null; }
-  const walls = worldOf(solids, city.ground, decks, roofsNear(street ? [] : city.pieces()), tunnels), streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(city.ground, net);
+  const walls = worldOf(solids, city.ground, decks, roofsNear(street ? [] : city.pieces()), tunnels, pits), streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(city.ground, net);
   /** Buildings, and also trees, posts and cars. */
   const world = { ...walls, push(p: { x: number; y: number; z: number }, radius: number, tall: number) { const a = things.push(p, radius, tall), b = walls.push(p, radius, tall); return a || b; } };
   const at = new THREE.Vector3(start.x, 0, start.z), held = new Set<string>(), eye = new THREE.Vector3(), aim = new THREE.Vector3(), ray = new THREE.Ray();
   let yaw = start.facing, pitch = 0.12, turn = 0, away = 4.6, rising = 0, air = false, soaring = false, above = 0, close = 0, jumps = 0, from = 0, speed = 1, sideways = 0, forward = 0;
-  /** `pack` is on from the moment someone asks to hover until they land or ask again. `carry` is on while they have flying gear with them, on the ground too. */
+  /** `pack` is on from the first jump, or from when someone asks to hover, until they land or turn it off. `carry` is on while they have flying gear with them, on the ground too. */
   /** `high` is on from well above the ground until landing. `diving` is on while someone asks to come down. */
   let high = false, diving = false;
   /** The speed while hovering. It starts from how fast someone was already going, and changes gently. */
@@ -63,6 +67,9 @@ export async function explorer({ tunnels = [], city, renderer, solids, decks, gr
   let pack = false, carry = false, driving = false, car: Ride | null = null, ride: RideName | null = null, coat: PaintName = "red", now: Way = "walk", asked = 0, gone = false, alone = 0, tell: (d: Doing) => void = () => {};
   /** Someone with a headset, who sees through the person's own eyes. */
   let roam: Roam | null = null;
+  /** The light on everybody, what this person says, and the other people here, once there are any. */
+  const lamp = lampOf(city.light), bubble = bubbleOf(), label = labelOf(), head = new THREE.Vector3();
+  let others: ReturnType<typeof othersOf> | null = null;
   const drive = driveOf(world), say = () => tell({ driving, hovering: pack, high, diving });
   const closed = () => gone || cancelled();
   const ready = () => !closed() && (!street || street.ready(at.x, at.z));
@@ -149,6 +156,8 @@ export async function explorer({ tunnels = [], city, renderer, solids, decks, gr
     if (!air) { from = at.y; jumps = 0; }
     jumps++;
     diving = false;
+    // The first jump turns hovering on, so nobody drops back down at the top. Turned off in the air, it stays off until the next first jump.
+    if (jumps === 1 && !pack) { pack = true; say(); }
     rising = speed = launch(at.y - from, jumps, ceilingOf(highest, from));
     air = true;
     if (driving) car!.jump(jumps > 1 ? 1 : 0);
@@ -191,7 +200,7 @@ export async function explorer({ tunnels = [], city, renderer, solids, decks, gr
   pitch = start.rise ?? pitch;
   if (start.high !== undefined) aloft(start.high, start.facing);
   avatar.group.position.copy(at);
-  addTraveler(city.scene, avatar.group, avatar.jets);
+  addTraveler(city.scene, avatar.group, avatar.jets, lamp.group, bubble.sprite, label.sprite);
   const streets = streetsOf(city.scene, roads, green, city.ground, city.skin, city.country), surface = { ...city.skin.uniforms, ...city.light }, posts = postsOf(city.scene, net, walls, surface, city.spots, city.dim, left, things.stand, city.country);
   const who: Body[] = [];
   // Traffic follows the same lights that people see.
@@ -236,7 +245,7 @@ export async function explorer({ tunnels = [], city, renderer, solids, decks, gr
   const poseAvatar = (dt: number) => {
     if (driving && car!.seat) { car!.seat.getWorldPosition(avatar.group.position); car!.seat.getWorldQuaternion(avatar.group.quaternion); }
     else { avatar.group.position.copy(at); avatar.group.rotation.set(0, turn, 0); }
-    avatar.step(dt, city.light);
+    avatar.step(dt);
   };
 
   return {
@@ -258,7 +267,7 @@ export async function explorer({ tunnels = [], city, renderer, solids, decks, gr
     speed: () => swift,
     /** A thumb stick, from -1 to 1 each way. */
     push(x: number, y: number) { sideways = x; forward = y; },
-    /** Again and again without landing, on the way up, falling or hovering. */
+    /** Again and again without landing, on the way up, falling or hovering. The first one turns hovering on. */
     jump,
     /** Starts or stops hovering. From the ground it jumps first, and it lasts until landing. */
     hover() { hover(!pack); },
@@ -319,6 +328,14 @@ export async function explorer({ tunnels = [], city, renderer, solids, decks, gr
     },
     /** Tells someone each time driving or hovering starts or stops. */
     watch(f: (d: Doing) => void) { tell = f; say(); },
+    /** Another person is here, or has moved. `car` is the file of the car. */
+    meet(id: string, who: string, step: Other, car: string, name = "") { if (!closed()) (others ??= othersOf({ scene: city.scene, light: city.light, renderer, ground: world.ground, folder, car })).set(id, who, step, name); },
+    /** They left. Without an id, everybody did. */
+    part(id?: string) { if (id === undefined) others?.clear(); else others?.remove(id); },
+    /** A name over this person. */
+    name: label.name,
+    /** An emoji over someone's head, or over this person's own. */
+    say(emoji: string, id?: string) { if (id === undefined) bubble.say(emoji); else others?.say(id, emoji); },
     /** The shop whose sign is at a spot on the screen, from -1 to 1 each way. */
     shop(x: number, y: number) {
       if (!shops || !lens) return null;
@@ -445,8 +462,12 @@ export async function explorer({ tunnels = [], city, renderer, solids, decks, gr
       posts.follow(at.x, at.z, dt);
       shops?.follow(renderer, at.x, at.z, street ? contact : undefined);
       lens = camera;
+      const coupe = driving && !car!.seat;
+      lamp.step(coupe);
       if (roam) {
         avatar.group.visible = false;
+        others?.step(dt, at, camera, 1);
+        bubble.sprite.visible = label.sprite.visible = false;
         return aim.set(at.x, at.y + 1.5, at.z);
       }
 
@@ -488,9 +509,13 @@ export async function explorer({ tunnels = [], city, renderer, solids, decks, gr
       camera.updateProjectionMatrix();
       camera.lookAt(hit.copy(aim));
       camera.updateMatrixWorld();
+      others?.step(dt, at, camera, coupe ? 1.7 : 1);
+      head.set(at.x, at.y + aboveHead(now), at.z);
+      head.y += label.step(head, eye, away > 1.5, fits(camera));
+      bubble.step(dt, head, eye);
       return aim;
     },
-    leave() { if (gone) return; finish(false); gone = true; moving++; asked++; city.obey(null); avatar.dispose(); car?.dispose(); streets.dispose(); posts.dispose(); shops?.dispose(); },
+    leave() { if (gone) return; finish(false); gone = true; moving++; asked++; city.obey(null); others?.dispose(); bubble.dispose(); label.dispose(); lamp.dispose(); avatar.dispose(); car?.dispose(); streets.dispose(); posts.dispose(); shops?.dispose(); },
   };
 }
 

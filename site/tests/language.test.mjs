@@ -24,6 +24,9 @@ for (const l of Object.keys(LANGUAGES)) test(`${l} says everything English does,
     assert.deepEqual(marks(words[k]), marks(en[k] ?? en[k.replace(/_\w+$/, "_other")]), k);
   }
 });
+test("every language has 100 different names for avatars", () => {
+  for (const l of Object.keys(LANGUAGES)) assert.equal(new Set(read(l)["walk.names"].split("|").map((x) => x.trim()).filter((x) => x && x.length <= 24)).size, 100, l);
+});
 test("the first visit follows the browser, and falls back to English", () => {
   assert.equal(choose([null, "fr-CA", "en"]), "fr");
   assert.equal(choose([null, "nl-NL", "ja"]), "ja");
@@ -51,6 +54,13 @@ test("counting and filling gaps", () => {
   assert.deepEqual(says("he", 1, 2, 5), ["גשר אחד", "שני גשרים", "5 גשרים"]);
   assert.deepEqual(says("ar", 1, 2, 5, 11).map((s) => s.replace(/^\S*\d\S* |^[٠-٩]+ /, "")), ["جسر واحد", "جسران", "جسور", "جسرًا"]);
   assert.deepEqual(says("fi", 1, 5), ["1 silta", "5 siltaa"]);
+  assert.deepEqual(says("ne", 1, 1300), ["१ पुल", "१,३०० पुल"]);
+  assert.equal(textIn(read("ne"), "ne").t("tour.short", { seen: 3, all: 5 }), "भ्रमण ३/५");
+  const ne = textIn(read("ne"), "ne");
+  assert.equal(ne.t("walk.in", { place: "इटहरी" }), "इटहरीमा घुम्नुहोस्");
+  assert.equal(ne.t("walk.in", { place: "Boston" }), "Boston मा घुम्नुहोस्");
+  assert.equal(ne.t("tour.toured", { place: "पेरिस" }), "मैले पेरिस माथि उडान भरेँ");
+  assert.equal(english.t("tour.short", { seen: 3, all: 5 }), "Tour 3/5");
   assert.equal(english.t("back", { place: "Boston" }), "Back to Boston");
 });
 test("the address decides the language first", () => {
