@@ -13,7 +13,6 @@ import { doubtful, polandBlocks } from "./poland.mjs";
 import { PORTUGAL, portugalGround } from "./portugal.mjs";
 import { IPR, PRAGUE, pragueGround, pragueRoofs, pragueTrees } from "./prague.mjs";
 import { rioGround, rioPieces, setbacks, unmapped } from "./rio.mjs";
-import { holsteinGround, holsteinRoofs, WEDEL } from "./schleswigholstein.mjs";
 
 /** Each entry covers a box of [south, west, north, east], and gives heights in meters by the city's own building number, which the map records in `tag`. */
 export const CITIES = [
@@ -131,12 +130,6 @@ export const CITIES = [
     box: [41.81, 12.36, 41.99, 12.65], outlines: (box, say) => lazioVolumes([374], box, say), sections: tiers, doubt: newer, wrong: tooTall, roof: roofOver, ground: (box, say) => lazioGround([374], box, say),
     source: { ...DBGT, used: "Ground heights, heights of buildings that the map has no height for, up to the gutter, and the tiers of tall ones" },
     trees: { source: { ...DBGT, used: "Positions of trees. Their heights are typical, not recorded" }, read: (box) => lazioTrees([374], box) },
-  },
-  // Wedel, on the Elbe just outside Hamburg. The survey ends at the state's border, so Hamburg keeps the map's heights. `step`: a dike is only about 50 meters wide, and the usual 32 meters between ground heights would lose it.
-  {
-    box: WEDEL, outlines: holsteinRoofs, ground: holsteinGround, step: 12, hilly: true,
-    groundSource: { name: "GeoBasis-DE/LVermGeo SH, ground model DGM5, edited by OpenCities", license: "CC BY 4.0", url: "https://geodaten.schleswig-holstein.de/gaialight-sh/_apps/dladownload/dl-dgm5.html", used: "Ground heights, with the dikes and the bank of the Elbe" },
-    source: { name: "GeoBasis-DE/LVermGeo SH, 3D building models LoD2, edited by OpenCities", license: "CC BY 4.0", url: "https://geodaten.schleswig-holstein.de/gaialight-sh/_apps/dladownload/", used: "Heights of buildings that the map has no height for, and shapes and colors of roofs" },
   },
   // Tel Aviv, Kfar Saba and the cities between them. The world's heights put a false hill of 112 m under the Azrieli Center, on a coast that is nearly flat.
   { box: [31.98, 34.7, 32.26, 35.0], bare: 40 },
