@@ -1,0 +1,193 @@
+{
+  "id": "gb/eastbourne",
+  "name": "Eastbourne",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "伊斯特本",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Eastbourne",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Eastbourne",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "イーストボーン",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Eastbourne",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Eastbourne",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Eastbourne",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "이스트본",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Eastbourne",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Eastbourne",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Истборн",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "איסטבורן",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Eastbourne",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "ايستبورن",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Eastbourne",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Eastbourne",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Eastbourne",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Eastbourne",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.76643,
+    0.27813
+  ],
+  "reach": 4000,
+  "population": 101000,
+  "populationSource": "https://www.openstreetmap.org/relation/131194",
+  "qualifies": "Eastbourne has about 101,000 people.",
+  "osm": "relation/131194",
+  "wikidata": "Q208262",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "counts": {
+    "mapped": 16735,
+    "drawn": 24286,
+    "sections": 54882,
+    "bridges": 3,
+    "trees": 90000,
+    "mappedTrees": 3527,
+    "measured": 24309,
+    "notMeasured": 122,
+    "scanned": 7559,
+    "chimneys": 18609,
+    "guessed": 122
+  },
+  "relief": 168,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/eastbourne_pier.py",
+      "used": "Shape of Eastbourne Pier"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/eastbourne_bandstand.py",
+      "used": "Shape of Eastbourne Bandstand"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/eastbourne_wish_tower.py",
+      "used": "Shape of Wish Tower"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/eastbourne_beachy_light.py",
+      "used": "Shape of Beachy Head Lighthouse"
+    }
+  ],
+  "landmarks": [
+    {"id":"w177172792","name":"Eastbourne Pier"},
+    {"id":"w530970540","name":"Eastbourne Bandstand","names":{}},
+    {"id":"w1049367506","name":"Beachy Head Lighthouse","names":{"zh":"比奇角燈塔","fr":"Phare de Beachy Head","ja":"ビーチー岬灯台","it":"Faro di Beachy Head","pl":"Latarnia morska Beachy Head"}},
+    {"id":"w822219098","name":"The Grand Hotel"},
+    {"id":"w822219096","name":"Wish Tower","names":{}}
+  ],
+  "view": {
+    "at": [
+      50.76448,
+      0.28944
+    ],
+    "facing": 300,
+    "distance": 500,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      50.76585,
+      0.2907
+    ],
+    "facing": 88
+  },
+  "photoSpots": {
+    "near": [
+      50.76585,
+      0.2907
+    ],
+    "mid": [
+      50.76585,
+      0.2907
+    ]
+  }
+}
