@@ -179,7 +179,7 @@ export const PHOTOS = {
   // Only Prague's own.
   cz: PRAGUE_PHOTO,
   // Only around Wedel, near Hamburg.
-  de: HOLSTEIN_PHOTO,
+  wedel: HOLSTEIN_PHOTO,
   // Only around Everest. A pixel is 10 m, which is enough for mountains and far too coarse for a city. March 18, 2022 had no clouds, short shadows and little fresh snow.
   np: {
     area: [27.75, 86.6, 28.25, 87.15], snowy: true,

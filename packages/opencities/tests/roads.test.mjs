@@ -102,12 +102,9 @@ test("reading roads again keeps the cables of a bridge, and their color", async 
     if (colors) assert.equal(now.deckColors.length, now.decks.length);
   }
 });
-test("one-way streets keep their direction, and only long service roads count", async () => {
-  const { asAccess, oneWay } = await import("../src/builder/ways.mjs"), at = (lat, lon) => ({ lat, lon }), line = (g) => g.map((q) => [q.lon * 1e5, q.lat * 1e5]);
+test("only long service roads count", async () => {
+  const { asAccess } = await import("../src/builder/ways.mjs"), at = (lat, lon) => ({ lat, lon }), line = (g) => g.map((q) => [q.lon * 1e5, q.lat * 1e5]);
   const way = (tags) => ({ tags, geometry: [at(0, 0), at(0, 0.002)] });
-  assert.deepEqual(oneWay([way({ highway: "tertiary", oneway: "yes" })], line, 1000), [[0, 0, 200, 0]]);
-  assert.deepEqual(oneWay([way({ highway: "tertiary", oneway: "-1" })], line, 1000), [[200, 0, 0, 0]]);
-  assert.deepEqual(oneWay([way({ highway: "tertiary" }), way({ highway: "residential", oneway: "yes" })], line, 1000), []);
   assert.equal(asAccess([way({ highway: "service" })])[0].tags.highway, "access");
   assert.deepEqual(asAccess([{ tags: { highway: "service" }, geometry: [at(0, 0), at(0, 0.0002)] }]), []);
   // A gate and a bridge split one road into short pieces, which stay. A short stub beside it goes, and so does the one behind it.

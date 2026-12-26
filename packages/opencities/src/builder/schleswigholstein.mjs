@@ -15,7 +15,7 @@ const photoAt = (server, layer) => ([w, s, e, n], size) => `${server}?${new URLS
 const NORTH = photoAt("https://dienste.gdi-sh.de/WMS_SH_DOP20col_OpenGBD", "sh_dop20_rgb"), SOUTH = photoAt("https://opendata.lgln.niedersachsen.de/doorman/noauth/dop_wms", "ni_dop20");
 /** The state's own aerial photos, with Lower Saxony's below them for the far shore of the Elbe. Hamburg's service is left out, because some of its pictures have a closed license. */
 export const HOLSTEIN_PHOTO = {
-  box: WEDEL, leaves: true, at: (box, size) => [SOUTH(box, size), NORTH(box, size)],
+  country: "de", area: WEDEL, box: WEDEL, leaves: true, at: (box, size) => [SOUTH(box, size), NORTH(box, size)],
   source: { name: "GeoBasis-DE/LVermGeo SH, DOP20, with LGLN (2026), DOP20, across the Elbe, edited by OpenCities", license: "CC BY 4.0", url: "https://dienste.gdi-sh.de/WMS_SH_DOP20col_OpenGBD?service=wms&version=1.3.0&request=getCapabilities" },
 };
 

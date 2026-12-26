@@ -39,9 +39,10 @@ test("the squares around Wedel are found", () => {
 });
 
 test("photos cover Wedel only, with the far shore below", () => {
-  assert.equal(photosAt("de", [53.577, 9.7]), PHOTOS.de);
-  assert.equal(photosAt("de", [48.68, 11.61]), null);
-  const [south, north] = PHOTOS.de.at([9.63, 53.53, 9.76, 53.61], 2048);
+  assert.equal(photosAt("de", [53.577, 9.7]), PHOTOS.wedel);
+  assert.equal(photosAt("de", [48.68, 11.61]), PHOTOS.de);
+  assert.equal(photosAt("de", [48.14, 11.58]), null);
+  const [south, north] = PHOTOS.wedel.at([9.63, 53.53, 9.76, 53.61], 2048);
   assert.match(south, /niedersachsen/);
   assert.match(north, /gdi-sh.*BBOX=53\.53%2C9\.63%2C53\.61%2C9\.76/);
 });

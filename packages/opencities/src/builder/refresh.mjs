@@ -9,7 +9,7 @@ import { overpass, RECENT } from "./net.mjs";
 import { layOut, levels, RAILS, railsIn, ROADS } from "./roads.mjs";
 import { BEACHES, sandIn } from "./sand.mjs";
 import { clipLine } from "./shapes.mjs";
-import { asAccess, oneWay } from "./ways.mjs";
+import { asAccess } from "./ways.mjs";
 
 const pairs = (f) => Array.from({ length: f.length / 2 }, (_, i) => [f[i * 2], f[i * 2 + 1]]);
 
@@ -50,8 +50,7 @@ export async function refreshRoads(folder, say = () => {}, read = (q) => overpas
   const { roads, decks, banks, posts, counts } = roadsOf(ways, scene, p, { known, seen, along: heightsAlong(kept("models"), p), held: heldBy(kept("models"), p) }), thin = old.map((d, i) => [d, scene.deckColors?.[i] ?? ""]).filter(([d]) => d[0] < 2);
   // Some places leave the color of a bridge with cables to the viewer, which knows it. An empty color here would paint over that.
   const plain = !scene.deckColors && thin.length > 0;
-  const h = Math.round(scene.reach * 1.05) * 2, oneway = oneWay(ways, (g) => g.filter(Boolean).map((q) => p.to(q)), h);
-  Object.assign(scene, { roads, oneway: oneway.length ? oneway : undefined, decks: [...decks, ...thin.map(([d]) => d)], deckColors: plain ? undefined : [...decks.map(() => ""), ...thin.map(([, c]) => c)], banks, posts });
+  Object.assign(scene, { roads, decks: [...decks, ...thin.map(([d]) => d)], deckColors: plain ? undefined : [...decks.map(() => ""), ...thin.map(([, c]) => c)], banks, posts });
   writeFileSync(join(folder, "scene.json"), JSON.stringify(scene));
   say(`Roads of ${folder}: ${counts.cleared} of ${counts.crossings} overpasses clear the road beneath, with ${decks.length} raised roads and ${posts.length} supports.`);
 }
