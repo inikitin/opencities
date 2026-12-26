@@ -7,7 +7,7 @@ import { sceneryPlan } from "./scenery-plan.ts";
 import { demandFor, prepareDemand } from "./demand.ts";
 import { stream, type Mounted } from "./tiles.ts";
 import { zeroOf } from "./sea.mjs";
-import { unpack } from "./pack.ts";
+import { squaresFrom, unpack } from "./pack.ts";
 import { bringIn, cut, listed, turnOf, type Rows, type Spot, type Squares } from "./squares.ts";
 import type { Part } from "./parts.ts";
 import { applyEdits, type Business, type Edits, type Facts, flatten, howKnown, type Landmark, type Place, type Sight } from "./data.ts";
@@ -181,8 +181,8 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   /** What the map says about each building. Nothing on the screen needs it, so it comes after the first view. */
   const factsLoaded = () => (factsAsked ??= get<Record<string, Facts>>("facts.json", {}).then((f) => { Object.assign(facts, f); }, () => {}).then(() => { factsHere = true; }));
   // The files of the first view are asked for along with the streets and the ground, not after them.
-  const early = new Map<string, Promise<Rows>>();
-  if (plan && !plan.stream) for (const { key } of plan.spots.filter((s) => turnOf(s, eyeOf(initialPose ? viewOf(place, initialPose) : homeOf(place), Math.max(1, el.clientWidth), Math.max(1, el.clientHeight))) < 0)) { const file = large<Rows>(`${within}/${key}.json`); file.catch(() => {}); early.set(key, file); }
+  const early = new Map<string, Promise<Rows>>(), square = squaresFrom(plan?.spots ?? [], (name) => large<Rows>(`${within}/${name}.json`));
+  if (plan && !plan.stream) for (const { key } of plan.spots.filter((s) => turnOf(s, eyeOf(initialPose ? viewOf(place, initialPose) : homeOf(place), Math.max(1, el.clientWidth), Math.max(1, el.clientHeight))) < 0)) { const file = square(key); file.catch(() => {}); early.set(key, file); }
   let local: Promise<ReturnType<typeof cut>> | null = null;
   /** The whole map in one file, cut here when squares are unavailable. */
   const fromWhole = async (streaming = false) => {
@@ -226,7 +226,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   view.setAttribute("aria-label", label ?? `3D map of ${place.name}. Arrow keys move, Shift with arrows turns and tilts, plus and minus zoom.`);
   view.style.cssText = "display:block;width:100%;height:100%;cursor:grab;touch-action:none;opacity:0;transition:opacity .7s;outline-offset:-3px";
   const credit = document.createElement("div");
-  // The map licenses require this credit wherever the city is shown.
+  // The map licenses require this credit wherever the city is shown. Keep it readable. See ATTRIBUTION.md.
   credit.style.cssText = "position:absolute;right:0;bottom:0;padding:3px 8px;background:rgba(10,10,10,.6);color:#fff;font:500 11px/1.5 system-ui,sans-serif;border-top-left-radius:6px";
   if (requireSquares) credit.style.pointerEvents = "auto";
   const cited = new Set<string>();
@@ -268,7 +268,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   if (gone()) { disposeRenderer(); life.signal.throwIfAborted(); }
   const from = (a: [number, number]): [number, number] => { const [x, y] = flatten(place.center)(a); return [x / 2, y / 2]; }, { near, mid } = place.photoSpots ?? {};
   const taken = { ...(near && { near: from(near) }), ...(mid && { mid: from(mid) }) }, looked = [near, mid, place.view?.at, place.walk?.at].flatMap((a) => (a ? [from(a)] : [])).map(([x, y]): [number, number] => [x, -y]);
-  const extras = { base: files, photos: place.photos, spots: taken, ...(place.photoSpots && looked.length && { focus: looked }), left: drivesLeft(place.id), first: Boolean(plan), stream: streaming, scenery: streaming ? sceneryPlan(plan?.scenery, Boolean(place.photos)) : undefined };
+  const extras = { base: files, photos: place.photos, spots: taken, ...(place.photoSpots && looked.length && { focus: looked }), left: drivesLeft(place.id), ...(place.merry && { christmas: place.center }), first: Boolean(plan), stream: streaming, scenery: streaming ? sceneryPlan(plan?.scenery, Boolean(place.photos)) : undefined };
   const city = await buildCity(data, STYLES[place.style] ?? STYLES.city, extras, breath).catch((error) => {
     disposeRenderer(); throw error;
   });
@@ -737,13 +737,15 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     edge.material.opacity = still ? 0.6 : Math.max(0.3, Math.min(1, 3 - (now - chosenAt) / 1200));
     close?.step(renderer, camera);
     // Both eyes share one picture, which the cut between two maps can't follow yet, so a headset shows this map alone.
-    if (headset) { for (const t of tags) t.node.style.visibility = "hidden"; city.clip(camera.position, city.far.value); return renderer.render(city.scene, headset.eyes); }
+    if (headset) { for (const t of tags) t.node.style.visibility = "hidden"; city.clip(camera.position, city.far.value); city.before(renderer); return renderer.render(city.scene, headset.eyes); }
+    city.before(renderer);
     if (next) {
       const riding = Boolean(person || vehicle?.frame);
       next.look(camera, look, riding ? 2200 : 900 + cam.distance * 2);
       next.step(settle, still ? 0 : dt, !!person);
       next.render(city.scene, camera, look, riding ? 60 : cam.distance, city.far.value, city.scale.value);
     } else renderer.render(city.scene, camera);
+    city.finish(renderer);
     placeTags();
     if ((!still || person) && visible && !resting && !worn && !frame && !gone()) frame = requestAnimationFrame(draw);
   };
@@ -1088,7 +1090,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
         early.delete(key);
         if (!local) for (const wait of [0, 1000, 3000]) {
           await pause(wait);
-          try { return await (wait || !first ? large<Rows>(`${within}/${key}.json`) : first); } catch { life.signal.throwIfAborted(); }
+          try { return await (wait || !first ? square(key) : first); } catch { life.signal.throwIfAborted(); }
         }
         const rows = (await localSquares()).rows.get(key);
         if (!rows) throw new Error(`${key} is missing.`);

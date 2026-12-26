@@ -11,10 +11,14 @@ export const STYLES: Record<string, Look> = {
   "new-york": { walls: ["#9a5f4a", "#c9bda6", "#8a6552", "#b7a88f", "#7d8a93", "#d3c8b4"], roofs: ["#9c9a96", "#827f7c", "#bdbab4"], ground: "#9e9b95", road: "#5f5f63", green: "#61774a", glass: 0.3 },
   // Yellow stock brick, red brick, Portland stone and white stucco, with slate roofs.
   london: { walls: ["#a58d62", "#8f5a46", "#cfcabd", "#b39a6c", "#e2dccd", "#9a958a"], roofs: ["#7d7f80", "#94928d", "#62676b"], ground: "#a09c93", road: "#5f6064", green: "#5f7d47", tiles: ["#565c62", "#666a6d", "#7a5546", "#4d5358"], glass: 0.6 },
+  // Red and brown Georgian brick, yellow brick, gray granite and limestone, painted render and some blue-gray glass, with slate roofs.
+  dublin: { walls: ["#8f5745", "#a06a52", "#b39b78", "#a9a69d", "#cfc8b8", "#7e5648", "#c4b69c"], roofs: ["#83868a", "#979692", "#6a6f75"], ground: "#9e9b93", road: "#606165", green: "#5b7d45", tiles: ["#575c63", "#646a70", "#4d535a", "#73675f"], glass: 0.45 },
   // Pale tile, mortar and concrete, with gray roof decks, and dark or blue-gray tiles on small houses.
   tokyo: { walls: ["#dcd3c3", "#b8b2a7", "#c6a98a", "#e6e1d6", "#9c7a64", "#cdbb9e"], roofs: ["#b0aea6", "#8d938e", "#c9c5ba"], ground: "#a5a197", road: "#5f6165", green: "#5c7a47", tiles: ["#565b61", "#636a72", "#4e5a68", "#6e6a66"], glass: 0.5 },
   // Cream limestone and plaster, with gray zinc roofs.
   paris: { walls: ["#dccba8", "#d2c09b", "#e0d4b8", "#d6c5a2", "#c9b998", "#dccfb3"], roofs: ["#8f979d", "#7f888f", "#a3a8aa"], ground: "#aba292", road: "#6b6a69", green: "#5f7a48", glass: 0.2, photo: 0.35 },
+  // Blond limestone, bright where it was cleaned and gray-brown where it wasn't, with pale render, under low roofs of faded clay tile.
+  bordeaux: { walls: ["#d9c8a4", "#cdb98f", "#e2d5b8", "#c4b08a", "#bcae93", "#ddd0b4", "#e4dccb"], roofs: ["#a8a49b", "#8f8e8a", "#bdb8ad"], ground: "#aca28f", road: "#676768", green: "#607b46", tiles: ["#b27d5f", "#a5694d", "#bd8d6e", "#97644c"], glass: 0.2, photo: 0.4 },
   // White and pale plaster, beige tile and concrete, with clay roofs on old houses and dark green forest on the hills.
   rio: { walls: ["#e6e1d6", "#d8cdb9", "#c9c3b7", "#efece4", "#c9ae93", "#b9b6ae"], roofs: ["#b5b0a6", "#9a968f", "#c4beb2"], ground: "#aea798", road: "#626367", green: "#4d6b3a", tiles: ["#a8674a", "#b0755a", "#94604a", "#a98068"], wild: "#5c6b4f", glass: 0.35 },
   // Pale tile and painted concrete, some blue-gray glass, gray roof decks and deep green hills.
@@ -76,6 +80,8 @@ export const STYLES: Record<string, Look> = {
   karbala: { walls: ["#d7c4a3", "#c7af88", "#e2d6c1", "#bca07c", "#ceb997", "#e8e0d2"], roofs: ["#cbc2b1", "#b7ae9e", "#d8d1c4"], ground: "#b8a98e", road: "#6c6966", green: "#597542", glass: 0.15 },
   // Gray and cream plaster, timber and metal siding, dark and blue tile roofs, and deep green forest on black and rust-colored cinders.
   fuji: { walls: ["#d5cdbf", "#b9b1a3", "#c8b194", "#e2dcd0", "#8f7a66", "#a9a59b"], roofs: ["#7c8084", "#9a9a95", "#5f666d"], ground: "#8b8878", road: "#6a6b6c", green: "#51683f", tiles: ["#4d535a", "#5a6673", "#6e6a66", "#7b5548", "#4a5c70"], wild: "#50633f", conifers: true, country: true, clear: 30_000, fades: true },
+  // White and cream plaster, face brick and concrete, with gray iron and clay tile roofs, on dry summer ground under gray sandstone.
+  "cape-town": { walls: ["#ece7dc", "#ddd3c1", "#e4dfd6", "#c9bda9", "#b0836a", "#bfc0bc"], roofs: ["#a7a6a1", "#8b8d8d", "#c6c2b9"], ground: "#a09b8f", road: "#646568", green: "#647a45", tiles: ["#84888a", "#9a5f48", "#6c7274", "#a87058", "#b4b2ab"], wild: "#6b6d4c", rock: "#8c867b", clear: 30_000, glass: 0.4, photo: 0.35, open: 70 },
   // Bariloche, whose photo is from a satellite, so little of it shows in town: green-gray volcanic stone, dark cypress wood and cream plaster, under slate and painted metal roofs, among cypress and pine at the edge of the dry steppe.
   bariloche: { walls: ["#a9a28d", "#8a6b50", "#ddd3bf", "#c4b8a2", "#e6dfd0", "#93917f"], roofs: ["#8d8f8c", "#6f7476", "#a8a59c"], ground: "#96947e", road: "#67676a", green: "#5a7046", tiles: ["#4f565c", "#5b6a5c", "#7a4a3e", "#6a6c6d", "#5a4a42"], wild: "#66704f", conifers: true, rock: "#8a8378", clear: 30_000, glass: 0.4, photo: 0.35 },
   // Milford Sound: beech rainforest, dark wet rock, and low timber and metal buildings.

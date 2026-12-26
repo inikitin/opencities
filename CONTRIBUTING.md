@@ -4,11 +4,23 @@ English | [简体中文](docs/contributing/zh.md) | [Español](docs/contributing
 
 The easiest way is to let your AI do the setup. Copy a prompt from [opencities.dev](https://opencities.dev), or tell your coding agent to read [AGENTS.md](AGENTS.md). For a new city, it starts with [seven steps](AGENTS.md#add-a-city-in-seven-steps), and `npm run ready` checks the result before you send it.
 
+## Our five principles
+
+They help you decide what to add, and help us decide what to merge. The most important comes first.
+
+1. **Openness.** Add only what everyone may use: your own work, or openly licensed sources with their credit. Never copy from Google, Apple or other closed maps. If you aren't sure about the rights, leave it out.
+2. **Speed.** The map opens fast and moves smoothly, also on a phone. A new detail shouldn't slow it down much, and never slows down other cities.
+3. **True to the real place.** Measure where you can, and mark what is estimated.
+4. **Simplicity.** Keep it easy to use and easy to understand. Above all, don't crowd the screen with more buttons, labels or panels.
+5. **Delight.** Add a detail when it is interesting, and makes the city better for the people who visit it.
+
 ## What happens to your pull request
 
 1. **Automatic checks** look at the format, position, size and sources.
 2. **A person** looks at the result in 3D. Small mistakes don't hold it up, because anyone can fix them later.
 3. Once it is merged, it goes live on opencities.dev, and your GitHub username goes on the contributors page.
+
+**We review at most 5 pull requests per person per day,** so everyone gets a turn. You can open more, and the rest wait for the next day.
 
 ## Good first contributions
 
@@ -19,10 +31,6 @@ The easiest way is to let your AI do the setup. Copy a prompt from [opencities.d
 - Fix a translation, or add a language, in [`site/src/i18n`](site/src/i18n).
 
 You don't have to write facts or history. [Exa finds them live](AGENTS.md#what-a-buildings-page-says) when someone opens a building, in their language.
-
-## When we merge
-
-We merge at most 5 pull requests a day from one contributor, so everyone gets a turn. You can open more, and the rest wait for the next day.
 
 ## Maintaining a city
 

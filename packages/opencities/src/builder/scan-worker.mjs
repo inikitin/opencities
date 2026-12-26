@@ -1,11 +1,12 @@
 // Reads laser scan tiles and keeps, for every square meter, the highest or lowest point of each kind.
 import { parentPort, workerData } from "node:worker_threads";
 import { createLazPerf } from "laz-perf";
+import { DUBLIN_SCAN } from "./dublin.mjs";
 import { EARTH, METERS } from "./geo.mjs";
 import { TURKU_SCAN } from "./turku.mjs";
 import { placer } from "./usgs.mjs";
 
-const { root, center: [lat0, lon0], half, n, grids, wasm, own: ownName } = workerData, own = [TURKU_SCAN].find((o) => o.name === ownName);
+const { root, center: [lat0, lon0], half, n, grids, wasm, own: ownName } = workerData, own = [TURKU_SCAN, DUBLIN_SCAN].find((o) => o.name === ownName);
 const kx = METERS * Math.cos((lat0 * Math.PI) / 180), L = await createLazPerf(wasm ? { wasmBinary: wasm } : {});
 // Several workers write to the same grid, so each change is made in one step.
 const keep = (grid, i, v, better) => { for (let was = Atomics.load(grid, i); better(v, was); ) { const now = Atomics.compareExchange(grid, i, was, v); if (now === was) return; was = now; } };
@@ -52,11 +53,12 @@ function read(file, placed, up = 1) {
     // Older files mark noise and withheld points with the top bits. Minneapolis's marks its towers that way too, so a scan in LOFTY keeps those.
     if (!newer && flags & 128 && !(grids.high && (flags & 31) === 18)) continue;
     const kind = KIND[newer ? flags : flags & 31];
-    if (!kind) continue;
+    if (!kind && !own?.unsorted) continue;
     const x = v[0] * scale[0] + offset[0], y = v[1] * scale[1] + offset[1], z = (v[2] * scale[2] + offset[2]) * up;
     const [e, u] = placed(x, y);
     const c = Math.floor(e + half), r = Math.floor(half - u);
     if (c < 0 || r < 0 || c >= n || r >= n || z < -400 || z > 3000) continue;
+    if (own?.unsorted) { keep(grids.ground, r * n + c, Math.round(z * 10), lower); keep(grids.other, r * n + c, Math.round(z * 10), higher); continue; }
     keep(grids[kind], r * n + c, Math.round(z * 10), kind === "ground" ? lower : higher);
   }
   zip.delete(); L._free(point); L._free(at);
@@ -65,7 +67,7 @@ function read(file, placed, up = 1) {
 parentPort.on("message", async (key) => {
   const plain = typeof key === "object";
   try {
-    const file = plain ? await whole(key) : await get(own ? own.url(key) : `${root}ept-data/${key}.laz`, { slow: Boolean(own) });
+    const file = plain ? await whole(key) : own?.bytes ? await own.bytes(key) : await get(own ? own.url(key) : `${root}ept-data/${key}.laz`, { slow: Boolean(own) });
     if (file) read(file, plain ? placer(key) : own ? own.placer(key, [lat0, lon0]) : webMercator, plain ? key.up : 1);
     parentPort.postMessage({ done: key });
   } catch (e) { parentPort.postMessage({ failed: `${plain ? key.url : key}: ${e.message}` }); }
