@@ -145,6 +145,7 @@
     {"id":"w444651219","name":"King Power MahaNakhon","names":{"zh":"大京都大厦","es":"MakaNakhon","fr":"MahaNakhon","ja":"マハナコン","de":"Maha Nakhon","pt":"MahaNakhon","it":"MahaNakhon","ko":"마하나콘","pl":"King Power Mahanakhon","ru":"MahaNakhon","he":"קינג פאוור מהאנהון","ar":"كينج باور ماهناخون","id":"MahaNakhon","vi":"MahaNakhon","th":"คิง เพาเวอร์​ มหานคร"}},
     {"id":"r18728184","name":"Baiyoke Tower II","names":{"fr":"Baiyoke Sky Hotel","ja":"バイヨーク・スカイ・ホテル","de":"Baiyoke Sky Hotel","th":"โรงแรมใบหยก"}}
   ],
+  "private": ["w1217320511", "w1220328587", "w1223410442", "w1223410461"],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
