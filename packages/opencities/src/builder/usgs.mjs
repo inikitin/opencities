@@ -94,7 +94,7 @@ export function covered(files, half, steps = 60) {
 const SHARE = 0.5, MOST = 25e9;
 /** The files of a scan that a square map needs. The names don't say where a file is in the same way everywhere, so the start of every file is read once. Null, after saying why, if the scan is no use here. */
 export async function filesOf({ name, link }, center, half, say = () => {}) {
-  const kept = join(cacheDir, `files-${name}.json`);
+  const kept = join(cacheDir, `files-${name.replace(/[^\w-]/g, "_")}.json`);
   if (!existsSync(kept)) {
     const urls = (await getBytes(`${link}/0_file_download_links.txt`, { maxAge: RECENT })).toString().split(/\s+/).filter((u) => /\.laz$/i.test(u)), files = [];
     if (!urls.length) { say(`${name} lists no files.`); return null; }
