@@ -819,6 +819,12 @@
       "license": "ODbL-1.0",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/warszawa-sign.mjs",
       "used": "Shape of the Warszawa neon sign, drawn by eye from photos"
+    },
+    {
+      "name": "pablo-mano",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/presidential-palace.mjs",
+      "used": "Shapes of the Presidential Palace's forecourt, with its lions, fence and the Prince Józef Poniatowski Monument, made from OpenStreetMap data and drawn by eye from photos"
     }
   ]
 }
