@@ -150,7 +150,9 @@ A few minutes at most. The report lists them all.
 
 **7. Give it a tune**
 
-**No new music before January 17, 2027.** The Higgsfield credits ran out on December 25, 2026, and should renew around that day. Skip this step until then. A place without one plays the shared tracks. Only a tune that a contributor made can still go in. From January 17, check that the credits are back, then remove this note and make tunes for the places that `THEMES` in `site/src/lib/music.ts` doesn't list.
+**No new music before January 17, 2027.** The Higgsfield credits ran out on December 25, 2026, and should renew around that day. Skip this step until then. A place without one plays the shared tracks. Only a tune that a contributor made can still go in. From January 17, check that the credits are back, then remove this note.
+
+**Only for places the whole world knows,** such as Rome or the Grand Canyon. `THEMES` in `site/src/lib/music.ts` lists them. Every other place plays the shared tracks. On December 26, 2026, William took out the tunes of 13 smaller places, so don't make those again.
 
 Do this after the merge, for several places at once if more are waiting.
 
@@ -198,3 +200,4 @@ Add to this list when a review teaches you something.
 - **Rocky Steps (#73):** `main` moved after the review, so `npm run finish` merged it into the branch first. GitHub then named that commit as the pull request's merge, and the command waited for a deploy and checks that never came. It now finds the merge on `main` by itself.
 - **Seattle (#84):** the report took pictures of the tour's five landmarks, and none of the three that the pull request changed. For a place that is already live, take those yourself, with the site running from the worktree: `node site/scripts/shots.mjs OUT_FOLDER us/seattle/w108384951`. `SITE=http://localhost:3584` in front uses another port.
 - **Lau Pa Sat (#86):** a low market hall among towers was hidden in all four side pictures, and only the one from above showed it. The speed test took longer than the rest of the review and could say nothing about one model that loads up close. So a building now skips it, and the live check too. In a cloud session `npm run review` and `npm run finish` stop at `gh pr view`, which is refused there. Use `gh api repos/OWNER/REPO/pulls/86` for the facts, and do the steps by hand.
+- **Oklahoma City (#187):** the flight to Devon Energy Center passed First National Center and checked off both, and the tour check failed because it waited for "2 of 5" and saw "3 of 5". It now waits for the count to go up, and still has to reach the badge.
